@@ -1,15 +1,16 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-12-01",
  "note": "Precios de referencia en Santiago, revisados 2 veces por semana (martes y viernes). Las ofertas cambian seguido: anota lo que pagas con el botón $.",
  "items": {
   "huevos": {
    "u": "bandeja 30",
    "p": {
     "Feria (ODEPA)": 5264,
+    "Jumbo Santa Marta (oferta)": 8290,
     "Lider": 8390,
-    "Jumbo": 8890
+    "Jumbo Cintazul (oferta)": 8690
    },
-   "d": "27-nov"
+   "d": "01-dic"
   },
   "pollo": {
    "u": "kg",
@@ -17,10 +18,11 @@
     "Lider congelado 2 kg": 2495,
     "Feria (ODEPA)": 3405,
     "Lider trutro": 3690,
-    "Jumbo trutro": 3790,
-    "Tottus": 3790
+    "Jumbo trutro Don Pollo 2 kg": 3790,
+    "Tottus": 3790,
+    "Jumbo trutro granel": 4090
    },
-   "d": "27-nov"
+   "d": "01-dic"
   },
   "lentejas": {
    "u": "kg",
@@ -102,11 +104,14 @@
    "d": "24-nov"
   },
   "fideos": {
-   "u": "paquete",
+   "u": "paquete 400 g",
    "p": {
-    "Lider": 490
+    "Lider": 490,
+    "Jumbo Cuisine&Co (3 x $1.790)": 597,
+    "Jumbo Carozzi (3 x $2.500)": 833,
+    "Jumbo Trattoria (online)": 980
    },
-   "d": "24-nov"
+   "d": "01-dic"
   },
   "papas": {
    "u": "kg",
@@ -191,10 +196,12 @@
   "quesillo": {
    "u": "320 g",
    "p": {
+    "Lider Colun light (oferta)": 2190,
     "Jumbo Colun": 2290,
-    "Jumbo Soprole 300 g": 2590
+    "Lider Colun tradicional": 2550,
+    "Jumbo Colun light pote": 2810
    },
-   "d": "24-nov"
+   "d": "01-dic"
   },
   "soya": {
    "u": "kg",
@@ -243,21 +250,27 @@
   },
   {
    "s": "Jumbo",
-   "d": "Toda la semana",
-   "t": "Choclo Cuisine & Co 500 g 3x2; mote Oso 500 g en oferta ($1.430)"
+   "d": "Esta semana",
+   "t": "Fideos Cuisine & Co 400 g, lleva 3 por $1.790; Carozzi 400 g, lleva 3 por $2.500"
   },
   {
    "s": "Jumbo",
-   "d": "Vie 27 a lun 30 nov",
-   "t": "Black Friday: pechuga deshuesada Super Pollo 750 g, lleva 2 por $8.790 (~$5.860/kg)"
+   "d": "Esta semana",
+   "t": "Huevos Santa Marta grandes 30 un. a $8.290 (antes $9.950)"
   },
   {
-   "s": "Todas",
-   "d": "Black Friday",
-   "t": "27 al 30 de noviembre: carga despensa (legumbres, arroz, atún, avena)"
+   "s": "Lider",
+   "d": "Esta semana",
+   "t": "Quesillo Colun light 320 g a $2.190 (antes $2.650)"
   }
  ],
  "src": [
+  "https://www.jumbo.cl/huevos-grandes-blancos-santa-marta-bandeja-30-unid/p",
+  "https://www.jumbo.cl/lacteos-huevos-y-congelados/huevos/huevos-tradicionales",
+  "https://www.jumbo.cl/trutro-entero-de-pollo-kg/p",
+  "https://www.jumbo.cl/despensa/fideos-pastas-y-salsas/pastas-y-fideos",
+  "https://www.jumbo.cl/quesillo-light-colun-2-unidades-160-g-cu/p",
+  "https://super.lider.cl/v/quesos-frescos-colun-sin-sello",
   "https://super.lider.cl/ip/00218152000000",
   "https://super.lider.cl/ip/arroz-y-legumbres/00780874360292",
   "https://super.lider.cl/v/porotos-1-kg",
