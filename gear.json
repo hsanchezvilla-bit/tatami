@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-25",
- "note": "Equipo cotizado en tiendas en línea de Chile. Se revisa cada semana. Black Friday en Chile: viernes 27 al lunes 30 de noviembre; si puedes esperar al kimono, revisa esos días.",
+ "updated": "2026-12-02",
+ "note": "Equipo cotizado en tiendas en línea de Chile. Se revisa cada semana. Black Friday y Cyber ya pasaron sin rebajas en kimonos BJJ; el Venum First salió de la lista porque subió a $146.990 y llega recién el 18–24 dic.",
  "cats": [
   {
    "c": "1 · Para empezar (aunque sea No-Gi)",
@@ -10,7 +10,14 @@
      "p": 4990,
      "s": "Paris",
      "u": "https://www.paris.cl/protector-bucal-drb-adulto-boxeo-mma-moldeable-con-estuche-MKGV2RBMOJ.html",
-     "t": "El más barato que sirve, ahora con estuche. Se moldea con agua caliente."
+     "t": "El más barato que sirve, con estuche. Se moldea con agua caliente. Revisa precio en el link."
+    },
+    {
+     "n": "Polera de compresión Under Armour HG Elite (manga corta)",
+     "p": 29990,
+     "s": "Falabella",
+     "u": "https://www.falabella.com/falabella-cl/shop/primera-capa-compresion-hombre",
+     "t": "Bajó de $49.990 a $29.990 (−40 %). Sirve de rashguard para No-Gi; elige M o L en la ficha."
     },
     {
      "n": "Protector bucal Shock Doctor Gel Max",
@@ -24,14 +31,14 @@
      "p": 40000,
      "s": "Paris",
      "u": "https://www.paris.cl/rash-guard-x3-MKRRDHFO5D.html",
-     "t": "El rashguard de marca de lucha más barato que encontré. Confirma talla M o L al comprar."
+     "t": "Rashguard de marca de lucha a buen precio; sigue en $40.000 y disponible. Confirma talla M o L."
     },
     {
      "n": "Rashguard Lets Roll (marca chilena)",
      "p": 48900,
      "s": "Falabella",
      "u": "https://www.falabella.com/falabella-cl/product/148928690/Rashguard-Lets-Roll-Bjj-Nogi-Mma/148928691",
-     "t": "El más bonito y hecho para BJJ, pero quedan últimas unidades y solo vi talla S: revisa si hay M."
+     "t": "El más bonito y hecho para BJJ, pero sigue en últimas unidades y solo en talla S."
     },
     {
      "n": "Rashguard lycra R30 talla M",
@@ -57,7 +64,7 @@
      "p": 105900,
      "s": "Falabella",
      "u": "https://www.falabella.com/falabella-cl/seller/FUJIMAE%20CHILE",
-     "t": "Más resistente para entrenar 2–3 veces por semana. Subió de precio esta semana."
+     "t": "Más resistente para entrenar 2–3 veces por semana. Mismo precio que la semana pasada."
     },
     {
      "n": "Kimono Lets Roll azul A2 (marca chilena)",
@@ -74,11 +81,11 @@
      "t": "Más diseño, sin irte a precio de importado."
     },
     {
-     "n": "Venum First negro A2.5",
-     "p": 120990,
-     "s": "Lider · importado",
-     "u": "https://www.lider.cl/ip/disciplinas/bjj-gi-venum-first-black-a2-5-para-principiantes/00361144175713",
-     "t": "Marca conocida, pero viene de EE. UU. (llega 15–21 dic) y es A2.5: te puede quedar largo."
+     "n": "Kimono RDX BJJ azul A2",
+     "p": 145000,
+     "s": "Falabella · Insumaes",
+     "u": "https://www.falabella.com/falabella-cl/shop/jiu-jitsu",
+     "t": "Azul, de marca de lucha y en tu talla A2, con despacho en Chile."
     },
     {
      "n": "Fujimae Shaka 20 A2",
@@ -97,7 +104,7 @@
      "p": 19990,
      "s": "Falabella",
      "u": "https://www.falabella.com/falabella-cl/product/140511336/Calza-Corta-Punch-Everlast/140511337",
-     "t": "La más barata de marca que confirmé esta semana, de hombre y con despacho gratis."
+     "t": "La más barata de marca, de hombre. No pude reconfirmar el precio esta semana."
     },
     {
      "n": "Calza de compresión corta Everlast (blanca)",
@@ -163,5 +170,11 @@
    ]
   }
  ],
- "deals": []
+ "deals": [
+  {
+   "n": "Polera de compresión Under Armour HG Elite manga corta",
+   "u": "https://www.falabella.com/falabella-cl/shop/primera-capa-compresion-hombre",
+   "t": "Antes $49.990, ahora $29.990 (−40 %) en Falabella. Visto el 2 dic; sin fecha de término publicada."
+  }
+ ]
 }
