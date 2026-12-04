@@ -1,107 +1,122 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-04",
  "note": "Precios de referencia en Santiago, revisados 2 veces por semana (martes y viernes). Las ofertas cambian seguido: anota lo que pagas con el botón $.",
  "items": {
   "huevos": {
    "u": "bandeja 30",
    "p": {
-    "Feria (ODEPA)": 5264,
+    "Feria (ODEPA)": 5133,
     "Jumbo Santa Marta (oferta)": 8290,
     "Lider": 8390,
-    "Jumbo Cintazul (oferta)": 8690
+    "Jumbo Cuisine&Co": 8890
    },
-   "d": "01-dic"
+   "d": "04-dic"
   },
   "pollo": {
    "u": "kg",
    "p": {
     "Lider congelado 2 kg": 2495,
-    "Feria (ODEPA)": 3405,
+    "Feria (ODEPA)": 3366,
     "Lider trutro": 3690,
+    "Supermercado (ODEPA)": 3750,
     "Jumbo trutro Don Pollo 2 kg": 3790,
     "Tottus": 3790,
     "Jumbo trutro granel": 4090
    },
-   "d": "01-dic"
+   "d": "04-dic"
   },
   "lentejas": {
    "u": "kg",
    "p": {
+    "Jumbo Máxima 6 mm": 2490,
+    "Jumbo Banquete 4 mm (oferta)": 2590,
     "Lider": 2590,
-    "Jumbo Iansa 4 mm (oferta)": 2865,
     "Unimarc": 2890,
-    "Jumbo Cuisine&Co (oferta)": 2990
+    "Jumbo Cuisine&Co (oferta)": 2990,
+    "Feria 6 mm (ODEPA)": 3350
    },
-   "d": "27-nov"
+   "d": "04-dic"
   },
   "porotos": {
    "u": "kg",
    "p": {
-    "Jumbo negros (oferta)": 2176,
+    "Jumbo negros Cuisine&Co (oferta)": 1990,
     "Lider": 2290,
-    "Banquete": 2390
+    "Jumbo hallados Banquete (oferta)": 2890,
+    "Feria tórtola (ODEPA)": 3390
    },
-   "d": "24-nov"
+   "d": "04-dic"
   },
   "garbanzos": {
    "u": "kg",
    "p": {
-    "Jumbo": 2790,
-    "Lider": 2990
+    "Jumbo Cuisine&Co (oferta)": 2990,
+    "Lider": 2990,
+    "Jumbo Banquete (oferta)": 3000,
+    "Feria (ODEPA)": 3377
    },
-   "d": "24-nov"
+   "d": "04-dic"
   },
   "atun": {
    "u": "lata 160 g",
    "p": {
+    "Jumbo Cuisine&Co 140 g (3 x $2.990)": 997,
     "La Romana 140 g": 1000,
-    "Angelmo (oferta)": 1090,
-    "Lider": 1190
+    "Lider": 1190,
+    "Jumbo Angelmo (online -20%)": 1208
    },
-   "d": "24-nov"
+   "d": "04-dic"
   },
   "arroz": {
    "u": "kg",
    "p": {
     "Tottus (oferta)": 1000,
     "Lider delgado": 1290,
+    "Jumbo Cuisine&Co G2 (oferta)": 1390,
+    "Supermercado G2 delgado (ODEPA)": 1554,
+    "Jumbo Banquete G1 (oferta)": 1680,
     "Santa Isabel": 2000
    },
-   "d": "24-nov"
+   "d": "04-dic"
   },
   "molida": {
    "u": "500 g",
    "p": {
     "Lider 10%": 4750,
     "Tottus 7% (oferta)": 4990,
-    "Jumbo": 5990
+    "Jumbo 10% Cuisine&Co": 5990
    },
-   "d": "24-nov"
+   "d": "04-dic"
   },
   "leche": {
    "u": "litro",
    "p": {
+    "Jumbo Loncoleche (oferta)": 980,
     "Lider": 1000,
-    "Unimarc Soprole": 1150,
-    "Unimarc Los Peumos": 1190
+    "Jumbo Cuisine&Co (oferta)": 1000,
+    "Jumbo Colun (oferta)": 1080,
+    "Unimarc Soprole": 1150
    },
-   "d": "24-nov"
+   "d": "04-dic"
   },
   "avena": {
    "u": "kg",
    "p": {
     "Lider": 1940,
-    "Tottus": 2414
+    "Tottus": 2414,
+    "Jumbo Vivo 700 g (oferta $1.990)": 2843
    },
-   "d": "24-nov"
+   "d": "04-dic"
   },
   "salsa": {
    "u": "200 g",
    "p": {
+    "Jumbo Cuisine&Co (3 x $1.390)": 463,
     "Lider pack 6": 482,
-    "Jumbo 2x$1.490": 745
+    "Jumbo Cuisine&Co": 690,
+    "Jumbo Talliani (2 x $1.490)": 745
    },
-   "d": "24-nov"
+   "d": "04-dic"
   },
   "fideos": {
    "u": "paquete 400 g",
@@ -109,81 +124,82 @@
     "Lider": 490,
     "Jumbo Cuisine&Co (3 x $1.790)": 597,
     "Jumbo Carozzi (3 x $2.500)": 833,
-    "Jumbo Trattoria (online)": 980
+    "Jumbo Trattoria (online)": 980,
+    "Supermercado (ODEPA)": 1020
    },
-   "d": "01-dic"
+   "d": "04-dic"
   },
   "papas": {
    "u": "kg",
    "p": {
-    "Feria": 1049,
-    "Supermercado": 2076
+    "Feria": 1043,
+    "Supermercado": 2145
    },
-   "d": "20-nov"
+   "d": "27-nov"
   },
   "zanahoria": {
    "u": "kg",
    "p": {
-    "Feria": 1256,
-    "Supermercado": 1527
+    "Feria": 1097,
+    "Supermercado": 1545
    },
-   "d": "20-nov"
+   "d": "27-nov"
   },
   "tomate": {
    "u": "kg",
    "p": {
-    "Feria": 1769,
-    "Supermercado": 2021
+    "Feria": 1547,
+    "Supermercado": 2052
    },
-   "d": "20-nov"
+   "d": "27-nov"
   },
   "zapitaliano": {
    "u": "unidad",
    "p": {
-    "Feria": 368,
+    "Feria": 370,
     "Supermercado": 886
    },
-   "d": "20-nov"
+   "d": "27-nov"
   },
   "zapallo": {
    "u": "kg",
    "p": {
-    "Feria": 2647,
-    "Supermercado": 3114
+    "Feria": 2667,
+    "Supermercado": 3248
    },
-   "d": "20-nov"
+   "d": "27-nov"
   },
   "lechuga": {
    "u": "unidad",
    "p": {
-    "Feria": 1123,
-    "Supermercado": 1409
+    "Feria": 1014,
+    "Supermercado": 1375
    },
-   "d": "20-nov"
+   "d": "27-nov"
   },
   "cebolla": {
    "u": "kg",
    "p": {
-    "Feria": 1517,
-    "Supermercado": 1850
+    "Feria": 1417,
+    "Supermercado": 1929
    },
-   "d": "20-nov"
+   "d": "27-nov"
   },
   "repollo": {
    "u": "unidad",
    "p": {
-    "Supermercado": 1744,
-    "Feria": 2768
+    "Supermercado": 1748,
+    "Feria": 2589
    },
-   "d": "20-nov"
+   "d": "27-nov"
   },
   "pan": {
    "u": "marraqueta kg",
    "p": {
-    "Supermercado": 2126,
-    "Panadería/almacén": 2416
+    "Supermercado (ODEPA)": 2133,
+    "Panadería/feria (ODEPA)": 2419
    },
-   "d": "20-nov"
+   "d": "27-nov"
   },
   "fruta": {
    "u": "plátano kg",
@@ -191,17 +207,17 @@
     "Jumbo": 1450,
     "Jumbo Barraganette": 1990
    },
-   "d": "24-nov"
+   "d": "04-dic"
   },
   "quesillo": {
    "u": "320 g",
    "p": {
     "Lider Colun light (oferta)": 2190,
-    "Jumbo Colun": 2290,
     "Lider Colun tradicional": 2550,
-    "Jumbo Colun light pote": 2810
+    "Jumbo Colun": 2700,
+    "Jumbo Colun light": 2810
    },
-   "d": "01-dic"
+   "d": "04-dic"
   },
   "soya": {
    "u": "kg",
@@ -209,7 +225,7 @@
     "Jumbo granel": 6290,
     "Jumbo Mi Tierra (300 g)": 9500
    },
-   "d": "24-nov"
+   "d": "04-dic"
   },
   "mote": {
    "u": "kg",
@@ -222,16 +238,18 @@
   "congelados": {
    "u": "kg",
    "p": {
+    "Jumbo Cuisine&Co 500 g (3x2)": 2520,
+    "Jumbo espinaca Cuisine&Co 500 g (3x2)": 2786,
     "Jumbo choclo Cuisine&Co 1 kg": 3240,
-    "Jumbo primavera Minuto Verde 500 g": 3380
+    "Jumbo Minuto Verde 500 g (oferta)": 3380
    },
-   "d": "24-nov"
+   "d": "04-dic"
   },
   "pimenton": {
    "u": "unidad",
    "p": {
-    "Feria rojo (ODEPA)": 1045,
-    "Supermercado rojo (ODEPA)": 1817,
+    "Feria rojo (ODEPA)": 1021,
+    "Supermercado rojo (ODEPA)": 1823,
     "Jumbo rojo": 1890
    },
    "d": "27-nov"
@@ -239,19 +257,24 @@
  },
  "promos": [
   {
-   "s": "Unimarc",
-   "d": "Jueves",
-   "t": "15% pagando con Unipay en unimarc.cl"
-  },
-  {
-   "s": "Feria",
-   "d": "Domingo",
-   "t": "Llega a la hora del cierre: verduras hasta 60% más baratas que el súper"
+   "s": "Jumbo",
+   "d": "Esta semana",
+   "t": "Leche descremada Loncoleche 1 L a $980, o 4 por 3 a $3.000"
   },
   {
    "s": "Jumbo",
    "d": "Esta semana",
-   "t": "Fideos Cuisine & Co 400 g, lleva 3 por $1.790; Carozzi 400 g, lleva 3 por $2.500"
+   "t": "Congelados Cuisine & Co 500 g (arvejas, choclo, primavera, espinaca): 3 por 2"
+  },
+  {
+   "s": "Jumbo",
+   "d": "Esta semana",
+   "t": "Legumbres Cuisine & Co en oferta: porotos negros 1 kg $1.990, lentejas y garbanzos 1 kg $2.990"
+  },
+  {
+   "s": "Jumbo",
+   "d": "Esta semana",
+   "t": "Fideos Cuisine & Co 400 g, lleva 3 por $1.790; salsa de tomate Cuisine & Co 200 g, lleva 3 por $1.390"
   },
   {
    "s": "Jumbo",
@@ -259,38 +282,45 @@
    "t": "Huevos Santa Marta grandes 30 un. a $8.290 (antes $9.950)"
   },
   {
-   "s": "Lider",
-   "d": "Esta semana",
-   "t": "Quesillo Colun light 320 g a $2.190 (antes $2.650)"
+   "s": "Feria",
+   "d": "Domingo",
+   "t": "Llega a la hora del cierre: verduras hasta 60% más baratas que el súper"
   }
  ],
  "src": [
+  "https://www.odepa.gob.cl/precios/mejores-alimentos-de-temporada?mobile=off",
+  "https://www.jumbo.cl/huevo-mediano-blanco-30-u-cuisine-and-co-1991094/p",
   "https://www.jumbo.cl/huevos-grandes-blancos-santa-marta-bandeja-30-unid/p",
-  "https://www.jumbo.cl/lacteos-huevos-y-congelados/huevos/huevos-tradicionales",
   "https://www.jumbo.cl/trutro-entero-de-pollo-kg/p",
-  "https://www.jumbo.cl/despensa/fideos-pastas-y-salsas/pastas-y-fideos",
+  "https://www.jumbo.cl/trutro-pollo-enter-2072118-kg/p",
+  "https://www.jumbo.cl/carne-molida-vacuno-10-500g-prodj-1995701/p",
+  "https://www.jumbo.cl/busca/despensa/arroz-quinoa-cuscus/arroz",
+  "https://www.jumbo.cl/arroz-cuisine-and-co-g2-grano-largo-ancho1kg-1888809/p",
+  "https://www.jumbo.cl/despensa/legumbres/lentejas?page=1",
+  "https://www.jumbo.cl/busqueda/despensa/legumbres?page=1",
+  "https://www.jumbo.cl/jumbo-ofertas/despensa/legumbres",
+  "https://www.jumbo.cl/garbanzos-pelados-1-kg-cuisine-and-co-1840322/p",
+  "https://www.jumbo.cl/atun-angelmo-lomitos-en-agua-104-g-drenado-1841854/p",
+  "https://www.jumbo.cl/atun-cuisine-and-co-lomitos-en-agua-91-g-drenado-140-g-neto-2017687/p",
+  "https://www.jumbo.cl/busqueda/despensa/cereales-avenas-y-barras/avena-y-granola?ft=avena",
+  "https://www.jumbo.cl/busqueda/lacteos-huevos-y-congelados/leches/leche-liquida?ft=leche+descremada",
+  "https://www.jumbo.cl/jumbo-ofertas/despensa/fideos-pastas-y-salsas",
+  "https://www.jumbo.cl/busca/despensa/fideos-pastas-y-salsas",
+  "https://www.jumbo.cl/quesillo-colun-pack-2-unidades-potes-de-160-g-c-u/p",
   "https://www.jumbo.cl/quesillo-light-colun-2-unidades-160-g-cu/p",
+  "https://www.jumbo.cl/platano-granel/p",
+  "https://www.jumbo.cl/proteina-de-soya-granel-2047111-kg/p",
+  "https://www.jumbo.cl/busca/lacteos-huevos-y-congelados/verduras-congeladas/choclos-arvejas-y-primaveras?page=1",
+  "https://www.jumbo.cl/jumbo-ofertas/lacteos-huevos-y-congelados/verduras-congeladas",
   "https://super.lider.cl/v/quesos-frescos-colun-sin-sello",
   "https://super.lider.cl/ip/00218152000000",
   "https://super.lider.cl/ip/arroz-y-legumbres/00780874360292",
   "https://super.lider.cl/v/porotos-1-kg",
-  "https://www.jumbo.cl/busca/despensa/legumbres",
   "https://super.lider.cl/browse/marcas-propias/nuestras-marcas/lider/69507955_30193274_77297815",
-  "https://www.odepa.gob.cl/precios/mejores-alimentos-de-temporada",
-  "https://www.odepa.gob.cl/precios/mejores-alimentos-de-temporada?mobile=off",
-  "https://www.jumbo.cl/busqueda/quesos-y-fiambres/quesos/chacras-frescos-y-quesillos",
-  "https://www.jumbo.cl/platano-granel/p",
   "https://www.jumbo.cl/platano-barraganette-jumbo-1-kg-6-unidades-aprox-granel/p",
-  "https://www.jumbo.cl/proteina-de-soya-granel-2047111-kg/p",
   "https://www.jumbo.cl/carne-de-soya-mi-tierra-bolsa-300-g/p",
   "https://www.jumbo.cl/trigo-mote-oso-1-kg/p",
   "https://www.jumbo.cl/trigo-mote-oso-500-g/p",
-  "https://www.jumbo.cl/congelados/verduras-congeladas/choclos-y-arvejas",
-  "https://www.jumbo.cl/pimiento-rojo-extra/p",
-  "https://www.jumbo.cl/trutro-pollo-enter-2072118-kg/p",
-  "https://www.jumbo.cl/jumbo-ofertas/carnes-y-pescados/pollo",
-  "https://www.jumbo.cl/lenteja-4mm-iansagro-1kg/p",
-  "https://www.jumbo.cl/lentejas-6-mm-1-kg-cuisine-and-co-1840316/p",
-  "https://jumbo.cl/black-friday"
+  "https://www.jumbo.cl/pimiento-rojo-extra/p"
  ]
 }
