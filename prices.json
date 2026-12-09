@@ -253,6 +253,31 @@
     "Jumbo rojo": 1890
    },
    "d": "27-nov"
+  },
+  "jurel": {
+   "u": "lata 425 g",
+   "p": {
+    "Lider (lata)": 1390,
+    "Jumbo San José 425 g": 2360
+   },
+   "d": "09-dic"
+  },
+  "yogur": {
+   "u": "pote 120 g",
+   "p": {
+    "Lider Nestlé (9 x $2.000)": 222,
+    "Lider Soprole (4 x $1.000)": 250,
+    "Jumbo Soprole": 320
+   },
+   "d": "09-dic"
+  },
+  "mani": {
+   "u": "kg",
+   "p": {
+    "Mercado Libre sin sal 1 kg": 3290,
+    "Jumbo King 500 g": 6980
+   },
+   "d": "09-dic"
   }
  },
  "promos": [

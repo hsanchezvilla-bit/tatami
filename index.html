@@ -546,6 +546,24 @@ ol.tsteps{list-style:none;margin:0;padding:0;counter-reset:t}ol.tsteps li{counte
 .fun-o{display:grid;gap:8px}.fun-o button{text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);border-radius:14px;padding:12px 14px;font:500 15px Inter,sans-serif}.fun-o button:active{transform:scale(.98)}
 .fun-o button.ok{background:rgba(200,242,90,.15);border-color:var(--red);color:var(--red);font-weight:700}.fun-o button.no{background:rgba(192,38,45,.15);border-color:#c0262d}.fun-o button:disabled{opacity:1} /* revisión: foco visible, táctil y accesibilidad */ a:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,[role=button]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}#dPrev,#dNext{min-width:44px;min-height:44px}#ruta .seg button,[data-tst]{min-height:44px}#tr .trsub button[data-tr=pause]{flex:0 0 auto;min-width:96px}#tr.paused .ring b{opacity:.55}#tr.paused #trc{stroke:#8E97A6!important}.bkage{margin:8px 0 0}.bkage.old{color:#f5b942}
 </style>
+<style>
+.cmHoy h3{margin:0 0 2px}.cmHoy .cmSub{font-size:13px;color:var(--mut);margin:0 0 10px}
+.cmMeal{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
+.cmMeal:first-of-type{border-top:0}.cmMeal b{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.cmMeal span{font-size:15px;line-height:1.35}.cmMeal.big span{font-size:17px;font-weight:700}
+.cmTag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin:0 6px 0 0}
+.cmTag.s1,.cmLeg .s1{background:rgba(61,220,151,.15);color:#3ddc97}.cmTag.s2,.cmLeg .s2{background:rgba(242,166,90,.15);color:#f2a65a}
+.cmTag.k{background:var(--redbg);color:var(--red)}
+.cmLeg{display:flex;gap:8px;align-items:center;font-size:12px;margin:10px 0}.cmLeg span{border-radius:999px;padding:3px 10px}
+.cmGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cmGrid .h{font-size:11px;color:var(--mut);text-align:center;padding-bottom:2px}
+.cmGrid button{min-height:58px;border-radius:10px;border:1px solid transparent;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px;font-weight:700;color:var(--ink)}
+.cmGrid button i{font-style:normal;font-size:10px;font-weight:600;line-height:1.1;color:var(--mut);text-align:center}
+.cmGrid button.s1{background:rgba(61,220,151,.10)}.cmGrid button.s2{background:rgba(242,166,90,.10)}
+.cmGrid button.hoy{border-color:var(--red)}.cmGrid button.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.cmGrid .x{min-height:58px}
+.cmShop li{margin-bottom:6px}
+</style>
 </head>
 <body>
 
@@ -611,8 +629,9 @@ ol.tsteps{list-style:none;margin:0;padding:0;counter-reset:t}ol.tsteps li{counte
 <section class="view" id="v-comida"><div class="wrap">
 <h1>Nutrición para el tatami</h1>
 <div class="belt" aria-hidden="true"></div>
-<div class="seg" id="nseg"><button data-s="plan" class="on">Mi plan</button><button data-s="rec">Recetas</button><button data-s="prep">Meal prep</button><button data-s="shop">Compras</button></div>
+<div class="seg" id="nseg" style="grid-template-columns:repeat(5,minmax(0,1fr))"><button data-s="plan" class="on">Mi plan</button><button data-s="cal">Menú</button><button data-s="rec">Recetas</button><button data-s="prep">Meal prep</button><button data-s="shop">Compras</button></div>
 <div class="sub on" id="s-plan">
+<div class="card cmHoy" id="cmHoy"></div>
 <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>Tu meta</h3><select id="goalSel" aria-label="Objetivo"><option value="rapido">Déficit rápido (bajar rápido)</option><option value="grasa">Bajar grasa e IMC</option><option value="recompo">Recomposición (grasa ↓, músculo ↑)</option><option value="rend">Rendimiento en BJJ</option></select></div>
 <p class="sm mut" style="margin:10px 0 6px">¿Qué día es hoy?</p><div class="seg" id="dtypes" style="grid-template-columns:repeat(3,1fr);position:static"></div>
 <div class="kpis" id="tgt" style="margin:12px 0 0"></div>
@@ -633,6 +652,14 @@ ol.tsteps{list-style:none;margin:0;padding:0;counter-reset:t}ol.tsteps li{counte
 <li><b>Si usas medicamentos para dormir:</b> el horario de la dosis en los días después de un turno de noche conversalo con tu médico. No lo ajustes por tu cuenta.</li>
 <li><b>Día después de un turno de 24 h:</b> no se entrena. Sol al despertar, caminar y comer normal.</li></ul></div>
 <div class="card"><div class="row" style="justify-content:space-between"><h3>Tu menú de hoy</h3><button id="regen" class="sm">Otro menú ↻</button></div><div id="dayList" style="margin-top:6px"></div><div id="dayMacros" style="margin-top:6px"></div></div>
+</div>
+<div class="sub" id="s-cal">
+<div class="card cmHoy" id="cmDay"></div>
+<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><button class="sm" id="cmPrev" aria-label="Mes anterior">‹</button><h3 id="cmMes" style="margin:0">Enero 2027</h3><button class="sm" id="cmNext" aria-label="Mes siguiente">›</button></div>
+<div class="cmLeg"><span class="s1">Semana 1</span><span class="s2">Semana 2</span><span class="mut">Toca un día</span></div>
+<div id="cmGrid" class="cmGrid"></div></div>
+<div class="card"><h3>Compras de la semana</h3><div id="cmShop"></div></div>
+<div class="card"><h3>Cómo funciona</h3><ul class="c" style="margin:6px 0 0"><li><b>Se cocina solo el domingo</b> para toda la semana. Lunes a miércoles al refri; jueves a sábado al congelador, y se saca la noche del miércoles.</li><li><b>Las comidas no tienen hora:</b> "al despertar", "comida grande", "en el turno" y "última comida", según te calce el turno.</li><li><b>Lechuga y repollo libres</b>, aliñados con limón, sal y máximo 1 cucharadita de aceite.</li><li><b>Sin huevo ese día:</b> jurel. Nada de bebidas ni jugos. El domingo, libre en familia.</li></ul></div>
 </div>
 <div class="sub" id="s-rec"><div class="chips" id="rfilt" style="margin-bottom:12px"></div><div id="rlist" class="rgrid"></div></div>
 <div class="sub" id="s-prep">
@@ -6006,13 +6033,13 @@ const PRICE_FALLBACK={"updated": "2026-11-24", "note": "Precios de referencia en
 let PRICES=PRICE_FALLBACK;
 fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){PRICES=j;try{renderShop()}catch(_){}}}).catch(()=>{});
 let plog=st.get('bjj_plog',{});
-const PK=[['salsa',/salsa de tomate/i],['jurel',/jurel/i],['pimenton',/pimentón/i],['zapitaliano',/zapallo italiano/i],['huevos',/huevo/i],['pollo',/\bpollo|trutro|pechuga/i],['molida',/carne molida/i],['arroz',/arroz/i],['lentejas',/lenteja/i],['porotos',/poroto/i],['garbanzos',/garbanzo/i],['atun',/atún/i],['avena',/avena/i],['leche',/leche/i],['papas',/papa/i],['cebolla',/cebolla/i],['zanahoria',/zanahoria/i],['zapallo',/zapallo/i],['lechuga',/lechuga/i],['repollo',/repollo/i],['tomate',/tomate/i],['fruta',/plátano|manzana/i],['fideos',/fideo/i],['soya',/soya/i],['quesillo',/quesillo/i],['pan',/marraqueta|pan\b/i],['mote',/mote/i],['congelados',/congelad|espinaca|arveja|choclo/i],['condimentos',/comino|orégano|merkén|ají|ajo/i]];
+const PK=[['salsa',/salsa de tomate/i],['jurel',/jurel/i],['yogur',/yogur/i],['mani',/maní/i],['pimenton',/pimentón/i],['zapitaliano',/zapallo italiano/i],['huevos',/huevo/i],['pollo',/\bpollo|trutro|pechuga/i],['molida',/carne molida/i],['arroz',/arroz/i],['lentejas',/lenteja/i],['porotos',/poroto/i],['garbanzos',/garbanzo/i],['atun',/atún/i],['avena',/avena/i],['leche',/leche/i],['papas',/papa/i],['cebolla',/cebolla/i],['zanahoria',/zanahoria/i],['zapallo',/zapallo/i],['lechuga',/lechuga/i],['repollo',/repollo/i],['tomate',/tomate/i],['fruta',/plátano|manzana|fruta/i],['fideos',/fideo/i],['soya',/soya/i],['quesillo',/quesillo/i],['pan',/marraqueta|pan\b/i],['mote',/mote/i],['congelados',/congelad|espinaca|arveja|choclo/i],['condimentos',/comino|orégano|merkén|ají|ajo/i]];
 const PKEY=t=>{for(const[k,r]of PK)if(r.test(t))return k;return 'otro'};
 const PLACE={feria:{n:'Feria libre',e:'🥬',w:'Lo más barato en verduras, fruta y papas: suele salir entre 30 y 50 % menos que el supermercado. Ve al final de la mañana para mejores precios.'},
 bod:{n:'aCuenta / Lider / Mayorista 10',e:'🛒',w:'Abarrotes, lácteos y huevos al precio más bajo de cadena. Revisa la marca propia.'},
 pollo:{n:'Tottus · martes con CMR',e:'🍗',w:'Martes 20 % en pollo y pavo pagando con tu CMR. Si no puedes ese día, carnicería del barrio o Lider.'},
 vacuno:{n:'Tottus · miércoles con CMR',e:'🥩',w:'Miércoles 20 % en carne de vacuno con CMR. Pide carne molida de menos grasa.'}};
-const WHERE={zapitaliano:'feria',huevos:'bod',pollo:'pollo',molida:'vacuno',arroz:'bod',lentejas:'bod',porotos:'bod',garbanzos:'bod',atun:'bod',avena:'bod',leche:'bod',papas:'feria',cebolla:'feria',zanahoria:'feria',zapallo:'feria',lechuga:'feria',repollo:'feria',tomate:'feria',fruta:'feria',fideos:'bod',soya:'bod',quesillo:'bod',pan:'bod',mote:'bod',congelados:'bod',salsa:'bod',condimentos:'feria',otro:'bod'};
+const WHERE={jurel:'bod',yogur:'bod',mani:'bod',zapitaliano:'feria',huevos:'bod',pollo:'pollo',molida:'vacuno',arroz:'bod',lentejas:'bod',porotos:'bod',garbanzos:'bod',atun:'bod',avena:'bod',leche:'bod',papas:'feria',cebolla:'feria',zanahoria:'feria',zapallo:'feria',lechuga:'feria',repollo:'feria',tomate:'feria',fruta:'feria',fideos:'bod',soya:'bod',quesillo:'bod',pan:'bod',mote:'bod',congelados:'bod',salsa:'bod',condimentos:'feria',otro:'bod'};
 const $$=n=>'$'+Math.round(n).toLocaleString('es-CL');
 function bestPrice(k){const ref=(PRICES.items||{})[k],mine=(plog[k]||[]).slice(-6);let b=null;if(ref)for(const s in ref.p){const v=ref.p[s];if(!b||v<b.v)b={s,v,u:ref.u,src:'ref',d:ref.d}}for(const m of mine)if(!b||m.v<b.v||b.src==='ref'&&m.v<=b.v)b={s:m.s,v:m.v,u:m.u||(ref&&ref.u)||'',src:'tuyo',d:m.d};return b}
 let shopMode=st.get('bjj_shopmode','mes');
@@ -6024,11 +6051,13 @@ else if(/^bandeja de 30/i.test(q)){o.u['bandejas de 30']=(o.u['bandejas de 30']|
 else if(q)o.raw.push(q)});
 const f=v=>(Math.round(v*10)/10).toString().replace('.',',');
 return [...M.values()].map(o=>{const parts=Object.entries(o.u).map(([u,v])=>`${f(v)} ${u}`);if(o.raw.length)parts.push(o.raw.length>1&&o.raw.every(r=>r===o.raw[0])?(/^revisa/.test(o.raw[0])?o.raw[0]:`${o.raw[0]} ×${o.raw.length}`):[...new Set(o.raw)].join(' + '));return o.n+(parts.length?' · '+parts.join(' + '):(o.c>1?' · ×'+o.c:''))})}
+const CW0=new Date(2027,0,4);function calK(){const d=new Date();return Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-CW0)/6048e5)}function calW(){return ((calK()%2)+2)%2===0?1:2}function calMon(){const m=new Date(CW0.getTime()+calK()*6048e5);return m.getDate()+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m.getMonth()]}function calSK(){return shopMode==='mes'?'bjj_shopc_m'+Math.floor(calK()/4):'bjj_shopc_w'+calK()}
+function calWeek(w){const C=['Marraquetas · 12','Jurel · 2 latas','Huevos · 6 unidades','Yogur · 6 unidades','Avena · ½ kg','Maní · ½ kg','Plátanos · 6','Fruta de la feria · 1 kg','Arroz · ½ kg','Lechuga · 2','Repollo · ½','Zapallo · 1 kg','Cebolla · 1 kg','Zanahoria · ½ kg','Ajo, comino, orégano, sal'];return w===1?['Lentejas · ¾ kg','Pollo trutro · 1,5 kg','Papas · 2 kg',...C]:['Porotos · ¾ kg','Soya texturizada · 300 g','Fideos · 1 kg','Salsa de tomate · 2 sachets','Papas · 1 kg',...C]}
 function monthMenus(){return [0,1,2,3].map(k=>MP[(((MPW+k)%MP.length)+MP.length)%MP.length])}
-function renderShop(){const MON=shopMode==='mes';const LIST=MON?aggShop(monthMenus().map(m=>m.shop||BASE_SHOP)):SHOP;const SK=MON?'bjj_shopm_'+MPW:null;const shopS=MON?st.get(SK,{}):shop;const groups={};LIST.forEach((s,i)=>{const k=PKEY(s),pl=WHERE[k]||'bod';(groups[pl]=groups[pl]||[]).push({s,i,k})});
+function renderShop(){const MON=shopMode==='mes';const LIST=MON?aggShop([calWeek(1),calWeek(1),calWeek(2),calWeek(2)]):calWeek(calW());const SK=calSK();const shopS=st.get(SK,{});const groups={};LIST.forEach((s,i)=>{const k=PKEY(s),pl=WHERE[k]||'bod';(groups[pl]=groups[pl]||[]).push({s,i,k})});
 const order=['feria','bod','pollo','vacuno'];const today=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][new Date().getDay()];
-const promos=(PRICES.promos||[]).map(p=>`<span class="pz ${p.d===today?'hoy':''}"><b>${p.d}${p.d===today?' · hoy':''}</b> ${p.s}: ${p.t}</span>`).join('');
-$('#shop').innerHTML=`<div class="seg" id="shopSeg" style="margin:0 0 12px"><button data-sm="mes" class="${MON?'on':''}">Compra del mes</button><button data-sm="sem" class="${MON?'':'on'}">Esta semana</button></div>${MON?`<p class="sm" style="margin:0 0 10px"><b>4 semanas de meal prep en una compra:</b> ${monthMenus().map(m=>m.e+' '+m.n).join(' · ')}.</p><p class="sm mut" style="margin:0 0 12px">Despensa y carnes, de una vez (las carnes van al freezer en porciones). Verduras, fruta, leche y huevos duran menos: compra la mitad ahora y la otra mitad a mitad de mes.</p>`:''}<div class="pinfo"><span class="sm mut">Precios de referencia actualizados al ${(PRICES.updated||'').split('-').reverse().join('-')}. Toca <b>$</b> para anotar lo que pagaste: la app recuerda dónde te salió más barato.</span></div>`+
+const promos=(PRICES.promos||[]).filter(p=>!/leche|congelad|carne molida|atún|quesillo/i.test(p.t)).map(p=>`<span class="pz ${p.d===today?'hoy':''}"><b>${p.d}${p.d===today?' · hoy':''}</b> ${p.s}: ${p.t}</span>`).join('');
+$('#shop').innerHTML=`<div class="seg" id="shopSeg" style="margin:0 0 12px"><button data-sm="mes" class="${MON?'on':''}">Compra del mes</button><button data-sm="sem" class="${MON?'':'on'}">Esta semana</button></div>${MON?`<p class="sm" style="margin:0 0 10px"><b>4 semanas del calendario en una compra:</b> 2 de la semana 1 (lentejas y pollo) y 2 de la semana 2 (porotos y fideos boloñesa de soya).</p><p class="sm mut" style="margin:0 0 12px">Despensa y pollo, de una vez (el pollo va al congelador en porciones). Verduras, fruta, pan y yogur duran menos: compra eso cada semana.</p>`:`<p class="sm" style="margin:0 0 12px"><b>${calW()===1?'Semana 1 · lentejas y pollo':'Semana 2 · porotos y fideos boloñesa de soya'}</b> (lunes ${calMon()}). Unos $20.000 para ti.</p>`}<div class="pinfo"><span class="sm mut">Precios de referencia actualizados al ${(PRICES.updated||'').split('-').reverse().join('-')}. Toca <b>$</b> para anotar lo que pagaste: la app recuerda dónde te salió más barato.</span></div>`+
 (promos?`<div class="pzs">${promos}</div>`:'')+
 order.filter(o=>groups[o]).map(o=>{const P=PLACE[o];return `<div class="pgrp"><div class="pgh"><span>${P.e}</span><div><b>${P.n}</b><small>${P.w}</small></div></div>${groups[o].map(({s,i,k})=>{const b=bestPrice(k);return `<div class="prow"><label class="chk ${shopS[i]?'done':''}"><input type="checkbox" data-i="${i}" ${shopS[i]?'checked':''}><span>${s}${b?`<small class="pb">${b.src==='tuyo'?'Tu mejor precio':'Más barato'}: ${b.s} ${$$(b.v)}${b.u?' / '+b.u:''}</small>`:''}</span></label><button class="pbtn" data-pk="${k}" data-pn="${s.replace(/"/g,'')}" aria-label="Anotar precio">$</button></div>`}).join('')}</div>`}).join('')+
 `<div class="plinks"><a class="btn" href="https://www.sernac.cl/app/cotizador-precios" target="_blank" rel="noopener">Comparar en el cotizador del SERNAC</a><a class="btn" href="https://www.odepa.gob.cl/precios/consumidor" target="_blank" rel="noopener">Precios de feria (ODEPA)</a></div>`}
@@ -6042,9 +6071,9 @@ let store='Feria';$('#pst').onclick=e=>{const b=e.target.closest('[data-st]');if
 $('#psave').onclick=()=>{const v=+$('#pv').value.replace(/\D/g,'');if(!v){toast('Escribe el precio');return}(plog[k]=plog[k]||[]).push({s:store,v,u:$('#pu').value.trim(),d:new Date().toLocaleDateString('es-CL',{day:'numeric',month:'short'})});st.set('bjj_plog',plog);closeRec();renderShop();toast('Precio guardado')}}
 document.addEventListener('click',e=>{const b=e.target.closest('.pbtn');if(b)openPrice(b.dataset.pk,b.dataset.pn)});
 
-$('#shop').onchange=e=>{const i=e.target.dataset.i;if(i===undefined)return;if(shopMode==='mes'){const K='bjj_shopm_'+MPW,o=st.get(K,{});o[i]=e.target.checked;st.set(K,o)}else{shop[i]=e.target.checked;st.set('bjj_shop_'+mpCur().id,shop)}renderShop()};
+$('#shop').onchange=e=>{const i=e.target.dataset.i;if(i===undefined)return;const K=calSK(),o=st.get(K,{});o[i]=e.target.checked;st.set(K,o);renderShop()};
 $('#shop').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(!b)return;shopMode=b.dataset.sm;st.set('bjj_shopmode',shopMode);renderShop()});
-$('#clr').onclick=()=>{if(shopMode==='mes')st.set('bjj_shopm_'+MPW,{});else{shop={};st.set('bjj_shop_'+mpCur().id,shop)}renderShop();toast('Lista reiniciada')};
+$('#clr').onclick=()=>{st.set(calSK(),{});renderShop();toast('Lista reiniciada')};
 
 /* ---------- aprender ---------- */
 $('#ladder').innerHTML=[["esp","Pegada de costas (espalda)"],["mon","Montada"],["rod","Joelho na barriga"],["cien","100 kg (control lateral)"],["gua","Guarda fechada (abajo)"]].map((r,i)=>`<div data-show="${r[0]}" style="cursor:pointer"><span>${i+1}. ${r[1]}</span><span class="sm">Ver ›</span></div>`).join('');
@@ -6573,6 +6602,40 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-fa]');if(f
 const d=e.target.closest('[data-dial]');if(!d)return;const t=d.dataset.dial;if(t==='rec'){const m=document.getElementById('more');if(m)m.open=true}if(t==='sem'){const m=document.getElementById('more');if(m)m.open=true}if(t==='rec')rd()?$('#ready').scrollIntoView({behavior:'smooth',block:'center'}):openCheckin();else if(t==='sem'){selDay=todayIdx;renderWeek();$('#wstrip').scrollIntoView({behavior:'smooth',block:'start'})}else go('progreso')});
 [renderWeek,renderLevel,renderList,renderDetail,renderMenu,renderShop,renderCook,useMP,renderRuta,renderGear,renderDay,renderHoy,renderHero,renderBadges,renderPlan,renderRecs,renderBelt,renderCoach,renderAv,renderQuick,renderHeat,renderReady,renderLoad].forEach(f=>{try{f()}catch(e){console.error('init',f.name,e)}});document.body.dataset.disc=discOf(EX[cur].g)||'pes';setVid($('#fig'),cur,vMode);setVid(F2,li,false);try{if(sessionStorage.getItem('spl'))$('#splash').remove();sessionStorage.setItem('spl',1)}catch(e){}setTimeout(()=>{const s=$('#splash');s&&s.remove()},1600);initGL();go(location.hash.slice(1)||'semana');
 }
+</script>
+<script>
+(function(){
+const W0=new Date(2027,0,4),SEM={1:{n:'Semana 1',a:'Lentejas con arroz y zapallo',b:'Pollo con papas cocidas',ia:'Lentejas',ib:'Pollo',buy:'Lentejas ¾ kg y 1 ½ kg de trutro de pollo.'},2:{n:'Semana 2',a:'Porotos con zapallo',b:'Fideos boloñesa de soya',ia:'Porotos',ib:'Fideos',buy:'Porotos ¾ kg, soya texturizada 300 g, fideos 1 kg y 2 sobres de salsa de tomate.'}};
+const DESP=['Pan con jurel','Avena con agua y plátano + 1 yogur','Pan con 1 huevo a la copa'],TURNO=['1 fruta y un puñado de maní','1 yogur y 1 fruta'],ENS=['lechuga','repollo'];
+const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const mid=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const wk=d=>{const k=Math.floor((mid(d)-W0)/6048e5);return ((k%2)+2)%2===0?1:2};
+const nd=d=>Math.round(mid(d)/864e5);
+function dia(d){const w=wk(d),S=SEM[w],g=d.getDay(),n=nd(d);let big,ico,tag='';
+if(g===0){big='Libre en familia';ico='Libre';tag='Cocinar la semana'}else{const A=(g===1||g===3||g===5);big=A?S.a:S.b;ico=A?S.ia:S.ib;if(g===3)tag='Sacar del congelador'}
+return{w,S,big,ico,tag,desp:DESP[n%3],turno:TURNO[n%2],ult:g===0?'Algo liviano: pan con jurel o 1 huevo, con '+ENS[n%2]:'½ porción de la comida grande con '+ENS[n%2]}}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function card(d,title){const x=dia(d),pre=mid(d)<new Date(2027,0,1);
+return `<h3>${esc(title)}</h3><p class="cmSub"><span class="cmTag s${x.w}">${x.S.n}</span>${x.tag?`<span class="cmTag k">${esc(x.tag)}</span>`:''}${pre?'El plan parte el 1 de enero; puedes partir antes.':''}</p>
+<div class="cmMeal"><b>Al despertar</b><span>${esc(x.desp)}</span></div>
+<div class="cmMeal big"><b>Comida grande</b><span>${esc(x.big)}${d.getDay()?' + '+(nd(d)%2?'repollo':'lechuga')+' libre':''}</span></div>
+<div class="cmMeal"><b>En el turno</b><span>${esc(x.turno)}</span></div>
+<div class="cmMeal"><b>Última comida</b><span>${esc(x.ult)}</span></div>`}
+let view=new Date(),sel=new Date();if(view<new Date(2027,0,1))view=new Date(2027,0,1);view=new Date(view.getFullYear(),view.getMonth(),1);
+function grid(){const g=document.getElementById('cmGrid');if(!g)return;document.getElementById('cmMes').textContent=MES[view.getMonth()]+' '+view.getFullYear();
+let h=['L','M','M','J','V','S','D'].map(x=>`<div class="h">${x}</div>`).join('');const f=(view.getDay()+6)%7;for(let i=0;i<f;i++)h+='<div class="x"></div>';
+const last=new Date(view.getFullYear(),view.getMonth()+1,0).getDate(),hoy=nd(new Date()),sn=nd(sel);
+for(let i=1;i<=last;i++){const d=new Date(view.getFullYear(),view.getMonth(),i),x=dia(d);h+=`<button data-d="${i}" class="s${x.w}${nd(d)===hoy?' hoy':''}${nd(d)===sn?' sel':''}" aria-label="${DN[d.getDay()]} ${i}: ${esc(x.big)}">${i}<i>${esc(x.ico)}</i></button>`}
+g.innerHTML=h;const day=document.getElementById('cmDay'),t=nd(sel)===hoy?'Hoy comes':DN[sel.getDay()]+' '+sel.getDate()+' de '+MES[sel.getMonth()].toLowerCase();day.innerHTML=card(sel,t);
+const S=SEM[wk(sel)];document.getElementById('cmShop').innerHTML=`<p class="sm mut" style="margin:4px 0 8px">Para la ${S.n.toLowerCase()} (la de ${DN[sel.getDay()].toLowerCase()} ${sel.getDate()}). Unos $20.000.</p><ul class="c cmShop"><li><b>Extra de la ${S.n.toLowerCase()}:</b> ${S.buy}</li><li><b>Siempre:</b> 12 panes, 2 latas grandes de jurel, 6 huevos, 6 yogures, ½ kg de avena, ½ kg de maní, plátanos y fruta de la feria, arroz.</li><li><b>Verduras:</b> 2 lechugas, ½ repollo, papas, zapallo, cebolla y zanahoria.</li></ul>`}
+function hoyCard(){const c=document.getElementById('cmHoy');if(!c)return;c.innerHTML=card(new Date(),'Hoy comes')+'<button class="sm" id="cmVer" style="margin-top:10px">Ver el calendario →</button>';
+const b=document.getElementById('cmVer');b.onclick=()=>{const t=document.querySelector('#nseg button[data-s="cal"]');t&&t.click();window.scrollTo(0,0)}}
+document.addEventListener('click',e=>{const b=e.target.closest('#cmGrid button');if(b){sel=new Date(view.getFullYear(),view.getMonth(),+b.dataset.d);grid();const d=document.getElementById('cmDay');d&&d.scrollIntoView({behavior:'smooth',block:'start'});return}
+if(e.target.closest('#cmPrev')){view=new Date(view.getFullYear(),view.getMonth()-1,1);grid()}if(e.target.closest('#cmNext')){view=new Date(view.getFullYear(),view.getMonth()+1,1);grid()}});
+function init(){hoyCard();grid()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)init()});
+})();
 </script>
 </body>
 </html>
