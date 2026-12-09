@@ -405,6 +405,16 @@ html body #hoy button.go,html body #hoy[data-d] button.go{background:var(--da)!i
 #tr .trmid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;padding:10px 0}
 #tr .ring{position:relative;width:200px;height:200px}#tr .ring svg{width:100%;height:100%;transform:rotate(-90deg)}#tr .ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 52px 'Space Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums}
 #tr .trlab{margin-top:8px;font-size:15px;color:var(--mut);text-align:center}#tr .dots{display:flex;gap:8px;margin-top:14px}#tr .dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.12)}#tr .dots i.ok{background:var(--red)}
+#v-progreso .atabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}#v-progreso .atabs button{flex:1 1 0;min-width:0;padding-left:4px!important;padding-right:4px!important;font-size:13.5px;white-space:nowrap}
+#soldado h3{margin:0;font:700 20px 'Space Grotesk',Inter,sans-serif}
+#soldado .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}#soldado .sgrid>div{background:rgba(127,127,127,.07);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+#soldado .sgrid span{font-size:12px;color:var(--mut)}#soldado .sgrid b{font:800 24px/1.1 'Space Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums}#soldado .sgrid em{font-style:normal;font-size:13px;font-weight:700}
+#soldado .sgrid .sp{background:rgba(200,242,90,.10);border:1px solid rgba(200,242,90,.18)}#soldado .sch{width:100%;height:auto;margin-top:12px}
+#soldado details.sform{margin-top:12px;border-top:1px solid rgba(127,127,127,.14);padding-top:4px}#soldado details.sform>summary{cursor:pointer;font-weight:600;padding:10px 0;list-style:none}#soldado details.sform>summary::-webkit-details-marker{display:none}
+#soldado .sf{display:flex;flex-direction:column;gap:10px}#soldado .sf label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+#soldado .sf input,#soldado .sf select{font-size:16px;padding:12px;border-radius:12px;border:1px solid rgba(127,127,127,.25);background:rgba(127,127,127,.06);color:var(--ink)}
+#soldado .sinfo{margin-top:14px;font-size:13.5px;line-height:1.45;color:var(--mut)}#soldado .sinfo b{color:var(--ink)}#soldado .sinfo ol{padding-left:18px;margin:6px 0}
+#soldado .shist>div{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(127,127,127,.1);font-size:13.5px}#soldado .shist button{border:0;background:none;color:var(--mut);font-size:14px;padding:4px 6px}
 #patio .reto{margin:-2px 0 14px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(200,242,90,.16),rgba(200,242,90,.04));border:1px solid rgba(200,242,90,.18)}
 #patio .rtop{display:flex;align-items:baseline;gap:8px}#patio .rtop span{font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--red);flex:1}#patio .rtop b{font:800 26px/1 'Space Grotesk',Inter,sans-serif}#patio .rtop em{font-style:normal;color:var(--mut);font-size:13px}
 #patio .rbar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 6px}#patio .rbar i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .6s var(--ease2,ease)}#patio .rsub{font-size:12.5px;color:var(--mut)}
@@ -5174,7 +5184,7 @@ const charts=$a('.card',pw).filter(c=>c!==reg&&!det.contains(c)&&c.id!=='beltCar
 const byT=re=>charts.find(c=>re.test((c.querySelector('h3')||c).textContent));
 const P={hoy:[reg],cuerpo:[byT(/Peso e IMC/),byT(/Cintura/),byT(/Proyección/)],bjj:[belt,lvl,byT(/Logros/)],hist:[byT(/Esta semana/),byT(/Constancia/),byT(/Carga/),byT(/Historial/)]};
 const used=new Set(Object.values(P).flat());charts.forEach(c=>{if(!used.has(c))P.hist.push(c)});P.hist.push(det);
-const tb=document.createElement('div');tb.className='seg atabs';tb.innerHTML='<button data-pt="hoy" class="on">Hoy</button><button data-pt="cuerpo">Cuerpo</button><button data-pt="bjj">Jiu-jitsu</button><button data-pt="hist">Historial</button>';
+const tb=document.createElement('div');tb.className='seg atabs';tb.innerHTML='<button data-pt="hoy" class="on">Hoy</button><button data-pt="cuerpo">Cuerpo</button><button data-pt="bjj">BJJ</button><button data-pt="hist">Historial</button>';
 const pn={};Object.keys(P).forEach(k=>{const d=document.createElement('div');d.className='apane'+(k==='hoy'?' on':'');d.dataset.pp=k;P[k].forEach(x=>x&&d.append(x));pn[k]=d});
 pw.innerHTML='';[h1,kp,ps,tb,pn.hoy,pn.cuerpo,pn.bjj,pn.hist].forEach(x=>x&&pw.append(x));
 tb.addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b)return;tb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));Object.values(pn).forEach(p=>p.classList.toggle('on',p.dataset.pp===b.dataset.pt));setTimeout(()=>dispatchEvent(new Event('resize')),30);try{renderCharts&&renderCharts()}catch(_){}try{renderWhtr()}catch(_){}})}
@@ -5400,7 +5410,7 @@ Object.assign(HOW,{
 const PAT=[
 {k:'P1',d:'Lunes',n:'Piernas y agarre',e:'🦵',q:'Fuerte',ids:['p_cuerda','c_inch','p_hip','goblet','zancada','p_granjero','p_manoamano','c_plank','p_bici']},
 {k:'P2',d:'Martes',n:'Suelo y movilidad',e:'🥋',q:'Liviano',ids:['p_escalera','c_inch','n_cam','n_upa','standup','c_crab','c_bear','cuello','p_bici']},
-{k:'P3',d:'Miércoles',n:'Torso, brazos y agarre',e:'💪',q:'Fuerte',ids:['p_cuerda','flex','toalla','press','inclinado','p_lateral','p_martillo','r_towel','hollow','p_bici']},
+{k:'P3',d:'Miércoles',n:'Torso, brazos y agarre',e:'💪',q:'Fuerte',ids:['p_cuerda','p_jalon','flex','toalla','press','p_remob','p_lateral','p_martillo','r_towel','hollow','p_bici']},
 {k:'P4',d:'Jueves',n:'Cadera de jiu-jitsu',e:'🌀',q:'Medio',ids:['p_escalera','c_cossack','puente','sitout','c_burpee','p_maleta','c_sidepl','p_bici']},
 {k:'P5',d:'Viernes',n:'Circuito + brazos',e:'🔥',q:'Medio',ids:['p_cuerda','c_inch','goblet','c_flex','c_slbridge','c_bear','c_burpee','p_triceps','p_lateral','c_vup','p_bici']},
 {k:'P6',d:'Sábado',n:'Piernas y core',e:'⚡',q:'Fuerte',ids:['p_escalera','p_rodpie','rdl','bulgara','c_cossack','p_granjero','p_manoamano','hollow','p_bici']},
@@ -5477,6 +5487,62 @@ const _tp=trPaint;let lastI=null,lastPh=null;trPaint=function(){_tp.apply(this,a
 const _ts=trStart;trStart=function(){lastI=null;lastPh=null;trEl.classList.remove('out');return _ts.apply(this,arguments)};
 const _tc=trClose;trClose=function(){if(RM.matches||!TR.on)return _tc.apply(this,arguments);trEl.classList.add('out');clearInterval(TR.int);setTimeout(()=>{trEl.classList.remove('out');_tc()},250)};
 }catch(err){console.log('motion',err)}})();
+/* ===== Ejercicios con banda ===== */
+Object.assign(EX,{
+p_jalon:{t:"Jalón con banda",g:"Extra",d:"3 × 12",r:"60 s",load:"Banda anclada arriba de la puerta",why:"Reemplaza la dominada: es el mismo tirón vertical que usas para controlar y mantener a alguien pegado a ti.",a:X(S,{e:[93,18],w:[95,2]}),b:X(S,{e:[86,52],w:[92,40]}),c:["Brazos estirados arriba agarrando la banda","Tira los codos hacia las costillas","Junta los omóplatos abajo y vuelve lento"]},
+p_remob:{t:"Remo con banda",g:"Extra",d:"3 × 12",r:"60 s",load:"Banda anclada a la altura del pecho",why:"Tirón horizontal: lo que haces al traer al rival hacia ti con el cuello de la solapa o la manga.",a:X(S,{e:[104,48],w:[118,46]}),b:X(S,{e:[78,56],w:[92,54]}),c:["Brazos estirados al frente","Tira hacia el ombligo con codos pegados","Junta los omóplatos 1 s y vuelve lento"]},
+});
+Object.assign(LVX,{p_jalon:[{d:'2 × 10',load:'Banda liviana o media'},null,null,null],p_remob:[{d:'2 × 12'},null,null,null]});
+Object.assign(HOW,{
+"Jalón con banda":["Ancla la banda arriba de la puerta (ancla de puerta o un nudo en la banda, cerrando la puerta encima). Ponte de pie o de rodillas mirando la puerta, a un paso, y agarra la banda con los brazos estirados hacia arriba.","Saca un poco el pecho y deja la cadera levemente atrás|Tira los codos hacia abajo, hacia tus costillas, como si hicieras una dominada|Abajo, junta los omóplatos 1 segundo|Vuelve arriba en 2–3 segundos sin soltar la tensión","Bota aire al tirar.","Tirar con los brazos encogiendo los hombros, o balancear el cuerpo.","Dorsales (los costados de la espalda) y bíceps.","Párate más cerca de la puerta o usa una banda más liviana."],
+"Remo con banda":["Ancla la banda en la puerta a la altura del pecho, con la puerta cerrada hacia el lado contrario a ti. Párate mirando la puerta, a un paso, con los brazos estirados y la banda tensa.","Rodillas apenas dobladas, pecho alto|Tira hacia el ombligo con los codos pegados al cuerpo|Junta los omóplatos 1 segundo|Vuelve lento hasta estirar los brazos","Bota aire al tirar.","Echarte hacia atrás con el cuerpo en vez de tirar con la espalda.","Espalda media y bíceps.","Acércate a la puerta o usa una banda más liviana."],
+});
+/* ===== Test del soldado (Ejército de Chile, hombres 25–30) ===== */
+const SOLD={pull:{n:'Dominadas',u:'reps',r4:3,r7:15},abs:{n:'Abdominales 1 min',u:'reps',r4:30,r7:60},run:{n:'Trote 2.400 m',u:'tiempo',t4:718,t7:618}};
+function soldNota(k,v){if(v==null||v==='')return null;const s=SOLD[k];let n;
+if(k==='run'){if(v<=s.t7)n=7;else if(v<=s.t4)n=4+3*(s.t4-v)/(s.t4-s.t7);else n=Math.max(1,4-3*(v-s.t4)/(s.t4*.4))}
+else{if(v>=s.r7)n=7;else if(v>=s.r4)n=4+3*(v-s.r4)/(s.r7-s.r4);else n=Math.max(1,1+3*v/s.r4)}
+return Math.round(n*10)/10}
+const fN=n=>n==null?'–':String(n.toFixed(1)).replace('.',',');
+const fmtT=s=>Math.floor(s/60)+"'"+String(Math.round(s%60)).padStart(2,'0')+'"';
+function parseT(x){x=String(x||'').trim().replace(/[´’"]/g,"'");if(!x)return null;const m=x.match(/^(\d{1,2})\D+(\d{1,2})/);if(m)return +m[1]*60+ +m[2];const n=parseFloat(x.replace(',','.'));return isNaN(n)?null:Math.round(n*60)}
+function soldList(){return st.get('bjj_sold',[])}
+function renderSold(){const el=document.getElementById('soldado');if(!el)return;const L=soldList(),last=L[L.length-1];
+const nd=last?(()=>{const d=new Date(last.d+'T12:00:00');d.setDate(d.getDate()+28);return d})():null;const today=new Date();
+const due=!last||nd<=today;
+const notas=r=>{const a=r.pull!=null&&r.pt==='dom'?soldNota('pull',r.pull):null,b=soldNota('abs',r.abs),c=r.run!=null?soldNota('run',r.run):null;const v=[a,b,c].filter(x=>x!=null);return{a,b,c,p:v.length?Math.round(v.reduce((x,y)=>x+y,0)/v.length*10)/10:null}};
+const col=n=>n==null?'var(--mut)':n>=6?'#9be15d':n>=4?'#ffd27a':'#ff8a6a';
+let h=`<h3>🎖️ Test del soldado</h3><p class="sm mut" style="margin:2px 0 12px">Las pruebas físicas de ingreso del Ejército (bases 2026, hombres 25–30). Hazlo 1 vez al mes y mira cómo sube tu nota.</p>`;
+if(last){const n=notas(last);h+=`<div class="sgrid">
+<div><span>${last.pt==='dom'?'Dominadas':'Jalón con banda (1 min)'}</span><b>${last.pull??'–'}</b><em style="color:${col(n.a)}">${last.pt==='dom'?fN(n.a):'sin nota oficial'}</em></div>
+<div><span>Abdominales 1 min</span><b>${last.abs??'–'}</b><em style="color:${col(n.b)}">${fN(n.b)}</em></div>
+<div><span>Trote 2.400 m</span><b>${last.run?fmtT(last.run):'–'}</b><em style="color:${col(n.c)}">${fN(n.c)}</em></div>
+<div class="sp"><span>Promedio</span><b style="color:${col(n.p)}">${fN(n.p)}</b><em>${new Date(last.d+'T12:00:00').toLocaleDateString('es-CL',{day:'numeric',month:'short'})}</em></div></div>`;
+if(L.length>1){const pts=L.map(notas).map(x=>x.p).filter(x=>x!=null);if(pts.length>1){const W=300,H=70,mx=pts.length-1,lo=Math.max(1,Math.min(...pts,4)-.5),hi=Math.min(7,Math.max(...pts,4)+.5),Y=v=>(H-8-(v-lo)/(hi-lo)*(H-16)).toFixed(1);const pth=pts.map((v,i)=>`${i?'L':'M'}${(i/mx*(W-20)+10).toFixed(1)},${Y(v)}`).join(' ');
+h+=`<svg viewBox="0 0 ${W} ${H}" class="sch"><line x1="10" x2="${W-10}" y1="${Y(4)}" y2="${Y(4)}" stroke="rgba(255,210,122,.35)" stroke-dasharray="4 4"/><path d="${pth}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="sm mut" style="margin:0">Línea punteada: nota 4,0</p>`}}
+h+=`<p class="sm" style="margin:12px 0 0">${due?'<b style="color:var(--red)">Te toca el test este mes.</b>':'Próximo test: <b>'+nd.toLocaleDateString('es-CL',{day:'numeric',month:'long'})+'</b>'}</p>`}
+else h+=`<p class="sm" style="margin:0 0 4px"><b style="color:var(--red)">Aún no haces tu primer test.</b> Hazlo esta semana para tener tu punto de partida.</p>`;
+h+=`<details class="sform"${!last?' open':''}><summary>${last?'Registrar nuevo test':'Registrar mi primer test'}</summary>
+<div class="sf"><label>Tirón<select id="sPt"><option value="jal">Jalón con banda (reps en 1 min)</option><option value="dom">Dominadas en barra (máximo)</option></select></label>
+<label>Repeticiones de tirón<input id="sPull" inputmode="numeric" placeholder="ej. 18"></label>
+<label>Abdominales en 1 minuto<input id="sAbs" inputmode="numeric" placeholder="ej. 32"></label>
+<label>Trote 2.400 m (min:seg)<input id="sRun" inputmode="decimal" placeholder="ej. 13:40"></label>
+<button class="go" id="sSave" style="width:100%">Guardar test</button></div>
+<div class="sinfo"><b>Cómo hacerlo</b><ol><li>Calienta 5 min y haz el tirón primero.</li><li>Descansa 3 min y haz los abdominales: acostado, rodillas dobladas, manos en el pecho; subes hasta tocar los muslos con los codos.</li><li>Descansa 5 min y corre 2.400 m (con el reloj o una app de GPS). Si aún no puedes correr todo, trota y camina: igual cuenta.</li></ol>
+<p><b>Notas de referencia</b> (hombres 25–30): dominadas 3 = 4,0 y 15 = 7,0 · abdominales 30 = 4,0 y 60 = 7,0 · 2.400 m en 11'58" = 4,0 y 10'18" = 7,0. Bajo 4,0 la nota es aproximada.</p><p>El jalón con banda no tiene nota oficial: sirve para ver tu avance hasta que tengas barra.</p></div></details>`;
+if(L.length)h+=`<details class="sform"><summary>Historial (${L.length})</summary><div class="shist">${L.slice().reverse().map((r,i)=>{const n=notas(r);return `<div><span>${new Date(r.d+'T12:00:00').toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'2-digit'})}</span><span>${r.pt==='dom'?'Dom':'Jal'} ${r.pull??'–'} · Abd ${r.abs??'–'} · ${r.run?fmtT(r.run):'–'}</span><b style="color:${col(n.p)}">${fN(n.p)}</b><button data-sdel="${L.length-1-i}" aria-label="Borrar">✕</button></div>`}).join('')}</div></details>`;
+el.innerHTML=h;
+const sv=el.querySelector('#sSave');if(sv)sv.onclick=()=>{const num=id=>{const v=el.querySelector(id).value.trim();return v===''?null:Math.max(0,parseInt(v,10)||0)};
+const r={d:dk(new Date()),pt:el.querySelector('#sPt').value,pull:num('#sPull'),abs:num('#sAbs'),run:parseT(el.querySelector('#sRun').value)};
+if(r.pull==null&&r.abs==null&&r.run==null){toast('Anota al menos una prueba');return}
+const L2=soldList().filter(x=>x.d!==r.d);L2.push(r);L2.sort((a,b)=>a.d<b.d?-1:1);st.set('bjj_sold',L2);toast('Test guardado 🎖️');try{confetti&&confetti()}catch(_){}renderSold()};
+el.querySelectorAll('[data-sdel]').forEach(b=>b.onclick=()=>{const L2=soldList();L2.splice(+b.dataset.sdel,1);st.set('bjj_sold',L2);toast('Test borrado');renderSold()});}
+(function(){try{const pw=document.querySelector('#v-progreso .wrap');const tb=pw&&pw.querySelector('.atabs');if(!tb)return;
+const b=document.createElement('button');b.dataset.pt='test';b.textContent='Test';tb.appendChild(b);
+const pane=document.createElement('div');pane.className='apane';pane.dataset.pp='test';pane.innerHTML='<div class="card" id="soldado"></div>';
+const panes=pw.querySelectorAll('.apane');panes[panes.length-1].after(pane);
+tb.addEventListener('click',e=>{const x=e.target.closest('[data-pt]');if(!x)return;pane.classList.toggle('on',x.dataset.pt==='test');if(x.dataset.pt==='test')renderSold()});
+renderSold();}catch(err){console.log('sold',err)}})();
 /* ===== Selector numerado de ejercicios ===== */
 (function(){const _rl=renderList;renderList=function(){_rl.apply(this,arguments);try{let nv=document.getElementById('exnav');const stg=document.querySelector('#v-ejercicios .stage');if(!stg)return;if(!nv){nv=document.createElement('div');nv.id='exnav';nv.addEventListener('click',ev=>{const b=ev.target.closest('[data-nid]');if(!b)return;sel(b.dataset.nid);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}})}stg.parentNode.insertBefore(nv,stg);
 let ids=Object.keys(EX).filter(id=>EX[id].g!=='R'&&discOf(EX[id].g)===filt&&(filt!=='cal'||SES.C.includes(id)));if(filt==='ren'&&typeof RSES!=='undefined')ids=RSES.flatMap(x=>x.ids);
