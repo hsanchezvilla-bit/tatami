@@ -1,4 +1,4 @@
-const C="tatami-v82",SHELL=["./","index.html","three.min.js","manifest.json","icon-192.png","icon-512.png","icon-180.png"],LAZY=["xbot.glb","prices.json","gear.json"];
+const C="tatami-v83",SHELL=["./","index.html","three.min.js","manifest.json","icon-192.png","icon-512.png","icon-180.png"],LAZY=["xbot.glb","prices.json","gear.json"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(async c=>{await c.addAll(SHELL);c.addAll(LAZY).catch(()=>{})}));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil((async()=>{const k=await caches.keys();await Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)));if(self.registration.navigationPreload)try{await self.registration.navigationPreload.enable()}catch(_){}await self.clients.claim()})())});
 const put=(req,res)=>{if(res&&res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(req,cp))}return res};
