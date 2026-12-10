@@ -5521,12 +5521,14 @@ PAT.forEach(p=>{SES[p.k]=p.ids;KEYOF[p.k]='pat'});
 const PLBL=k=>{const p=PAT.find(x=>x.k===k);return p?'Patio · '+p.d+' · '+p.n:SLBL(k)};
 
 const RETOK=['pat','fa','fb','fk','nogi','cal','bjj','ren','bici','mov'];
-function retoInfo(){let st0=st.get('bjj_reto','');const today=dk(new Date());if(!st0){st0=today;st.set('bjj_reto',st0)}
+function retoInfo(){const today=dk(new Date());const done0=k=>{const x=days[k];return !!x&&RETOK.some(q=>x[q])};let st0=st.get('bjj_reto2','');if(!st0){const ks=Object.keys(days||{}).filter(done0).sort();if(ks.length){st0=ks[0];st.set('bjj_reto2',st0)}}
+if(!st0)return{dia:0,hechos:0,racha:0,hoy:false,cero:true};
 const d0=new Date(st0+'T12:00:00'),dn=new Date(today+'T12:00:00');const dia=Math.max(1,Math.round((dn-d0)/864e5)+1);
 const done=k=>{const x=days[k];return !!x&&RETOK.some(q=>x[q])};let hechos=0;for(let i=0;i<dia;i++){const t=new Date(d0);t.setDate(t.getDate()+i);if(done(dk(t)))hechos++}
 let racha=0;const t=new Date();if(!done(dk(t)))t.setDate(t.getDate()-1);while(done(dk(t))&&racha<400){racha++;t.setDate(t.getDate()-1)}
 return{dia:Math.min(dia,365),hechos,racha,hoy:done(today)}}
-function retoHTML(){const r=retoInfo();return `<div class="reto"><div class="rtop"><span>Reto 365</span><b>Día ${r.dia}</b><em>de 365</em></div><div class="rbar"><i style="width:${r.dia/365*100}%"></i></div><div class="rsub">${r.hoy?'✓ Hoy cumplido · uno menos':'Hoy aún no entrenas'} · Racha: ${r.racha} ${r.racha===1?'día':'días'}</div></div>`}
+function retoHTML(){const r=retoInfo();if(r.cero)return `<div class="reto"><div class="rtop"><span>Reto 365</span><b>Día 0</b><em>de 365</em></div><div class="rbar"><i style="width:0%"></i></div><div class="rsub">Parte el día que termines tu primer entrenamiento</div></div>`;return `<div class="reto"><div class="rtop"><span>Reto 365</span><b>Día ${r.dia}</b><em>de 365</em></div><div class="rbar"><i style="width:${r.dia/365*100}%"></i></div><div class="rsub">${r.hoy?'✓ Hoy cumplido · uno menos':'Hoy aún no entrenas'} · Racha: ${r.racha} ${r.racha===1?'día':'días'} · <a href="#" onclick="retoReset(event)" style="color:inherit">${window._rr?'¿Seguro? toca otra vez':'Reiniciar'}</a></div></div>`}
+function retoReset(e){e.preventDefault();if(!window._rr){window._rr=1;setTimeout(()=>{window._rr=0;try{renderPatio()}catch(_){}},4000);try{renderPatio()}catch(_){}return}window._rr=0;st.set('bjj_reto2',dk(new Date()));try{renderPatio()}catch(_){};try{toast('Reto reiniciado: hoy es el día 1')}catch(_){}}
 let patSel=null;
 function renderPatio(){try{let el=document.getElementById('patio');const hoy=document.getElementById('hoy');if(!hoy)return;if(!el){el=document.createElement('div');el.id='patio';el.className='card';hoy.parentNode.insertBefore(el,hoy.nextSibling);
 el.addEventListener('click',ev=>{const b=ev.target.closest('[data-pd]');if(!b)return;patSel=b.dataset.pd;renderPatio();try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}})}
