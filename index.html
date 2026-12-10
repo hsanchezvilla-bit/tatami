@@ -6661,11 +6661,11 @@ const last=new Date(view.getFullYear(),view.getMonth()+1,0).getDate(),hoy=nd(new
 for(let i=1;i<=last;i++){const d=new Date(view.getFullYear(),view.getMonth(),i),x=dia(d);h+=`<button data-d="${i}" class="s${x.w}${nd(d)===hoy?' hoy':''}${nd(d)===sn?' sel':''}" aria-label="${DN[d.getDay()]} ${i}: ${esc(x.big)}">${i}<i>${esc(x.ico)}</i></button>`}
 g.innerHTML=h;const day=document.getElementById('cmDay'),t=nd(sel)===hoy?'Hoy comes':DN[sel.getDay()]+' '+sel.getDate()+' de '+MES[sel.getMonth()].toLowerCase();day.innerHTML=card(sel,t);
 const S=SEM[wk(sel)];document.getElementById('cmShop').innerHTML=`<p class="sm mut" style="margin:4px 0 8px">Para la ${S.n.toLowerCase()} (la de ${DN[sel.getDay()].toLowerCase()} ${sel.getDate()}). Unos $20.000.</p><ul class="c cmShop"><li><b>Extra de la ${S.n.toLowerCase()}:</b> ${S.buy}</li><li><b>Siempre:</b> 12 panes, 1 lata de jurel, 6 huevos, 6 yogures, ½ kg de avena, ½ kg de maní, plátanos y fruta de la feria, arroz.</li><li><b>Verduras:</b> 2 lechugas, ½ repollo, papas, zapallo, cebolla y zanahoria.</li></ul>`}
-function hoyCard(){const c=document.getElementById('cmHoy');if(!c)return;c.innerHTML=card(new Date(),'Hoy comes')+'<button class="sm" id="cmVer" style="margin-top:10px">Ver el calendario →</button>';
+let cmOff=0;function hoyCard(){const c=document.getElementById('cmHoy');if(!c)return;const d=new Date();d.setDate(d.getDate()+cmOff);c.innerHTML=`<div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr));position:static;margin:0 0 12px"><button data-off="0" class="${cmOff?'':'on'}">Hoy</button><button data-off="1" class="${cmOff?'on':''}">Mañana</button></div>`+card(d,cmOff?'Mañana comes':'Hoy comes')+'<button class="sm" id="cmVer" style="margin-top:10px">Ver el calendario →</button>';c.querySelectorAll('[data-off]').forEach(x=>x.onclick=()=>{cmOff=+x.dataset.off;hoyCard()});
 const b=document.getElementById('cmVer');b.onclick=()=>{const t=document.querySelector('#nseg button[data-s="cal"]');t&&t.click();window.scrollTo(0,0)}}
 document.addEventListener('click',e=>{const b=e.target.closest('#cmGrid button');if(b){sel=new Date(view.getFullYear(),view.getMonth(),+b.dataset.d);grid();const d=document.getElementById('cmDay');d&&d.scrollIntoView({behavior:'smooth',block:'start'});return}
 if(e.target.closest('#cmPrev')){view=new Date(view.getFullYear(),view.getMonth()-1,1);grid()}if(e.target.closest('#cmNext')){view=new Date(view.getFullYear(),view.getMonth()+1,1);grid()}});
-function init(){hoyCard();grid()}
+function init(){cmOff=new Date().getHours()>=19?1:0;hoyCard();grid()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)init()});
 })();
