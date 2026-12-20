@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14897F"/>
+      <stop offset="0.55" stop-color="#0B6A65"/>
+      <stop offset="1" stop-color="#06403D"/>
+    </linearGradient>
+    <linearGradient id="sheet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EEF5F3"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3BE5E"/>
+      <stop offset="1" stop-color="#D9902F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.28" cy="0.2" r="0.6"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2"/>
+    </pattern>
+    <pattern id="grid2" width="192" height="192" patternUnits="userSpaceOnUse">
+      <path d="M192 0H0V192" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#grid)"/>
+  <rect width="1024" height="1024" fill="url(#grid2)"/>
+  <!-- glow -->
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <!-- sheet shadow -->
+  <rect x="262" y="236" width="520" height="650" rx="60" fill="#022523" fill-opacity="0.35"/>
+  <!-- sheet -->
+  <rect x="252" y="214" width="520" height="650" rx="60" fill="url(#sheet)"/>
+  <!-- clip -->
+  <rect x="382" y="160" width="260" height="112" rx="40" fill="#0E2327"/>
+  <rect x="402" y="178" width="220" height="76" rx="28" fill="#2C4448"/>
+  <circle cx="512" cy="200" r="20" fill="#0E2327"/>
+  <!-- cross badge -->
+  <rect x="314" y="318" width="160" height="160" rx="38" fill="#0B6A65"/>
+  <rect x="373" y="345" width="42" height="106" rx="10" fill="#FFFFFF"/>
+  <rect x="341" y="377" width="106" height="42" rx="10" fill="#FFFFFF"/>
+  <!-- title lines -->
+  <rect x="506" y="340" width="206" height="34" rx="17" fill="#0E2327"/>
+  <rect x="506" y="400" width="150" height="28" rx="14" fill="#9FB2B1"/>
+  <!-- template rows -->
+  <rect x="314" y="530" width="66" height="30" rx="15" fill="#5BA3DE"/>
+  <rect x="398" y="534" width="314" height="22" rx="11" fill="#CEDAD7"/>
+  <rect x="314" y="600" width="66" height="30" rx="15" fill="#3FAE86"/>
+  <rect x="398" y="604" width="250" height="22" rx="11" fill="#CEDAD7"/>
+  <rect x="314" y="670" width="66" height="30" rx="15" fill="#9B7CD0"/>
+  <rect x="398" y="674" width="190" height="22" rx="11" fill="#CEDAD7"/>
+  <rect x="314" y="740" width="66" height="30" rx="15" fill="#E39A57"/>
+  <rect x="398" y="744" width="130" height="22" rx="11" fill="#CEDAD7"/>
+  <!-- check badge -->
+  <circle cx="752" cy="808" r="124" fill="#06403D" fill-opacity="0.35"/>
+  <circle cx="744" cy="796" r="120" fill="url(#badge)"/>
+  <circle cx="744" cy="796" r="120" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+  <path d="M686 798 L728 840 L808 754" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
