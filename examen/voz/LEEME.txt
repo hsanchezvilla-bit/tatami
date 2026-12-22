@@ -1,0 +1,4 @@
+Motor de transcripción: whisper-base (OpenAI, Apache-2.0), exportado a ONNX por onnx-community (revisión 27a07b4), archivos sin modificar salvo el nombre.
+Ejecución: ONNX Runtime Web (Microsoft, MIT).
+Voces de los audios: sintéticas, generadas con Supertonic 3 (Supertone, OpenRAIL-M). No corresponden a personas reales.
+La transcripción ocurre en el dispositivo; el audio no se envía a ningún servidor.
