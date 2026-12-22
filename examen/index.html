@@ -91,6 +91,7 @@ pre,.scroll{overflow-x:auto}
   <div class="pick2"><div><span>Área</span><div class="sw" id="swA"></div></div><div><span>Modalidad</span><div class="sw" id="swM"></div></div></div>
  </div></header>
  <div class="wrap">
+  <div id="dash"></div>
   <div class="srch"><input id="q" type="search" placeholder="Buscar tema, fármaco, escala o palabra…" enterkeyhint="search" aria-label="Buscar en el temario"></div>
   <div id="sysList"></div>
  </div>
@@ -276,6 +277,7 @@ pre,.scroll{overflow-x:auto}
 <section class="view" id="v-simular">
  <div class="wrap">
   <div class="ph"><h1>Simular el examen</h1><p>Sortea un caso como en el examen, presenta en voz alta con el reloj y revisa si dijiste todo.</p></div>
+  <div id="ocv"></div>
   <div class="draw">
    <div class="k">Caso sorteado</div>
    <div class="pk" id="pk">Toca «Sortear»</div>
@@ -433,6 +435,98 @@ th{font-size:13px;color:var(--mute)}
 .scg div{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
 .scg b{display:block}.scg span{font-size:14.5px;color:var(--mute)}
 </style>
+<style>
+/* Preguntas orales en el capítulo */
+.oq button:has(.oqn){grid-template-columns:26px minmax(0,1fr) auto;align-items:start}.oq button:has(.oqn)>span:last-child{align-self:center}
+.oq .oqn{font:800 12px/1 "Inter Tight",sans-serif!important;color:var(--bg)!important;background:var(--pri);width:26px;height:26px;border-radius:50%;display:grid!important;place-items:center;margin-top:1px}
+.oq p b{color:var(--pri);background:color-mix(in srgb,var(--acc) 12%,transparent);padding:0 3px;border-radius:4px}
+/* Panel de inicio */
+.dsh{margin-top:18px}
+.dcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dc{background:var(--soft);border-radius:18px;padding:12px 12px 14px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:96px;position:relative;overflow:hidden}
+button.dc{transition:transform .15s cubic-bezier(.2,.8,.2,1)}button.dc:active{transform:scale(.97)}
+.dc small{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.dc b{font:800 30px/1.05 "Inter Tight",sans-serif;color:var(--ink);display:flex;align-items:center;gap:4px}
+.dc span{font-size:12.5px;color:var(--mute);line-height:1.25}
+.dc .fl{font-style:normal;font-size:20px;filter:grayscale(1);opacity:.35}.dc .fl.on{filter:none;opacity:1;animation:flk 1.6s ease-in-out infinite}
+@keyframes flk{50%{transform:scale(1.12) rotate(-4deg)}}
+#dExam::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:color-mix(in srgb,var(--acc) 18%,transparent)}
+#dDate{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.dhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.dhead h2{font:700 21px/1.15 Literata,serif}
+.dleg{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--mute);flex-wrap:wrap}.dleg i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-left:6px}
+.hm{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin-top:10px}
+.hc{aspect-ratio:1/1;border-radius:14px;padding:7px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);transition:transform .15s cubic-bezier(.2,.8,.2,1);animation:hcin .5s cubic-bezier(.2,.8,.2,1) both}
+.hc:nth-child(n){animation-delay:calc(var(--i,0)*15ms)}
+.hc:active{transform:scale(.94)}
+.hc.t3{color:light-dark(#fff,#0e1024)}.hc.t2{color:#14162b}
+.hc b{font-size:12px;opacity:.7}.hc span{font-size:10.5px;font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@keyframes hcin{from{opacity:0;transform:scale(.85)}}
+.dnote{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.rv2{display:grid;gap:8px;margin-top:10px}
+.rvb{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);min-height:64px;transition:transform .15s}
+.rvb:active{transform:scale(.98)}
+.rvb .ri{width:44px;height:44px;border-radius:12px;background:var(--accBg);display:grid;place-items:center;font-size:20px;color:var(--acc);font-weight:800}
+.rvb b{display:block;font-size:15.5px}.rvb small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+/* Comisión virtual */
+.ocv{margin-top:14px;border-radius:24px;padding:20px 18px;background:linear-gradient(160deg,color-mix(in srgb,var(--pri) 10%,var(--bg)),var(--soft));border:1.5px solid var(--line);position:relative;overflow:hidden}
+.ocv::before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%);pointer-events:none}
+.ocvh h2{font:700 26px/1.1 Literata,serif;margin:6px 0 6px}.ocvh p{margin:0 0 6px;color:var(--mute);font-size:15px}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--acc);color:#fff;padding:3px 9px;border-radius:99px}
+.ovsel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:6px 0 4px}
+.ovsel select{height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;min-width:0}
+.ovsel select.pop{animation:pop .4s cubic-bezier(.2,.8,.2,1)}@keyframes pop{40%{transform:scale(1.03);border-color:var(--acc)}}
+.ovsel .pill.o{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);height:50px}
+.tg{display:flex;align-items:center;gap:10px;font-size:15px;margin:4px 0 14px}.tg input{width:22px;height:22px;accent-color:var(--acc)}
+.ovtip{font-size:13px;color:var(--mute);margin:10px 0 0;text-align:center}
+.ovtop{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--mute)}
+.ovtop span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ocv .qbar{height:5px;border-radius:9px;background:var(--soft2);margin:8px 0 14px;overflow:hidden}.ocv .qbar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.ovk{font-size:12.5px;font-weight:800;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.ovq{font:700 clamp(21px,5vw,27px)/1.28 Literata,serif;margin:8px 0 4px;animation:qin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateY(8px)}}
+.ovmid{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0 6px}
+.ovring{width:84px;height:84px;transform:rotate(-90deg)}.ovring circle{fill:none;stroke-width:9}.ovring .bg{stroke:var(--soft2)}.ovring .fg{stroke:var(--pri);stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}.ovring .fg.low{stroke:var(--bad)}
+.ovring text{transform:rotate(90deg);transform-origin:60px 60px;font:800 30px "Inter Tight",sans-serif;fill:var(--ink)}
+.ovmic{width:96px;height:96px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;position:relative;box-shadow:0 10px 26px color-mix(in srgb,var(--acc) 40%,transparent);transition:transform .15s}
+.ovmic:active{transform:scale(.94)}
+.ovmic i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--acc);opacity:0}
+.ovmic.rec{background:var(--bad)}.ovmic.rec i{border-color:var(--bad);animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.55)}}
+.ovsp{width:56px;height:56px;border-radius:50%;background:var(--bg);border:1.5px solid var(--line);font-size:22px}
+.ovst{text-align:center;font-size:13.5px;font-weight:600;color:var(--mute);min-height:20px;margin-bottom:10px}
+#ovTx{width:100%;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:12px 14px;font:400 16px/1.5 "Inter Tight",sans-serif;resize:vertical;margin-bottom:12px}
+.ovq-x{display:block;margin:12px auto 0;font-size:13.5px;font-weight:600;color:var(--mute);min-height:44px;padding:0 12px}
+.ovcov{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin:4px 0 10px}
+.ovcov .cv b{font:800 38px/1 "Inter Tight",sans-serif;color:var(--pri)}.ovcov .cv span{display:block;font-size:12px;color:var(--mute);max-width:96px}
+.cvb{height:12px;border-radius:9px;background:var(--soft2);overflow:hidden}.cvb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--acc),var(--ok));animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{width:0!important}}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.kws span{font-size:13px;font-weight:700;padding:6px 10px;border-radius:99px;border:1.5px solid var(--line);animation:qin .35s both}
+.kws .hit{background:var(--okBg);border-color:var(--ok);color:var(--ok)}.kws .miss{color:var(--mute);border-style:dashed}
+.ovans{background:var(--bg);border-radius:16px;padding:14px 16px;font:400 calc(var(--fs) - 1px)/1.6 Literata,serif;border:1.5px solid var(--line)}
+.ovans .lb{font:800 12px "Inter Tight",sans-serif;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.ovans b{color:var(--pri)}
+.ovyou{margin-top:10px;font-size:14.5px}.ovyou summary{font-weight:700;cursor:pointer;min-height:40px;display:flex;align-items:center}.ovyou p{margin:4px 0 0;color:var(--mute)}
+.ovrate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 14px}
+.ovrate button{border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:8px 4px;font-size:12px;font-weight:700;line-height:1.2;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .12s}
+.ovrate button b{font:800 20px "Inter Tight",sans-serif}
+.ovrate button.on{background:var(--pri);border-color:var(--pri);color:var(--bg)}.ovrate button:active{transform:scale(.95)}
+.big:disabled{opacity:.45}
+.ovnota{text-align:center;padding:18px 0 8px}
+.ovnota b{display:block;font:700 76px/1 Literata,serif;animation:pop2 .6s cubic-bezier(.2,.8,.2,1)}.ovnota.ok b{color:var(--ok)}.ovnota.bad b{color:var(--bad)}
+.ovnota span{display:block;font-weight:700;margin-top:6px}.ovnota small{display:block;color:var(--mute);margin-top:4px;font-weight:600}
+@keyframes pop2{from{opacity:0;transform:scale(.6)}}
+.ovbars{display:grid;gap:8px;margin-top:14px}
+.ovbars div{display:grid;grid-template-columns:minmax(0,1fr) 40% 34px;gap:10px;align-items:center;font-size:13.5px}
+.ovbars i{height:10px;border-radius:9px;background:var(--soft2);overflow:hidden;display:block}
+.ovbars em{display:block;height:100%;border-radius:9px;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+.ovbars .s0{background:var(--bad)}.ovbars .s1{background:#e3a008}.ovbars .s2{background:color-mix(in srgb,var(--ok) 70%,#e3a008)}.ovbars .s3{background:var(--ok)}
+.ovbars b{text-align:right;font-size:13px}
+.ovmiss{margin-top:16px}.ovmiss .lb{font:800 12px "Inter Tight",sans-serif;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.ovmiss span{display:inline-block;font-size:13px;font-weight:600;padding:6px 10px;border-radius:99px;background:var(--bg);border:1.5px dashed var(--line);margin:0 6px 6px 0}
+@media (prefers-reduced-motion:reduce){.hc,.ovq,.kws span,.cvb i,.ovbars em,.ovnota b,.dc .fl.on,.ovmic.rec i{animation:none}}
+</style>
 <section class="view" id="v-guia">
  <div class="wrap">
   <div class="ph"><h1>Guía rápida</h1><p>Lo transversal a cualquier caso: cómo presentar, diagnósticos PES, fármacos, cálculos y escalas.</p></div>
@@ -466,7 +560,7 @@ window.TEMAS=[];window.EXTRA={};window.addExtra=function(id,x){window.EXTRA[id]=
 <script src="data/fmt-a.js"></script>
 <script src="data/fmt-b.js"></script>
 <script src="data/fmt-c.js"></script>
-<script src="data/astorquiza.js"></script><script src="data/acvh.js"></script><script src="data/caso17.js"></script><script src="data/ejemplo-trad.js"></script>
+<script src="data/astorquiza.js"></script><script src="data/acvh.js"></script><script src="data/caso17.js"></script><script src="data/ejemplo-trad.js"></script><script src="data/oral.js"></script>
 <script>
 new MutationObserver(function(){for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
 {
@@ -496,7 +590,7 @@ function home(){
   $('contBtn').hidden=!last;if(last){$('contT').textContent=last.t}
   $('swA').innerHTML=AREAS.map(a=>`<button data-a="${a}" class="${a===area?'on':''}">${a}</button>`).join('');
   $('swM').innerHTML=Object.entries(G.modos).map(([k,v])=>`<button data-m="${k}" class="${k===modo?'on':''}">${v}</button>`).join('');
-  list();
+  list();dash();
 }
 function list(){
   const q=norm($('q').value.trim()),L=inArea();
@@ -780,7 +874,7 @@ function reader(id){
   const L=T.filter(x=>x.area===t.area),i=L.indexOf(t),pv=L[i-1],nx=L[i+1];
   const fi=t.sec.findIndex(s=>s[0]==='Fisiopatología');
   const hasMap=modo==='ts'&&window.MAPAS[t.id];
-  const secs=[['ess','Lo esencial'],...(hasMap?[['map','Mapa conceptual']]:[]),...t.sec.flatMap((s,k)=>k===fi&&t.flujo.length?[['s'+k,s[0]],['flu','Esquema']]:[['s'+k,s[0]]]),['fa','Fármacos'],['val','Valoración'],['pae','Diagnósticos y plan'],['ctx','Contexto'],['edu','Educación'],['red','Red'],...(t.com.length?[['com','Preguntas de la comisión']]:[])];
+  const secs=[['ess','Lo esencial'],...(hasMap?[['map','Mapa conceptual']]:[]),...t.sec.flatMap((s,k)=>k===fi&&t.flujo.length?[['s'+k,s[0]],['flu','Esquema']]:[['s'+k,s[0]]]),['fa','Fármacos'],['val','Valoración'],['pae','Diagnósticos y plan'],['ctx','Contexto'],['edu','Educación'],['red','Red'],...(t.com.length?[['com','Preguntas de la comisión']]:[]),['oral','Examen oral']];
   $('rbT').textContent=t.t;
   $('reader').innerHTML=`
   <div class="rhead"><div class="s">${t.area} · ${t.sis} · ${G.modos[modo]}</div><h1>${t.t}</h1><div class="g">${t.ges}</div></div>
@@ -795,6 +889,7 @@ function reader(id){
   <section class="ch" id="c-edu"><h2>Comunicación y educación</h2><div class="prose">${t.edu}</div></section>
   <section class="ch" id="c-red"><h2>Red, gestión y seguimiento</h2><div class="prose">${t.red}</div></section>
   ${t.com.length?`<section class="ch" id="c-com"><h2>Preguntas de la comisión</h2><p class="mute" style="margin-top:0">Responde en voz alta antes de tocar para ver la respuesta modelo.</p>${t.com.map(c=>`<div class="oq"><button>${c[0]}<span>Ver respuesta</span></button><p>${c[1]}</p></div>`).join('')}</section>`:''}
+  ${oralSec(t)}
   <div class="endr">
     <button class="big${read[id]?' ok':''}" id="mk">${read[id]?'Leído ✓':'Marcar como leído'}</button>
     <button class="big alt" id="toQ">Practicar ${t.quiz.length} preguntas de este tema</button>
@@ -808,7 +903,7 @@ addEventListener('resize',centerMaps);document.addEventListener('toggle',e=>{if(
 document.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS'&&e.target.open)centerMaps()},true);
 $('reader').addEventListener('click',e=>{
   const s=e.target.closest('#toc button');if(s){const el=$('c-'+s.dataset.s);el&&window.scrollTo({top:el.getBoundingClientRect().top+scrollY-130,behavior:'smooth'});return}
-  const oq=e.target.closest('.oq button');if(oq){const d=oq.parentElement;d.classList.toggle('open');oq.querySelector('span').textContent=d.classList.contains('open')?'Ocultar':'Ver respuesta';return}
+  const oq=e.target.closest('.oq button');if(oq){const d=oq.parentElement;d.classList.toggle('open');oq.querySelector('span:last-child').textContent=d.classList.contains('open')?'Ocultar':'Ver respuesta';return}
   if(e.target.closest('#mk')){read[cur.id]=!read[cur.id];ls.set('et-read',read);vib(10);const b=$('mk');b.classList.toggle('ok',!!read[cur.id]);b.textContent=read[cur.id]?'Leído ✓':'Marcar como leído';return}
   if(e.target.closest('#toQ')){seg('sgQ');startQuiz(cur.quiz.map((q,k)=>[cur,k]),cur.t);location.hash='practicar';return}
   if(e.target.closest('#toC')){location.hash='c-'+cur.id;return}
@@ -854,7 +949,7 @@ function qShow(){
 function qAnswer(j){
   const z=qz;if(z.done)return;z.done=true;const [t,k]=z.pool[z.i],q=t.quiz[k],ok=j===q[2],key=t.id+'-'+k;
   document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=+b.dataset.j;if(v===q[2])b.classList.add('good');else if(v===j)b.classList.add('badx')});
-  if(ok){z.ok++;delete wrong[key]}else{wrong[key]=1;z.miss.push([t,k])}
+  if(ok){z.ok++;delete wrong[key]}else{wrong[key]=1;z.miss.push([t,k])}{const tq=ls.get('et-tq',{}),a=tq[t.id]||[0,0];a[1]++;if(ok)a[0]++;tq[t.id]=a;ls.set('et-tq',tq)}
   ls.set('et-wrong',wrong);const st=ls.get('et-qst',{ok:0,tot:0});st.tot++;if(ok)st.ok++;ls.set('et-qst',st);vib(ok?10:[30,40,30]);
   $('qex').innerHTML=`<div class="expl"><b style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'Correcto':'Incorrecto'}</b>${q[3]}</div><button class="big" id="qNx" style="margin-top:14px">${z.i+1<z.pool.length?'Siguiente':'Ver resultado'}</button>`;
   $('qNx').scrollIntoView({block:'nearest',behavior:'smooth'});
@@ -1107,16 +1202,196 @@ renderGuia();
 $('gnav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=$(b.dataset.g);window.scrollTo({top:el.getBoundingClientRect().top+scrollY-60,behavior:'smooth'})});
 
 /* ---------- Rutas ---------- */
+/* ---------- Examen oral: 8 preguntas, comisión virtual y panel de preparación ---------- */
+const OQ=['Explique la diferencia entre la fisiología normal y la fisiopatología de esta enfermedad.','¿Qué signos vitales o parámetros indican deterioro y qué haría primero como enfermera o enfermero?','¿Qué examen confirma el diagnóstico y qué hallazgo espera encontrar?','¿Qué complicación es la más urgente y cómo la reconocería precozmente?','¿Qué medicamentos se utilizan, cuál es su mecanismo y qué reacciones adversas debe vigilar?','¿Qué cuidados de enfermería son prioritarios durante las primeras horas?','¿Qué educación entregaría al alta para prevenir recurrencias o complicaciones?','¿Qué GES corresponde y cuáles son sus criterios generales de acceso?'];
+const OQS=['Fisiología y fisiopatología','Deterioro y primera acción','Examen confirmatorio','Complicación más urgente','Fármacos','Cuidados prioritarios','Educación al alta','GES'];
+const SW=/^(de|del|la|el|los|las|y|o|a|en|con|para|por|al|su|sus|un|una|que|se|\d[\d.,%]*)$/i;const firstW=(s,n)=>{const w=strip(s).replace(/[.;:]$/,'').split(' ');let k=Math.min(n,w.length);while(k>1&&SW.test(w[k-1].replace(/[,;:.()]/g,'')))k--;const a=w.slice(0,k).join(' ').replace(/[,;:]$/,'');return [a,w.slice(k).join(' ')]};
+const boldHead=(s,n)=>{const [a,b]=firstW(s,n);return `<b>${a}</b>${b?' '+b:''}`};
+function oralAns(t){
+  const O=window.ORAL[t.id]||{};
+  const fa=t.fa.slice(0,3).map(f=>`<b>${f.n}</b> (${f.f.toLowerCase()}): ${f.a} <i>RAM:</i> ${f.r}`).join('<br><br>');
+  const p=t.pae[0];
+  const cui=`Mi prioridad es: ${strip(p.dx).split(/ R\/C | M\/P /)[0].toLowerCase()}.<br>`+p.int.slice(0,4).map(x=>`• ${boldHead(x[0],3)} <small>(${x[1]}, ${x[2]})</small>`).join('<br>');
+  const eduL=[...String(t.edu).matchAll(/<li>(.*?)<\/li>/g)].map(m=>m[1]).slice(0,4);
+  const edu=eduL.map(x=>'• '+boldHead(x,3)).join('<br>');
+  const gk=(t.clave||[]).find(x=>/GES/.test(x))||'';
+  const sg=shortGes(t.ges);
+  const ges=(/No GES|^No es GES|^Sin GES/.test(sg)||/^No es GES|^Sin GES/.test(t.ges)?'<b>No es GES</b> como problema propio. ':`<b>${sg.replace(/ · /g,'</b> y <b>')}</b>. `)+t.ges.replace(/^[^·]*·\s*/,'')+(gk&&!/^No es GES/.test(t.ges)?'<br>'+gk:'');
+  return [O.fis||'',O.pri||'',O.conf||'',O.comp||'',fa,cui,edu,ges];
+}
+const kwOf=h=>[...new Set([...String(h).matchAll(/<b>(.*?)<\/b>/g)].map(m=>strip(m[1])).filter(x=>x&&x.length>1))];
+const toks=s=>norm(s).replace(/(\d),(\d)/g,'$1.$2').split(/[^a-z0-9.%₂]+/).map(x=>x.replace(/^\.+|\.+$/g,'')).filter(Boolean);
+function kwHit(kw,said){
+  const S=toks(said);if(!S.length)return false;
+  const K=toks(kw).filter(x=>/\d/.test(x)||x.length>=4);
+  if(!K.length)return norm(said).includes(norm(kw));
+  const ok=K.filter(k=>/\d/.test(k)?S.some(s=>s.replace(/[^0-9.]/g,'')===k.replace(/[^0-9.]/g,'')):S.some(s=>s.length>=4&&(s.startsWith(k.slice(0,5))||k.startsWith(s.slice(0,5))))).length;
+  return ok>=Math.ceil(K.length*.6);
+}
+const oralSec=t=>{const A=oralAns(t);return `<section class="ch" id="c-oral"><h2>Preguntas tipo examen oral</h2><p class="mute" style="margin-top:0">Las 8 preguntas que se repiten en cualquier tema. Respóndelas en voz alta y luego compara: lo que está en <b>negrita</b> es lo que la comisión espera escuchar.</p>${OQ.map((q,k)=>`<div class="oq"><button><span class="oqn">${k+1}</span>${q}<span>Ver respuesta</span></button><p>${A[k]}</p></div>`).join('')}<button class="big" data-oral="${t.id}" style="margin-top:6px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Rendir este tema ante la comisión virtual</button></section>`};
+
+/* Seguimiento: días de estudio, aciertos por tema, notas orales */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function markDay(){const D=ls.get('et-days',[]),k=today();if(D[D.length-1]!==k){D.push(k);ls.set('et-days',D.slice(-400))}}
+{const _s=ls.set;ls.set=(k,v)=>{_s(k,v);if(/^et-(read|qst|oral)$/.test(k))markDay()}}
+function streak(){const D=new Set(ls.get('et-days',[]));let n=0;const d=new Date();if(!D.has(today()))d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!D.has(k))break;n++;d.setDate(d.getDate()-1)}return n}
+function mastery(t){const tq=ls.get('et-tq',{})[t.id],or=ls.get('et-oral',{})[t.id];const r=read[t.id]?1:0,q=tq&&tq[1]?tq[0]/tq[1]:null,o=or?or.best/24:null;
+  let w=.2,s=.2*r;if(q!=null){s+=.4*q;w+=.4}if(o!=null){s+=.4*o;w+=.4}return{v:Math.round((w<.3&&!r?0:s/(q==null&&o==null?1:w))*100),r,q,o}}
+
+/* Panel de inicio */
+function dash(){
+  const L=inArea();if(!L.length){$('dash').innerHTML='';return}
+  const ex=ls.get('et-exam',''),dl=ex?Math.ceil((new Date(ex+'T09:00')-new Date())/864e5):null;
+  const M=L.map(t=>[t,mastery(t)]),avg=Math.round(M.reduce((a,[,m])=>a+m.v,0)/M.length);
+  const nw=Object.keys(wrong).filter(k=>wrong[k]&&L.some(t=>k.startsWith(t.id+'-'))).length;
+  const weak=M.filter(([t,m])=>m.r||m.q!=null||m.o!=null).sort((a,b)=>a[1].v-b[1].v).slice(0,3);
+  const next=weak.length?weak:M.filter(([t,m])=>!m.r).slice(0,3);
+  const col=v=>v<=0?'var(--soft2)':`color-mix(in srgb,${v>=75?'var(--ok)':v>=45?'#e3a008':'var(--acc)'} ${Math.max(35,Math.min(100,v+20))}%,var(--bg))`;
+  const sk=streak();
+  $('dash').innerHTML=`<div class="dsh">
+   <div class="dcards">
+    <button class="dc" id="dExam"><small>Examen</small><b class="num">${dl==null?'—':dl>0?dl:dl===0?'Hoy':'✓'}</b><span>${dl==null?'Toca para poner la fecha':dl>0?(dl===1?'día':'días')+' restantes':dl===0?'¡Éxito!':'Fecha pasada'}</span></button>
+    <div class="dc"><small>Racha</small><b class="num">${sk}<i class="fl${sk?' on':''}">🔥</i></b><span>${sk===1?'día':'días'} seguidos</span></div>
+    <div class="dc"><small>Dominio</small><b class="num">${avg}%</b><span>de ${area.toLowerCase()}</span></div>
+   </div>
+   <input type="date" id="dDate" value="${ex}" hidden>
+   <div class="dhead"><h2>Mapa de dominio</h2><span class="dleg"><i style="background:var(--soft2)"></i>Sin datos<i style="background:var(--acc)"></i>Débil<i style="background:#e3a008"></i>Medio<i style="background:var(--ok)"></i>Fuerte</span></div>
+   <div class="hm">${M.map(([t,m],i)=>`<button class="hc t${m.v>=75?3:m.v>=45?2:m.v>0?1:0}" data-go="${t.id}" style="background:${col(m.v)}" title="${t.t}: ${m.v}%" aria-label="${t.t}, dominio ${m.v}%"><b class="num">${String(i+1).padStart(2,'0')}</b><span>${t.t.split(/[:·(]/)[0].trim()}</span></button>`).join('')}</div>
+   <p class="dnote">El dominio mezcla lectura (20 %), aciertos en alternativas (40 %) y tu mejor nota ante la comisión virtual (40 %).</p>
+   <div class="dhead"><h2>Repaso de hoy</h2></div>
+   <div class="rv2">
+    ${nw?`<button class="rvb" data-rv="wrong"><span class="ri">↺</span><span><b>Repasar mis ${nw} errores</b><small>Preguntas de alternativas que fallaste</small></span></button>`:''}
+    ${next.map(([t,m])=>`<button class="rvb" data-oral="${t.id}"><span class="ri">🎙</span><span><b>${t.t}</b><small>${m.r||m.q!=null||m.o!=null?`Dominio ${m.v}% · rinde la comisión virtual`:'Aún sin leer · empieza por la comisión o el capítulo'}</small></span></button>`).join('')}
+   </div></div>`;
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#dExam')){const d=$('dDate');if(d.showPicker){d.hidden=false;try{d.showPicker()}catch(_){d.focus()}}else{d.hidden=false;d.focus()}return}
+  const hc=e.target.closest('.hc');if(hc){location.hash='t-'+hc.dataset.go;return}
+  const rv=e.target.closest('[data-rv]');if(rv){qScope='wrong';qN=0;location.hash='practicar';setTimeout(()=>{const g=$('qGo');g&&g.click()},60);return}
+  const o=e.target.closest('[data-oral]');if(o){location.hash='oral-'+o.dataset.oral;return}
+});
+document.addEventListener('change',e=>{if(e.target.id==='dDate'){ls.set('et-exam',e.target.value);dash()}});
+
+/* Comisión virtual */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let ov=null,ovRec=null,ovTick=null,ovSecs=ls.get('et-osecs',90),ovVoice=ls.get('et-ovoz',true);
+function say(txt){try{if(!ovVoice||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='es-CL';const vs=speechSynthesis.getVoices();const v=vs.find(x=>/es[-_]CL/i.test(x.lang))||vs.find(x=>/es[-_](419|MX|US|AR)/i.test(x.lang))||vs.find(x=>/^es/i.test(x.lang));if(v)u.voice=v;u.rate=1.02;speechSynthesis.speak(u)}catch(_){}}
+function recStop(){try{ovRec&&ovRec.stop()}catch(_){}ovRec=null;const b=$('ovMic');b&&b.classList.remove('rec')}
+function tStop(){clearInterval(ovTick);ovTick=null}
+function ovSetup(pre){
+  recStop();tStop();ov=null;try{speechSynthesis.cancel()}catch(_){}
+  const L=inArea();if(!L.length){$('ocv').innerHTML='';return}
+  const H=ls.get('et-oral',{});
+  $('ocv').innerHTML=`<div class="ocv">
+   <div class="ocvh"><span class="badge">Nuevo</span><h2>Comisión virtual</h2><p>Te hace las 8 preguntas típicas del oral en voz alta, escucha tu respuesta y te dice qué conceptos clave dijiste y cuáles te faltaron. Al final te pone nota.</p></div>
+   <label class="lab" for="ovT">Tema</label>
+   <div class="ovsel"><select id="ovT">${L.map(t=>`<option value="${t.id}"${(pre||ls.get('et-last',''))===t.id?' selected':''}>${t.t}${H[t.id]?' · mejor '+notaPts(H[t.id].best,24):''}</option>`).join('')}</select><button class="pill o" id="ovRnd" type="button">🎲 Sortear</button></div>
+   <div class="lab">Tiempo por pregunta</div>
+   <div class="chips" id="ovS">${[60,90,120,0].map(s=>`<button data-s="${s}" class="${ovSecs===s?'on':''}">${s?s+' s':'Sin límite'}</button>`).join('')}</div>
+   <label class="tg"><input type="checkbox" id="ovV"${ovVoice?' checked':''}> Leer las preguntas en voz alta</label>
+   <button class="big" id="ovGo">Comenzar examen oral</button>
+   <p class="ovtip">${SR?'Toca el micrófono para responder hablando. Si tu navegador no da permiso, puedes escribir o solo hablar y autoevaluarte.':'Este navegador no transcribe la voz: responde en voz alta o escribe tu respuesta, y luego compara con la respuesta modelo.'}</p>
+  </div>`;
+}
+function ovStart(id){
+  const t=byId(id);if(!t)return;ov={t,A:oralAns(t),i:0,sc:[],said:[],hits:[]};ovQ();
+  $('ocv').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function ovQ(){
+  recStop();tStop();const z=ov,k=z.i;z.txt='';z.left=ovSecs;
+  $('ocv').innerHTML=`<div class="ocv run">
+   <div class="ovtop"><span>${z.t.t}</span><span class="num">${k+1} / 8</span></div>
+   <div class="qbar"><i style="width:${k/8*100}%"></i></div>
+   <div class="ovk">${OQS[k]}</div>
+   <div class="ovq">${OQ[k]}</div>
+   <div class="ovmid">
+    ${ovSecs?`<svg class="ovring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" id="ovArc" stroke-dasharray="326.7" stroke-dashoffset="0"/><text x="60" y="68" text-anchor="middle" id="ovSec" class="num">${ovSecs}</text></svg>`:''}
+    <button class="ovmic" id="ovMic" aria-label="Responder con el micrófono"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><i></i></button>
+    <button class="ovsp" id="ovRep" aria-label="Repetir la pregunta">🔊</button>
+   </div>
+   <div class="ovst" id="ovSt">${SR?'Toca el micrófono y responde':'Responde en voz alta o escribe aquí abajo'}</div>
+   <textarea id="ovTx" rows="4" placeholder="Tu respuesta aparece aquí (también puedes escribir)…"></textarea>
+   <button class="big" id="ovSee">Ver respuesta modelo</button>
+   <button class="ovq-x" id="ovX">Salir del examen</button>
+  </div>`;
+  setTimeout(()=>say(`Pregunta ${k+1}. ${OQ[k]}`),250);
+  if(ovSecs){ovTick=setInterval(()=>{z.left--;const a=$('ovArc'),s=$('ovSec');if(!a){tStop();return}a.setAttribute('stroke-dashoffset',(326.7*(1-z.left/ovSecs)).toFixed(1));s.textContent=Math.max(0,z.left);if(z.left<=10)a.classList.add('low');if(z.left<=0){tStop();vib([60,40,60]);$('ovSt').textContent='Se acabó el tiempo: mira la respuesta modelo';recStop()}},1000)}
+}
+function recStart(){
+  if(!SR){$('ovSt').textContent='La transcripción por voz no está disponible aquí: escribe o responde en voz alta';$('ovTx').focus();return}
+  try{speechSynthesis.cancel()}catch(_){}
+  const r=new SR();r.lang='es-CL';r.continuous=true;r.interimResults=true;ovRec=r;
+  const base=$('ovTx').value?$('ovTx').value.trim()+' ':'';
+  r.onresult=e=>{let fin='',tmp='';for(let i=0;i<e.results.length;i++){const x=e.results[i][0].transcript;e.results[i].isFinal?fin+=x+' ':tmp+=x}$('ovTx').value=base+fin+tmp};
+  r.onerror=e=>{const m={'not-allowed':'Sin permiso para el micrófono: escribe tu respuesta o autoevalúate','service-not-allowed':'Sin permiso para el micrófono: escribe tu respuesta o autoevalúate','no-speech':'No te escuché, intenta de nuevo','network':'La transcripción necesita internet'};$('ovSt')&&($('ovSt').textContent=m[e.error]||'No pude usar el micrófono');recStop()};
+  r.onend=()=>{if(ovRec===r){ovRec=null;const b=$('ovMic');b&&b.classList.remove('rec');$('ovSt')&&$('ovSt').textContent.startsWith('Escuchando')&&($('ovSt').textContent='Pausado · toca para seguir')}};
+  try{r.start();$('ovMic').classList.add('rec');$('ovSt').textContent='Escuchando… toca de nuevo para pausar';vib(10)}catch(_){$('ovSt').textContent='No pude iniciar el micrófono'}
+}
+function ovReveal(){
+  recStop();tStop();try{speechSynthesis.cancel()}catch(_){}
+  const z=ov,k=z.i,said=$('ovTx').value.trim(),A=z.A[k],K=kwOf(A),H=K.map(x=>kwHit(x,said)),n=H.filter(Boolean).length,pc=K.length?Math.round(n/K.length*100):0;
+  z.said[k]=said;z.hits[k]=K.filter((x,j)=>!H[j]);
+  const sug=!said?null:pc>=80?3:pc>=50?2:pc>=25?1:0;
+  $('ocv').innerHTML=`<div class="ocv run">
+   <div class="ovtop"><span>${z.t.t}</span><span class="num">${k+1} / 8</span></div>
+   <div class="qbar"><i style="width:${(k+1)/8*100}%"></i></div>
+   <div class="ovk">${OQS[k]}</div>
+   ${said?`<div class="ovcov"><div class="cv"><b class="num">${pc}%</b><span>de los conceptos clave</span></div><div class="cvb"><i style="width:${pc}%"></i></div></div>
+   <div class="kws">${K.map((x,j)=>`<span class="${H[j]?'hit':'miss'}">${H[j]?'✓':'○'} ${x}</span>`).join('')}</div>`:`<div class="kws">${K.map(x=>`<span class="miss">○ ${x}</span>`).join('')}</div>`}
+   <div class="ovans"><div class="lb">Respuesta modelo</div>${A}</div>
+   ${said?`<details class="ovyou"><summary>Lo que respondiste</summary><p>${said.replace(/</g,'&lt;')}</p></details>`:''}
+   <div class="lab" style="margin-top:14px">¿Cómo te fue? ${sug!=null?'<small>(te sugiero una según lo que dijiste)</small>':''}</div>
+   <div class="ovrate" id="ovR">${['No lo sabía','Parcial','Bien','Completo'].map((l,j)=>`<button data-r="${j}" class="${sug===j?'on':''}"><b>${j}</b>${l}</button>`).join('')}</div>
+   <button class="big" id="ovNx"${sug==null?' disabled':''}>${k<7?'Siguiente pregunta':'Ver mi nota'}</button>
+  </div>`;
+  z.pick=sug;window.scrollTo({top:$('ocv').offsetTop-10,behavior:'smooth'});
+}
+function ovEnd(){
+  const z=ov,pts=z.sc.reduce((a,b)=>a+b,0),nota=notaPts(pts,24),H=ls.get('et-oral',{}),prev=H[z.t.id];
+  H[z.t.id]={best:Math.max(pts,prev?prev.best:0),last:pts,d:today(),n:(prev?prev.n:0)+1};ls.set('et-oral',H);
+  const miss=[...new Set(z.hits.flat())].slice(0,12),nn=parseFloat(nota.replace(',','.'));
+  vib([20,60,20]);say(`Terminaste. Tu nota es ${nota.replace(',',' coma ')}.`);
+  $('ocv').innerHTML=`<div class="ocv run end">
+   <div class="ovk">${z.t.t}</div>
+   <div class="ovnota ${nn>=4?'ok':'bad'}"><b class="num">${nota}</b><span>${pts} de 24 puntos · ${nn>=6?'Excelente':nn>=5?'Muy bien':nn>=4?'Aprobado':'Hay que reforzar'}</span>${prev?`<small>${pts>prev.last?'▲ Subiste desde '+notaPts(prev.last,24):pts<prev.last?'▼ La vez anterior: '+notaPts(prev.last,24):'= Igual que la vez anterior'}</small>`:''}</div>
+   <div class="ovbars">${z.sc.map((s,k)=>`<div><span>${OQS[k]}</span><i><em style="width:${s/3*100}%" class="s${s}"></em></i><b>${s}/3</b></div>`).join('')}</div>
+   ${miss.length?`<div class="ovmiss"><div class="lb">Conceptos que te faltaron</div>${miss.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
+   <div class="endr" style="margin-top:18px"><button class="big" id="ovAg">Repetir este tema</button><button class="big alt" id="ovRd">Leer el capítulo</button><button class="big alt" id="ovNew">Otro tema</button></div>
+  </div>`;
+  window.scrollTo({top:$('ocv').offsetTop-10,behavior:'smooth'});
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#ocv'))return;
+  const s=e.target.closest('#ovS button');if(s){ovSecs=+s.dataset.s;ls.set('et-osecs',ovSecs);document.querySelectorAll('#ovS button').forEach(b=>b.classList.toggle('on',b===s));return}
+  if(e.target.closest('#ovRnd')){const L=inArea(),sel=$('ovT');sel.value=L[Math.floor(Math.random()*L.length)].id;sel.classList.remove('pop');void sel.offsetWidth;sel.classList.add('pop');vib(12);return}
+  if(e.target.closest('#ovGo')){ovStart($('ovT').value);return}
+  if(e.target.closest('#ovMic')){ovRec?recStop():recStart();return}
+  if(e.target.closest('#ovRep')){const v=ovVoice;ovVoice=true;say(OQ[ov.i]);ovVoice=v;return}
+  if(e.target.closest('#ovSee')){ovReveal();return}
+  if(e.target.closest('#ovX')){ovSetup(ov&&ov.t.id);return}
+  const r=e.target.closest('#ovR button');if(r){ov.pick=+r.dataset.r;document.querySelectorAll('#ovR button').forEach(b=>b.classList.toggle('on',b===r));$('ovNx').disabled=false;vib(8);return}
+  if(e.target.closest('#ovNx')){if(ov.pick==null)return;ov.sc[ov.i]=ov.pick;ov.pick=null;if(ov.i<7){ov.i++;ovQ();window.scrollTo({top:$('ocv').offsetTop-10})}else ovEnd();return}
+  if(e.target.closest('#ovAg')){ovStart(ov.t.id);return}
+  if(e.target.closest('#ovRd')){location.hash='t-'+ov.t.id;return}
+  if(e.target.closest('#ovNew')){ovSetup();return}
+});
+document.addEventListener('change',e=>{if(e.target.id==='ovV'){ovVoice=e.target.checked;ls.set('et-ovoz',ovVoice)}});
+try{speechSynthesis&&speechSynthesis.getVoices();speechSynthesis&&speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',()=>{})}catch(_){}
+addEventListener('hashchange',()=>{if(!location.hash.startsWith('#simular')&&!location.hash.startsWith('#oral-')){recStop();tStop();try{speechSynthesis.cancel()}catch(_){}}});
+
 function route(){
   const h=location.hash.slice(1)||'estudiar';
   let v='estudiar',tab='estudiar';
   if(h.startsWith('t-')){v='tema';tab='estudiar';reader(h.slice(2))}
   else if(h.startsWith('c-')){v='practicar';tab='practicar';cOpen(h.slice(2))}
   else if(h==='ej'){v='practicar';tab='practicar';ejOpen()}
+  else if(h.startsWith('oral-')){v='simular';tab='simular'}
   else if(['estudiar','practicar','simular','guia'].includes(h)){v=h;tab=h}
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===tab));
   if(v==='estudiar')home();
+  if(h==='simular'&&!ov)ovSetup();
+  if(h.startsWith('oral-')){const id=h.slice(5);if(byId(id)&&byId(id).area!==area){area=byId(id).area;ls.set('et-area',area)}ovSetup(id);ovStart(id)}
   if(h==='practicar'){if(!$('pc').hidden)cList();else if(!$('pf').hidden){if(!fz)fSetup()}else if(!qz)qSetup()}
   if(!h.startsWith('t-')&&!h.startsWith('c-')&&h!=='ej')requestAnimationFrame(()=>window.scrollTo(0,0));
 }
