@@ -39,6 +39,7 @@ pre,.scroll{overflow-x:auto}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;justify-content:center;font-size:12.5px;font-weight:600;color:var(--mute);text-decoration:none;border-radius:14px}
 .tabs svg{width:24px;height:24px}.tabs a.on{color:var(--pri);background:var(--soft)}.tabs a.on svg{stroke:var(--acc)}
 </style>
+<div class="mini" id="mini" role="region" aria-label="Reproductor" hidden></div>
 <nav class="tabs" aria-label="Secciones">
  <a href="#estudiar" data-t="estudiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>Estudiar</a>
  <a href="#practicar" data-t="practicar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>Practicar</a>
@@ -438,6 +439,13 @@ th{font-size:13px;color:var(--mute)}
 <style>
 /* Preguntas orales en el capítulo */
 .oq button:has(.oqn){grid-template-columns:26px minmax(0,1fr) auto;align-items:start}.oq button:has(.oqn)>span:last-child{align-self:center}
+.oq button .oqt{font:600 16.5px/1.4 Literata,serif;color:var(--ink);white-space:normal}
+.oq button .oqt{font:600 16.5px/1.4 Literata,serif;color:var(--ink);white-space:normal}
+.oq button .oqt{font:600 16.5px/1.4 Literata,serif;color:var(--ink);white-space:normal}
+.oq button .oqt{font:600 16.5px/1.4 Literata,serif;color:var(--ink);white-space:normal}
+.oq button .oqt{font:600 16.5px/1.4 Literata,serif;color:var(--ink);white-space:normal}
+.oq button .oqt{font:600 16.5px/1.4 Literata,serif;color:var(--ink);white-space:normal}
+.oq button .oqt{font:600 16.5px/1.4 Literata,serif;color:var(--ink);white-space:normal}
 .oq .oqn{font:800 12px/1 "Inter Tight",sans-serif!important;color:var(--bg)!important;background:var(--pri);width:26px;height:26px;border-radius:50%;display:grid!important;place-items:center;margin-top:1px}
 .oq p b{color:var(--pri);background:color-mix(in srgb,var(--acc) 12%,transparent);padding:0 3px;border-radius:4px}
 /* Panel de inicio */
@@ -526,6 +534,52 @@ button.dc{transition:transform .15s cubic-bezier(.2,.8,.2,1)}button.dc:active{tr
 .ovmiss{margin-top:16px}.ovmiss .lb{font:800 12px "Inter Tight",sans-serif;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
 .ovmiss span{display:inline-block;font-size:13px;font-weight:600;padding:6px 10px;border-radius:99px;background:var(--bg);border:1.5px dashed var(--line);margin:0 6px 6px 0}
 @media (prefers-reduced-motion:reduce){.hc,.ovq,.kws span,.cvb i,.ovbars em,.ovnota b,.dc .fl.on,.ovmic.rec i{animation:none}}
+/* Mesa de la comisión, micrófono y reproductor */
+.ocv{color:var(--ink)}
+.caras{display:flex}.caras .cara+.cara{margin-left:-14px}
+.cara .cb0{fill:var(--soft2)}.cara .cr{fill:var(--pri)}.cara.c1 .cr{fill:var(--acc)}.cara .cp{fill:#e8b996}.cara.c1 .cp{fill:#c98f68}.cara .ch{fill:#3a2b2a}.cara.c1 .ch{fill:#241a20}.cara .cl{fill:none;stroke:#14162b;stroke-width:1.4}.cara .ct{fill:#fff;opacity:.9}
+.mesa{display:flex;justify-content:center;gap:26px;margin:12px 0 10px}.mesa figure{margin:0;text-align:center;opacity:.8;transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1);position:relative}.mesa figcaption{font-size:12.5px;font-weight:700;color:var(--mute);margin-top:4px}
+.mesa figure.on{opacity:1;transform:scale(1.08)}.mesa figure.on .cb0{animation:hab 1s ease-in-out infinite}.mesa.sm{margin:4px 0 8px}
+@keyframes hab{0%,100%{stroke:var(--acc);stroke-width:0}50%{stroke:var(--acc);stroke-width:5}}
+.lk{color:var(--acc);font:700 14px/1.2 "Inter Tight",sans-serif;min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ovtop{align-items:center}
+.mot{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:6px 0 10px}
+.mot b{display:block;font-size:15px}.mot span{display:block;font-size:13px;color:var(--mute);line-height:1.35}.mot>svg{color:var(--acc)}.mot.listo>svg{color:var(--ok)}
+.mb{display:inline-flex;align-items:center;height:44px;padding:0 14px;border-radius:12px;background:var(--pri);color:var(--bg)!important;font-weight:700;font-size:14px;text-decoration:none}
+.mpr{height:8px;border-radius:9px;background:var(--soft2);margin-top:7px;overflow:hidden}.mpr i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
+.prb{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0 0 12px}
+.prb button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:14.5px;padding:6px 10px}
+.prb button:active,.cr2:active{transform:scale(.96)}.prb button:disabled,.ctl button:disabled{opacity:.4}
+.pbr{font-size:14.5px;margin:-2px 0 12px}.pbr:empty{display:none}.pbr canvas{display:block}
+#onda{width:100%;height:56px;color:var(--acc);display:block}
+.avs{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:14px;background:var(--accBg);border-radius:14px;padding:12px 14px;margin:8px 0}.avs svg{color:var(--acc);margin-top:1px}
+.pista{font-size:15px;color:var(--mute);margin:6px 0 0}
+.esc{margin:14px 0 6px}.esc .ovst{margin-bottom:6px}.etm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:6px}.etm b{font-size:17px}
+.etb{height:6px;border-radius:9px;background:var(--soft2);overflow:hidden}.etb i{display:block;height:100%;width:100%;background:var(--pri);border-radius:9px;transition:width 1s linear}.etb i.low{background:var(--bad)}
+.viv{font:400 16px/1.5 Literata,serif;max-height:122px;overflow-y:auto;margin-top:10px}.viv:empty{display:none}
+.ctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;margin-top:14px}.ctl .ovmic{width:88px;height:88px}
+.ctll{display:grid;grid-template-columns:1fr 88px 1fr;text-align:center;font-size:13px;font-weight:700;color:var(--mute);margin:8px 0 6px}
+.cr2{width:60px;height:60px;border-radius:50%;background:var(--bg);border:1.5px solid var(--line);display:grid;place-items:center;transition:transform .12s}.cr2.ok{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.ovmic svg{position:relative}
+.tec{margin-top:8px}.tec summary{font-size:14px;font-weight:700;color:var(--mute);cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;list-style:none}.tec summary::-webkit-details-marker{display:none}
+.flu{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:4px 0 12px}.flu div{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:9px 11px}.flu b{display:block;font-size:20px;line-height:1.15}.flu span{font-size:12.5px;color:var(--mute);line-height:1.25;display:block}
+.rp{margin-bottom:10px;border:1.5px solid var(--acc);color:var(--acc)!important;background:var(--bg)!important}
+.ovans{margin-top:2px}.gira{display:inline-block;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--acc);animation:gira .8s linear infinite;vertical-align:-2px;margin-right:4px}@keyframes gira{to{transform:rotate(360deg)}}
+.oq.suena{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+.esb{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 16px;border-radius:14px;background:var(--soft);font-weight:700;font-size:15px;margin-top:14px}.esb svg{color:var(--acc)}.esb small{color:var(--mute);font-weight:600}
+.esb.on{background:var(--accBg)}
+.casb{float:right;margin:-10px -6px 0 8px}
+.lsn{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--band);color:#fff;border-radius:20px;padding:14px 16px;margin-top:12px;transition:transform .15s}.lsn:active{transform:scale(.98)}
+.lsn .li{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.14);display:grid;place-items:center}.lsn b{display:block;font-size:17px}.lsn small{display:block;color:#dfe2ff;font-size:13px;line-height:1.35;margin-top:2px}.lsn .lp{width:44px;height:44px;border-radius:50%;background:#ff5a2e;display:grid;place-items:center}
+.rvb .ri svg{display:block}
+.mini{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:29;max-width:760px;margin:0 auto;background:var(--band);color:#fff;border-radius:18px;display:grid;grid-template-columns:minmax(0,1fr) repeat(5,auto);align-items:center;padding:10px 6px 8px 14px;box-shadow:0 10px 30px rgba(10,12,40,.35)}
+.mini[hidden]{display:none}.mini button{color:#fff;min-width:40px;height:44px;display:grid;place-items:center;font-weight:800;font-size:13px}.mini .mt{display:block;text-align:left;min-width:0;place-items:normal}.mini .mt b,.mini .mt small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini .mt b{font-size:14.500px}.mini .mt small{font-size:12px;font-weight:600;color:#c4c9ff}
+.mini .mp{width:44px;border-radius:50%;background:#ff5a2e}.mbar{position:absolute;left:14px;right:14px;top:-7px;height:18px;cursor:pointer}.mbar::before{content:"";position:absolute;left:0;right:0;top:7px;height:4px;border-radius:9px;background:rgba(255,255,255,.22)}.mbar i{position:absolute;left:0;top:7px;height:4px;border-radius:9px;background:#ff5a2e}.mbar u{position:absolute;top:7px;width:2px;height:4px;background:var(--band)}
+body.conmini .view{padding-bottom:76px}
+@media(max-width:400px){.mini button{min-width:36px}.mini #mA{display:none}}
+@media (prefers-reduced-motion:reduce){.mesa figure.on .cb0{animation:none}}
+body.rinde #v-simular>.wrap>.ph,body.rinde #v-simular .draw,body.rinde #v-simular .wrap>.box{display:none}
+.ovsel .pill.o{display:inline-flex;align-items:center;gap:8px}
 </style>
 <section class="view" id="v-guia">
  <div class="wrap">
@@ -560,7 +614,7 @@ window.TEMAS=[];window.EXTRA={};window.addExtra=function(id,x){window.EXTRA[id]=
 <script src="data/fmt-a.js"></script>
 <script src="data/fmt-b.js"></script>
 <script src="data/fmt-c.js"></script>
-<script src="data/astorquiza.js"></script><script src="data/acvh.js"></script><script src="data/caso17.js"></script><script src="data/ejemplo-trad.js"></script><script src="data/oral.js"></script>
+<script src="data/astorquiza.js"></script><script src="data/acvh.js"></script><script src="data/caso17.js"></script><script src="data/ejemplo-trad.js"></script><script src="data/oral.js"></script><script src="data/oral2.js"></script><script src="data/audio.js"></script><script src="data/oyente.js"></script>
 <script>
 new MutationObserver(function(){for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
 {
@@ -877,7 +931,7 @@ function reader(id){
   const secs=[['ess','Lo esencial'],...(hasMap?[['map','Mapa conceptual']]:[]),...t.sec.flatMap((s,k)=>k===fi&&t.flujo.length?[['s'+k,s[0]],['flu','Esquema']]:[['s'+k,s[0]]]),['fa','Fármacos'],['val','Valoración'],['pae','Diagnósticos y plan'],['ctx','Contexto'],['edu','Educación'],['red','Red'],...(t.com.length?[['com','Preguntas de la comisión']]:[]),['oral','Examen oral']];
   $('rbT').textContent=t.t;
   $('reader').innerHTML=`
-  <div class="rhead"><div class="s">${t.area} · ${t.sis} · ${G.modos[modo]}</div><h1>${t.t}</h1><div class="g">${t.ges}</div></div>
+  <div class="rhead"><div class="s">${t.area} · ${t.sis} · ${G.modos[modo]}</div><h1>${t.t}</h1><div class="g">${t.ges}</div>${window.AUDIO&&AUDIO[t.id]?`<button class="esb" data-esc="${t.id}">${ico('ear')} Escuchar este tema <small>${Math.round(AUDIO[t.id].d/60)} min</small></button>`:''}</div>
   <div class="toc" id="toc">${secs.map(s=>`<button data-s="${s[0]}">${s[1]}</button>`).join('')}</div>
   <div class="ess" id="c-ess"><h2>Lo esencial para la comisión</h2><ol>${t.clave.map(x=>`<li>${x}</li>`).join('')}</ol></div>
   ${hasMap?`<section class="ch" id="c-map"><h2>Mapa conceptual · formato ENF 903</h2><div class="case" style="margin-bottom:14px"><div class="lb">Caso clínico que desarrolla este mapa</div>${t.caso.txt}</div>${fmtHTML(t)}${refList(t)}</section>`:''}
@@ -1032,7 +1086,7 @@ function cOpen(id){
   const pf=gi=>TK&&gi<4?`<p><b>En una frase:</b> ${pf0(gi)}</p><p style="margin:8px 0 2px"><b>Respuesta completa para el 100 %:</b></p>`+(gi<3?TK[gi]:TK[3]+TK[4]+TK[5]):pf0(gi);
   $('pc').innerHTML=`<button class="ib" id="cBk" aria-label="Volver a casos" style="width:auto;padding:0 10px;margin-top:4px">← Casos</button>
   <h2 style="font:700 26px Literata,serif;margin-top:8px">${t.t}<span class="modo">${G.modos[modo]}</span></h2>
-  <div class="case"><div class="lb">Caso clínico</div>${t.caso.txt}</div>
+  <div class="case">${window.AUDIO&&AUDIO[t.id]?`<button class="lk casb" data-caso="${t.id}">${ico('vol',20)} Escuchar</button>`:''}<div class="lb">Caso clínico</div>${t.caso.txt}</div>
   ${ts?`<div class="tip">Triple salto: prepara la exposición oral, un mapa conceptual y 3 referencias APA. Califícate con las tres pautas de la escuela (0 a 3 por criterio, exigencia 60 %).</div>
   ${tsBlock(G.ts1,'ts1','Exposición oral',G.ts1max,pf)}
   <details class="box"><summary style="font-weight:700;cursor:pointer">Mapa conceptual modelo de este tema</summary>${fmtHTML(t)}</details>
@@ -1205,31 +1259,107 @@ $('gnav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 /* ---------- Examen oral: 8 preguntas, comisión virtual y panel de preparación ---------- */
 const OQ=['Explique la diferencia entre la fisiología normal y la fisiopatología de esta enfermedad.','¿Qué signos vitales o parámetros indican deterioro y qué haría primero como enfermera o enfermero?','¿Qué examen confirma el diagnóstico y qué hallazgo espera encontrar?','¿Qué complicación es la más urgente y cómo la reconocería precozmente?','¿Qué medicamentos se utilizan, cuál es su mecanismo y qué reacciones adversas debe vigilar?','¿Qué cuidados de enfermería son prioritarios durante las primeras horas?','¿Qué educación entregaría al alta para prevenir recurrencias o complicaciones?','¿Qué GES corresponde y cuáles son sus criterios generales de acceso?'];
 const OQS=['Fisiología y fisiopatología','Deterioro y primera acción','Examen confirmatorio','Complicación más urgente','Fármacos','Cuidados prioritarios','Educación al alta','GES'];
-const SW=/^(de|del|la|el|los|las|y|o|a|en|con|para|por|al|su|sus|un|una|que|se|\d[\d.,%]*)$/i;const firstW=(s,n)=>{const w=strip(s).replace(/[.;:]$/,'').split(' ');let k=Math.min(n,w.length);while(k>1&&SW.test(w[k-1].replace(/[,;:.()]/g,'')))k--;const a=w.slice(0,k).join(' ').replace(/[,;:]$/,'');return [a,w.slice(k).join(' ')]};
-const boldHead=(s,n)=>{const [a,b]=firstW(s,n);return `<b>${a}</b>${b?' '+b:''}`};
+/* Respuestas modelo en 8 partes (compartido entre la app y la grabación de audio) */
 function oralAns(t){
   const O=window.ORAL[t.id]||{};
-  const fa=t.fa.slice(0,3).map(f=>`<b>${f.n}</b> (${f.f.toLowerCase()}): ${f.a} <i>RAM:</i> ${f.r}`).join('<br><br>');
-  const p=t.pae[0];
-  const cui=`Mi prioridad es: ${strip(p.dx).split(/ R\/C | M\/P /)[0].toLowerCase()}.<br>`+p.int.slice(0,4).map(x=>`• ${boldHead(x[0],3)} <small>(${x[1]}, ${x[2]})</small>`).join('<br>');
-  const eduL=[...String(t.edu).matchAll(/<li>(.*?)<\/li>/g)].map(m=>m[1]).slice(0,4);
-  const edu=eduL.map(x=>'• '+boldHead(x,3)).join('<br>');
-  const gk=(t.clave||[]).find(x=>/GES/.test(x))||'';
-  const sg=shortGes(t.ges);
-  const ges=(/No GES|^No es GES|^Sin GES/.test(sg)||/^No es GES|^Sin GES/.test(t.ges)?'<b>No es GES</b> como problema propio. ':`<b>${sg.replace(/ · /g,'</b> y <b>')}</b>. `)+t.ges.replace(/^[^·]*·\s*/,'')+(gk&&!/^No es GES/.test(t.ges)?'<br>'+gk:'');
-  return [O.fis||'',O.pri||'',O.conf||'',O.comp||'',fa,cui,edu,ges];
+  const low=s=>/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(s)?s[0].toLowerCase()+s.slice(1):s;
+  const ram=r=>{const m=String(r).match(/^([^,;.(]{3,48}?)(\s*[,;.(][\s\S]*|\s*)$/);return m?`<b>${low(m[1])}</b>${m[2]}`:r};
+  const fa=t.fa.slice(0,3).map(f=>`<b>${f.n}</b>, <b>${low(f.f)}</b>. ${f.a} RAM: ${ram(f.r)}`).join('<br><br>');
+  return [O.fis,O.pri,O.conf,O.comp,fa,O.cui,O.edu,O.ges].map(x=>x||'');
 }
-const kwOf=h=>[...new Set([...String(h).matchAll(/<b>(.*?)<\/b>/g)].map(m=>strip(m[1])).filter(x=>x&&x.length>1))];
-const toks=s=>norm(s).replace(/(\d),(\d)/g,'$1.$2').split(/[^a-z0-9.%₂]+/).map(x=>x.replace(/^\.+|\.+$/g,'')).filter(Boolean);
-function kwHit(kw,said){
-  const S=toks(said);if(!S.length)return false;
-  const K=toks(kw).filter(x=>/\d/.test(x)||x.length>=4);
-  if(!K.length)return norm(said).includes(norm(kw));
-  const ok=K.filter(k=>/\d/.test(k)?S.some(s=>s.replace(/[^0-9.]/g,'')===k.replace(/[^0-9.]/g,'')):S.some(s=>s.length>=4&&(s.startsWith(k.slice(0,5))||k.startsWith(s.slice(0,5))))).length;
-  return ok>=Math.ceil(K.length*.6);
-}
-const oralSec=t=>{const A=oralAns(t);return `<section class="ch" id="c-oral"><h2>Preguntas tipo examen oral</h2><p class="mute" style="margin-top:0">Las 8 preguntas que se repiten en cualquier tema. Respóndelas en voz alta y luego compara: lo que está en <b>negrita</b> es lo que la comisión espera escuchar.</p>${OQ.map((q,k)=>`<div class="oq"><button><span class="oqn">${k+1}</span>${q}<span>Ver respuesta</span></button><p>${A[k]}</p></div>`).join('')}<button class="big" data-oral="${t.id}" style="margin-top:6px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Rendir este tema ante la comisión virtual</button></section>`};
+/* ---------- Audio: sonidos grabados, reproductor y micrófono ---------- */
+const ENMARCO=(()=>{try{return self!==top}catch(_){return true}})(),EXT='https://hsanchezvilla-bit.github.io/tatami/examen/';
+const IC={mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',pause:'<path d="M8 5v14M16 5v14" stroke-width="3.4"/>',vol:'<path d="M4 9.5v5h3.5L12 19V5L7.500 9.500zM16 9a4.500 4.500 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.500 8.500h.01M15.500 15.500h.01M12 12h.01" stroke-width="3"/>',dl:'<path d="M12 4v11M7.500 11 12 15.500 16.500 11M5 20h14"/>',ok:'<path d="M5 12.500 10 17l9-10"/>',ear:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',b15:'<path d="M4 5v5h5M4.600 10a8 8 0 1 1-.6 4"/>',f15:'<path d="M20 5v5h-5M19.400 10a8 8 0 1 0 .6 4"/>',sig:'<path d="M6 5v14l9.500-7z" fill="currentColor"/><path d="M18.500 5v14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',share:'<path d="M12 15V4M8 7.500 12 4l4 3.500M5 13v6h14v-6"/>',warn:'<path d="M12 4 2.500 20h19zM12 10v4M12 17h.01"/>'};
+const ico=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const mmss=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+/* Un <audio> para la comisión y otro para el modo escuchar. En iPhone y iPad hay que «desbloquearlos» dentro de un toque. */
+const auE=new Audio(),auP=new Audio();for(const a of[auE,auP]){a.preload='auto';a.setAttribute('playsinline','')}
+const abierto=new WeakSet();
+function abrir(a){if(abierto.has(a))return;abierto.add(a);try{a.src=SIL;const p=a.play();p&&p.catch(()=>abierto.delete(a))}catch(_){abierto.delete(a)}}
+const bl={};
+async function fuente(f){ // guarda cada audio en el dispositivo para que también suene sin internet
+  if(bl[f])return bl[f];const u='voz/a/'+f;
+  try{let c=null;try{c=await caches.open('examen-audio-1')}catch(_){}
+    let r=c&&await c.match(u);if(!r){r=await fetch(u);if(!r.ok)throw 0;if(c)try{await c.put(u,r.clone())}catch(_){}}
+    return bl[f]=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'audio/mpeg'}))}catch(_){return u}}
+const CORTOS=['intro','rep','ok','no','prueba','q0','q1','q2','q3','q4','q5','q6','q7'].map(x=>x+'.mp3');
+const guardaCortos=()=>!ENMARCO&&CORTOS.reduce((p,f)=>p.then(()=>fuente(f)),Promise.resolve());
+async function guardaTodo(b){if(b.dataset.g)return;b.dataset.g=1;let c;try{c=await caches.open('examen-audio-1')}catch(_){b.textContent='Este navegador no permite guardar audios';return}
+  const L=[...CORTOS,...Object.keys(AUDIO).flatMap(i=>[i+'.mp3','c-'+i+'.mp3'])];let n=0,mal=0;for(const f of L){try{const u='voz/a/'+f;if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}catch(_){mal++}n++;b.textContent='Guardando audios… '+Math.round(n/L.length*100)+' %'}
+  if(!mal)ls.set('et-aud',1);b.textContent=mal?'Faltaron '+mal+' audios. Toca para reintentar':'Audios guardados: funcionan sin internet';delete b.dataset.g}
+let suenaId=0;
+async function suena(f,o={}){const id=++suenaId;auP.pause();try{auE.pause()}catch(_){}const u=await fuente(f);if(id!==suenaId)return false;
+  return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;clearInterval(iv);auE.onended=auE.onerror=null;res(v)};
+    auE.onended=()=>fin(true);auE.onerror=()=>fin(false);auE.src=u;auE.playbackRate=1;
+    const iv=setInterval(()=>{if(id!==suenaId){fin(false);return}if(o.hasta&&auE.currentTime>=o.hasta){auE.pause();fin(true)}},80);
+    const go=()=>{if(o.desde)try{auE.currentTime=o.desde}catch(_){}const p=auE.play();p&&p.catch(()=>fin(false))};
+    if(o.desde&&auE.readyState<1){auE.onloadedmetadata=()=>{auE.onloadedmetadata=null;go()};auE.load()}else go()})}
+const calla=()=>{suenaId++;try{auE.pause()}catch(_){}};
 
+/* Modo escuchar: cada tema completo como un audio, con marcas por pregunta */
+let pq=[],pi=-1;const VEL=[1,1.25,1.5,.85];let pv=ls.get('et-vel',1);
+function mini(){const t=pi>-1&&byId(pq[pi]),b=$('mini');if(!t){b.hidden=true;document.body.classList.remove('conmini');return}
+  const D=AUDIO[t.id],c=auP.currentTime||0;let k=-1;D.t.forEach((x,i)=>{if(c>=x[0]-.2)k=i});
+  if(b.hidden||b.dataset.id!==t.id){b.hidden=false;b.dataset.id=t.id;document.body.classList.add('conmini');
+    b.innerHTML=`<div class="mbar" id="mB"><i></i>${D.t.map(x=>`<u style="left:${x[0]/D.d*100}%"></u>`).join('')}</div><button class="mt" id="mT"><b>${t.t}</b><small id="mS"></small></button><button id="mA" aria-label="Atrás 15 segundos">${ico('b15')}</button><button id="mP" class="mp" aria-label="Reproducir o pausar"></button><button id="mN" aria-label="Siguiente pregunta">${ico('sig')}</button><button id="mV" aria-label="Velocidad"></button><button id="mX" aria-label="Cerrar">${ico('x',18)}</button>`}
+  b.querySelector('.mbar i').style.width=Math.min(100,c/D.d*100)+'%';$('mS').textContent=(k<0?'Inicio':(k+1)+' · '+OQS[k])+' · '+mmss(D.d-c);$('mV').textContent=String(pv).replace('.',',')+'×';
+  const pl=!auP.paused;if($('mP').dataset.p!==String(pl)){$('mP').dataset.p=pl;$('mP').innerHTML=ico(pl?'pause':'play',24)}
+  document.querySelectorAll('#c-oral .oq').forEach((e,i)=>e.classList.toggle('suena',cur&&cur.id===t.id&&i===k&&pl))}
+async function pon(i,seg){pi=i;const t=byId(pq[i]);if(!t){pi=-1;mini();return}calla();mini();const u=await fuente(t.id+'.mp3');if(pq[pi]!==t.id)return;auP.src=u;auP.playbackRate=pv;
+  auP.onloadedmetadata=()=>{const s=seg!=null?seg:(ls.get('et-pos',{})[t.id]||0);if(s>1&&s<AUDIO[t.id].d-8)try{auP.currentTime=s}catch(_){}auP.playbackRate=pv};
+  auP.play().catch(()=>{});try{navigator.mediaSession.metadata=new MediaMetadata({title:t.t,artist:'Examen de título · repaso oral',album:t.sis,artwork:[{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(_){}markDay()}
+function escuchar(ids,seg){abrir(auP);if(recOn())return;pq=ids.filter(x=>window.AUDIO&&AUDIO[x]);pq.length&&pon(0,seg)}
+let ps=0;auP.addEventListener('timeupdate',()=>{if(pi<0||auP.src===SIL)return;mini();if(Date.now()-ps>4000){ps=Date.now();const P=ls.get('et-pos',{});P[pq[pi]]=Math.round(auP.currentTime);ls.set('et-pos',P)}});
+for(const e of['play','pause'])auP.addEventListener(e,()=>pi>-1&&mini());
+auP.addEventListener('ended',()=>{if(pi<0||auP.src===SIL)return;const P=ls.get('et-pos',{});delete P[pq[pi]];ls.set('et-pos',P);if(pi+1<pq.length)pon(pi+1,0);else mini()});
+try{const m=navigator.mediaSession,s=(a,f)=>{try{m.setActionHandler(a,f)}catch(_){}};s('play',()=>auP.play());s('pause',()=>auP.pause());s('seekbackward',()=>auP.currentTime-=15);s('seekforward',()=>auP.currentTime+=15);s('nexttrack',()=>pi+1<pq.length&&pon(pi+1,0));s('previoustrack',()=>pi>0?pon(pi-1,0):(auP.currentTime=0))}catch(_){}
+$('mini').addEventListener('click',e=>{const q=s=>e.target.closest(s),D=pi>-1&&AUDIO[pq[pi]];if(!D)return;
+  if(q('#mP')){auP.paused?auP.play().catch(()=>{}):auP.pause()}
+  else if(q('#mA'))auP.currentTime=Math.max(0,auP.currentTime-15);
+  else if(q('#mN')){const n=D.t.find(x=>x[0]>auP.currentTime+.5);n?auP.currentTime=n[0]:pi+1<pq.length&&pon(pi+1,0)}
+  else if(q('#mV')){pv=VEL[(VEL.indexOf(pv)+1)%VEL.length];ls.set('et-vel',pv);auP.playbackRate=pv;mini()}
+  else if(q('#mX')){auP.pause();pi=-1;mini()}
+  else if(q('#mT'))location.hash='t-'+pq[pi];
+  else if(q('#mB')){const r=$('mB').getBoundingClientRect();auP.currentTime=D.d*(e.clientX-r.left)/r.width}});
+
+/* Micrófono: se graba como PCM a 16 kHz, así sirve igual en iPhone, iPad, Android y computador */
+let mic=null;const recOn=()=>!!(mic&&mic.on);
+async function micAbre(){ // se llama dentro de un toque
+  if(mic&&mic.st.getAudioTracks().some(t=>t.readyState==='live')){try{await mic.cx.resume()}catch(_){}return mic}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('sin-mic');
+  try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(_){}
+  const cx=new(window.AudioContext||window.webkitAudioContext)();const rs=cx.resume&&cx.resume();rs&&rs.catch(()=>{});
+  const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  const m=mic={cx,st,on:false,buf:[],lv:0,hist:[]},src=cx.createMediaStreamSource(st),pr=cx.createScriptProcessor(4096,1,1),g=cx.createGain();g.gain.value=0;
+  let ac=0,an=0,ph=0;const R=cx.sampleRate/16000;
+  pr.onaudioprocess=e=>{const x=e.inputBuffer.getChannelData(0);let s=0;for(let i=0;i<x.length;i+=8)s+=x[i]*x[i];m.lv=Math.sqrt(s/(x.length/8));if(!m.on)return;
+    const o=[];for(let i=0;i<x.length;i++){ac+=x[i];an++;ph++;if(ph>=R){o.push(ac/an);ac=0;an=0;ph-=R}}m.buf.push(Float32Array.from(o));m.n=(m.n||0)+o.length;m.hist.push(m.lv);m.cb&&m.cb()};
+  src.connect(pr);pr.connect(g);g.connect(cx.destination);m.pr=pr;try{await cx.resume()}catch(_){}return m}
+function micCierra(){if(!mic)return;mic.on=false;try{mic.st.getTracks().forEach(t=>t.stop());mic.pr.onaudioprocess=null;mic.cx.close()}catch(_){}mic=null;try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(_){}}
+const micMsg=e=>{const n=(e&&(e.name||e.message))||'';if(ENMARCO)return'Dentro de Claude el micrófono está bloqueado. Abre la app completa para responder hablando.';if(/NotAllowed|Permission|Security/i.test(n))return'La app no tiene permiso para el micrófono. En iPad: Ajustes → Privacidad y seguridad → Micrófono, o cierra la app, ábrela y toca «Permitir».';if(/NotFound|sin-mic/i.test(n))return'No encontré un micrófono en este dispositivo.';return'No pude abrir el micrófono ('+(n||'error')+'). Cierra otras apps que lo usen y prueba otra vez.'};
+const une=b=>{let n=0;b.forEach(x=>n+=x.length);const o=new Float32Array(n);let i=0;b.forEach(x=>{o.set(x,i);i+=x.length});return o};
+function wav(p){const b=new DataView(new ArrayBuffer(44+p.length*2)),w=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');b.setUint32(4,36+p.length*2,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,16000,true);b.setUint32(28,32000,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,p.length*2,true);let k=0;for(let i=0;i<p.length;i+=40)k=Math.max(k,Math.abs(p[i]));const g=k>.02?Math.min(6,.85/k):1;for(let i=0;i<p.length;i++)b.setInt16(44+i*2,Math.max(-1,Math.min(1,p[i]*g))*32767,true);return URL.createObjectURL(new Blob([b.buffer],{type:'audio/wav'}))}
+
+/* Motor de transcripción en el dispositivo */
+let asr=null,asrE='no',asrP=0,asrErr='',asrN=0;const asrW={};
+const conMotor=()=>!ENMARCO&&location.protocol!=='file:'&&typeof Worker!=='undefined'&&typeof WebAssembly!=='undefined';
+function motor(){if(asr||!conMotor())return;asrE='carga';asrP=0;asrErr='';
+  try{asr=new Worker('voz/asr.js')}catch(e){asrE='error';asrErr='Este navegador no permite el motor de voz.';pintaMotor();return}
+  const mal=m=>{asrE='error';asrErr=m;try{asr.terminate()}catch(_){}asr=null;ls.set('et-voz',0);Object.values(asrW).forEach(f=>f(''));pintaMotor()};
+  asr.onmessage=e=>{const m=e.data;if(m.t==='prog'){asrP=m.p;pintaMotor()}else if(m.t==='ready'){asrE='listo';ls.set('et-voz',1);guardaCortos();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}pintaMotor()}else if(m.t==='fail')mal(/fetch|descarg|network|load/i.test(m.e)?'No se pudo descargar. Revisa el internet y prueba otra vez.':'Este dispositivo no pudo cargar el motor ('+m.e.slice(0,80)+').');else if(m.t==='text'){const f=asrW[m.id];delete asrW[m.id];f&&f(m.x||'')}};
+  asr.onerror=e=>mal('El motor de voz se detuvo'+(e.message?': '+e.message.slice(0,80):'')+'.');
+  asr.postMessage({t:'init',base:new URL('voz/',location.href.split('#')[0]).href});pintaMotor()}
+const oye=pcm=>new Promise(r=>{if(!asr||asrE==='error'){r('');return}const id=++asrN;asrW[id]=x=>r(limpia(x));asr.postMessage({t:'pcm',id,pcm},[pcm.buffer])});
+const limpia=x=>String(x).replace(/\[[^\]]*\]|\([^)]*\)|♪/g,' ').replace(/(subt[ií]tulos?( realizados)? por.*|gracias por ver.*|amara\.org.*|suscr[ií]bete.*)/gi,' ').replace(/\s+/g,' ').trim();
+function pintaMotor(){const b=$('mot');if(!b)return;const p=Math.round(asrP*100);
+  b.className='mot '+asrE;
+  b.innerHTML=ENMARCO?`${ico('warn')}<div><b>Aquí el micrófono está bloqueado</b><span>Claude no deja que las páginas usen el micrófono. Abre la app completa para responder hablando.</span></div><a class="mb" href="${EXT}#simular" target="_blank" rel="noopener">Abrir app</a>`
+  :asrE==='listo'?`${ico('ok')}<div><b>Transcripción lista</b><span>Funciona sin internet y tu voz no sale de este dispositivo.</span></div>`
+  :asrE==='carga'?`${ico('dl')}<div><b>${asrP<1?'Descargando el motor de voz · '+p+' %':'Preparando el motor de voz…'}</b><span class="mpr"><i style="width:${p}%"></i></span></div>`
+  :asrE==='error'?`${ico('warn')}<div><b>El motor de voz no cargó</b><span>${asrErr} Igual puedes rendir: te grabo y te evalúas tú.</span></div><button class="mb" id="motB">Reintentar</button>`
+  :`${ico('mic')}<div><b>Activa la transcripción de tu voz</b><span>Descarga única de 94 MB, mejor con wifi. Después funciona sin internet.</span></div><button class="mb" id="motB">Descargar</button>`}
+const oralSec=t=>{const A=oralAns(t),D=window.AUDIO&&AUDIO[t.id];return `<section class="ch" id="c-oral"><h2>Preguntas tipo examen oral</h2><p class="mute" style="margin-top:0">Las 8 preguntas que se repiten en cualquier tema. Respóndelas en voz alta y luego compara: lo que está en <b>negrita</b> es lo que la comisión espera escuchar.</p>${OQ.map((q,k)=>`<div class="oq"><button><span class="oqn">${k+1}</span><span class="oqt">${q}</span><span>Ver respuesta</span></button><p>${A[k]}${D?`<br><a class="lk" role="button" tabindex="0" data-esc="${t.id}" data-seg="${D.t[k][1]-.1}">${ico('play',16)} Escuchar desde aquí</a>`:''}</p></div>`).join('')}<button class="big" data-oral="${t.id}" style="margin-top:6px">${ico('mic',20)} Rendir este tema ante la comisión virtual</button></section>`};
 /* Seguimiento: días de estudio, aciertos por tema, notas orales */
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function markDay(){const D=ls.get('et-days',[]),k=today();if(D[D.length-1]!==k){D.push(k);ls.set('et-days',D.slice(-400))}}
@@ -1251,133 +1381,176 @@ function dash(){
   $('dash').innerHTML=`<div class="dsh">
    <div class="dcards">
     <button class="dc" id="dExam"><small>Examen</small><b class="num">${dl==null?'—':dl>0?dl:dl===0?'Hoy':'✓'}</b><span>${dl==null?'Toca para poner la fecha':dl>0?(dl===1?'día':'días')+' restantes':dl===0?'¡Éxito!':'Fecha pasada'}</span></button>
-    <div class="dc"><small>Racha</small><b class="num">${sk}<i class="fl${sk?' on':''}">🔥</i></b><span>${sk===1?'día':'días'} seguidos</span></div>
+    <div class="dc"><small>Racha</small><b class="num">${sk}<svg class="fl${sk?' on':''}" width="20" height="20" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-2 2-5 1-9z" fill="#ff5a2e"/></svg></b><span>${sk===1?'día':'días'} seguidos</span></div>
     <div class="dc"><small>Dominio</small><b class="num">${avg}%</b><span>de ${area.toLowerCase()}</span></div>
    </div>
    <input type="date" id="dDate" value="${ex}" hidden>
+   ${window.AUDIO?`<button class="lsn" data-esc="*"><span class="li">${ico('ear',28)}</span><span><b>Modo escuchar</b><small>${L.filter(t=>AUDIO[t.id]).length} temas en audio, partiendo por los más débiles. Sigue sonando con la pantalla bloqueada.</small></span><span class="lp">${ico('play',20)}</span></button>`:''}
+   ${window.AUDIO&&!ENMARCO&&!ls.get('et-aud',0)?`<button class="lk" id="gAud">${ico('dl',18)} Guardar los audios para usar sin internet (36 MB)</button>`:''}
    <div class="dhead"><h2>Mapa de dominio</h2><span class="dleg"><i style="background:var(--soft2)"></i>Sin datos<i style="background:var(--acc)"></i>Débil<i style="background:#e3a008"></i>Medio<i style="background:var(--ok)"></i>Fuerte</span></div>
    <div class="hm">${M.map(([t,m],i)=>`<button class="hc t${m.v>=75?3:m.v>=45?2:m.v>0?1:0}" data-go="${t.id}" style="background:${col(m.v)}" title="${t.t}: ${m.v}%" aria-label="${t.t}, dominio ${m.v}%"><b class="num">${String(i+1).padStart(2,'0')}</b><span>${t.t.split(/[:·(]/)[0].trim()}</span></button>`).join('')}</div>
    <p class="dnote">El dominio mezcla lectura (20 %), aciertos en alternativas (40 %) y tu mejor nota ante la comisión virtual (40 %).</p>
    <div class="dhead"><h2>Repaso de hoy</h2></div>
    <div class="rv2">
-    ${nw?`<button class="rvb" data-rv="wrong"><span class="ri">↺</span><span><b>Repasar mis ${nw} errores</b><small>Preguntas de alternativas que fallaste</small></span></button>`:''}
-    ${next.map(([t,m])=>`<button class="rvb" data-oral="${t.id}"><span class="ri">🎙</span><span><b>${t.t}</b><small>${m.r||m.q!=null||m.o!=null?`Dominio ${m.v}% · rinde la comisión virtual`:'Aún sin leer · empieza por la comisión o el capítulo'}</small></span></button>`).join('')}
+    ${nw?`<button class="rvb" data-rv="wrong"><span class="ri">${ico('b15')}</span><span><b>Repasar mis ${nw} errores</b><small>Preguntas de alternativas que fallaste</small></span></button>`:''}
+    ${next.map(([t,m])=>`<button class="rvb" data-oral="${t.id}"><span class="ri">${ico('mic')}</span><span><b>${t.t}</b><small>${m.r||m.q!=null||m.o!=null?`Dominio ${m.v}% · rinde la comisión virtual`:'Aún sin leer · empieza por la comisión o el capítulo'}</small></span></button>`).join('')}
    </div></div>`;
 }
-document.addEventListener('click',e=>{
+document.addEventListener('click',e=>{const ga=e.target.closest('#gAud');if(ga){guardaTodo(ga);return}
+
   if(e.target.closest('#dExam')){const d=$('dDate');if(d.showPicker){d.hidden=false;try{d.showPicker()}catch(_){d.focus()}}else{d.hidden=false;d.focus()}return}
   const hc=e.target.closest('.hc');if(hc){location.hash='t-'+hc.dataset.go;return}
   const rv=e.target.closest('[data-rv]');if(rv){qScope='wrong';qN=0;location.hash='practicar';setTimeout(()=>{const g=$('qGo');g&&g.click()},60);return}
-  const o=e.target.closest('[data-oral]');if(o){location.hash='oral-'+o.dataset.oral;return}
+  const o=e.target.closest('[data-oral]');if(o){auP.pause();location.hash='oral-'+o.dataset.oral;return}
 });
 document.addEventListener('change',e=>{if(e.target.id==='dDate'){ls.set('et-exam',e.target.value);dash()}});
 
-/* Comisión virtual */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let ov=null,ovRec=null,ovTick=null,ovSecs=ls.get('et-osecs',90),ovVoice=ls.get('et-ovoz',true);
-function say(txt){try{if(!ovVoice||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='es-CL';const vs=speechSynthesis.getVoices();const v=vs.find(x=>/es[-_]CL/i.test(x.lang))||vs.find(x=>/es[-_](419|MX|US|AR)/i.test(x.lang))||vs.find(x=>/^es/i.test(x.lang));if(v)u.voice=v;u.rate=1.02;speechSynthesis.speak(u)}catch(_){}}
-function recStop(){try{ovRec&&ovRec.stop()}catch(_){}ovRec=null;const b=$('ovMic');b&&b.classList.remove('rec')}
-function tStop(){clearInterval(ovTick);ovTick=null}
+/* ---------- Comisión virtual ---------- */
+let ov=null,ovTick=null,ovSecs=ls.get('et-osecs',90);
+const DOC=[['Docente 1','q'],['Docente 2','q']];
+const cara=(i,s=64)=>`<svg class="cara c${i}" width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" class="cb0"/>${i?'<path d="M14 62c1-13 8-19 18-19s17 6 18 19z" class="cr"/><circle cx="32" cy="27" r="11.500" class="cp"/><path d="M19 30c-2-13 5-20 13-20s15 7 13 20c-1 5-2 8-1 11-4-2-5-7-5-13-6 0-11-2-13-6-1 4-3 6-5 7 0 5-1 9-4 12 1-3 2-6 2-11z" class="ch"/>':'<path d="M14 62c1-13 8-19 18-19s17 6 18 19z" class="cr"/><circle cx="32" cy="27" r="11.500" class="cp"/><path d="M20.500 26C19 15 25 11 32 11s13 4 11.500 15c-1-5-3-7-6-7-4 1-8 1-11 0-3 0-5 2-6 7z" class="ch"/><path d="M24 27h6.500v4H24zM33.500 27H40v4h-6.500zM30.500 28.500h3" class="cl"/>'}<path d="M32 44l-4 5 4 13 4-13z" class="ct"/></svg>`;
+const kwOf=h=>[...new Set([...String(h).matchAll(/<b>(.*?)<\/b>/g)].map(m=>strip(m[1])).filter(x=>x&&x.length>1))];
+const tStop=()=>{clearInterval(ovTick);ovTick=null};
+const foco=v=>document.body.classList.toggle('rinde',v);
+function ovSale(){foco(false);tStop();calla();micCierra();cancelAnimationFrame(ov&&ov.raf);ov=null}
+const arriba=()=>window.scrollTo({top:Math.max(0,$('ocv').getBoundingClientRect().top+scrollY-10)});
 function ovSetup(pre){
-  recStop();tStop();ov=null;try{speechSynthesis.cancel()}catch(_){}
-  const L=inArea();if(!L.length){$('ocv').innerHTML='';return}
+  ovSale();const L=inArea();if(!L.length){$('ocv').innerHTML='';return}
   const H=ls.get('et-oral',{});
   $('ocv').innerHTML=`<div class="ocv">
-   <div class="ocvh"><span class="badge">Nuevo</span><h2>Comisión virtual</h2><p>Te hace las 8 preguntas típicas del oral en voz alta, escucha tu respuesta y te dice qué conceptos clave dijiste y cuáles te faltaron. Al final te pone nota.</p></div>
+   <div class="ocvh"><div class="caras">${cara(0,58)}${cara(1,58)}</div><h2>Comisión virtual</h2><p>Dos docentes te leen el caso, te hacen las 8 preguntas del oral y escuchan tu respuesta. Después te muestran qué dijiste, qué te faltó y qué nota llevas.</p></div>
    <label class="lab" for="ovT">Tema</label>
-   <div class="ovsel"><select id="ovT">${L.map(t=>`<option value="${t.id}"${(pre||ls.get('et-last',''))===t.id?' selected':''}>${t.t}${H[t.id]?' · mejor '+notaPts(H[t.id].best,24):''}</option>`).join('')}</select><button class="pill o" id="ovRnd" type="button">🎲 Sortear</button></div>
-   <div class="lab">Tiempo por pregunta</div>
+   <div class="ovsel"><select id="ovT">${L.map(t=>`<option value="${t.id}"${(pre||ls.get('et-last',''))===t.id?' selected':''}>${t.t}${H[t.id]?' · mejor '+notaPts(H[t.id].best,24):''}</option>`).join('')}</select><button class="pill o" id="ovRnd" type="button">${ico('dice',20)} Sortear</button></div>
+   <div class="lab">Tiempo por respuesta</div>
    <div class="chips" id="ovS">${[60,90,120,0].map(s=>`<button data-s="${s}" class="${ovSecs===s?'on':''}">${s?s+' s':'Sin límite'}</button>`).join('')}</div>
-   <label class="tg"><input type="checkbox" id="ovV"${ovVoice?' checked':''}> Leer las preguntas en voz alta</label>
-   <button class="big" id="ovGo">Comenzar examen oral</button>
-   <p class="ovtip">${SR?'Toca el micrófono para responder hablando. Si tu navegador no da permiso, puedes escribir o solo hablar y autoevaluarte.':'Este navegador no transcribe la voz: responde en voz alta o escribe tu respuesta, y luego compara con la respuesta modelo.'}</p>
+   <div id="mot"></div>
+   <div class="prb"><button id="pbS">${ico('vol',20)} Probar sonido</button><button id="pbM">${ico('mic',20)} Probar micrófono</button></div>
+   <div id="pbR" class="pbr" aria-live="polite"></div>
+   <button class="big" id="ovGo">Entrar al examen</button>
   </div>`;
+  pintaMotor();if(!asr&&conMotor()&&ls.get('et-voz',0))motor();
 }
-function ovStart(id){
-  const t=byId(id);if(!t)return;ov={t,A:oralAns(t),i:0,sc:[],said:[],hits:[]};ovQ();
-  $('ocv').scrollIntoView({behavior:'smooth',block:'start'});
+async function probarMic(){const r=$('pbR');abrir(auE);r.innerHTML='Pidiendo permiso…';
+  try{const m=await micAbre();m.buf=[];m.hist=[];m.on=true;r.innerHTML=`<b>Habla ahora:</b> di «dolor torácico opresivo»<canvas id="onda" height="56"></canvas>`;onda();
+    await new Promise(z=>setTimeout(z,4000));m.on=false;const p=une(m.buf),mx=p.reduce((a,b)=>Math.max(a,Math.abs(b)),0);micCierra();if(!$('pbR'))return;
+    if(mx<.004){r.innerHTML='<b>No llegó sonido.</b> Revisa que otra app no esté usando el micrófono y acércate al hablar.';return}
+    const u=wav(p);r.innerHTML=`<b>El micrófono funciona.</b> <button class="lk" id="pbO">Escuchar lo que grabé</button><div id="pbT"></div>`;$('pbO').onclick=()=>{calla();auE.src=u;auE.play()};
+    if(asrE==='listo'){$('pbT').textContent='Transcribiendo…';const x=await oye(p);$('pbT')&&($('pbT').innerHTML=x?'Te escuché: «'+x.replace(/</g,'&lt;')+'»':'No distinguí palabras. Prueba hablando más fuerte.')}
+  }catch(e){micCierra();if($('pbR'))r.innerHTML=`<b>Sin micrófono.</b> ${micMsg(e)}`}}
+function onda(){const c=$('onda');if(!c||!mic)return;const w=c.width=c.clientWidth*2,h=c.height=112,x=c.getContext('2d'),A=getComputedStyle(c).color;
+  const f=()=>{if(!c.isConnected||!mic)return;x.clearRect(0,0,w,h);x.fillStyle=A;const H=mic.hist.slice(-46),n=46,bw=w/n;for(let i=0;i<n;i++){const v=i<n-H.length?0:H[i-(n-H.length)],a=Math.max(5,Math.min(h,Math.pow(v*5,.7)*h));x.globalAlpha=mic.on?.35+.65*i/n:.25;x.beginPath();x.roundRect?x.roundRect(i*bw+bw*.2,(h-a)/2,bw*.6,a,bw*.3):x.rect(i*bw+bw*.2,(h-a)/2,bw*.6,a);x.fill()}
+    requestAnimationFrame(f)};f()}
+/* El primer toque desbloquea el sonido y pide el micrófono; de ahí en adelante todo corre solo */
+async function ovStart(id){
+  const t=byId(id);if(!t)return;abrir(auE);foco(true);const secs=ovSecs;ov={t,A:oralAns(t),i:0,sc:[],r:[],secs,mic:false};const z=ov;
+  if(!ENMARCO)try{await micAbre();z.mic=true}catch(e){z.aviso=micMsg(e)}else z.aviso=micMsg();
+  if(ov!==z){if(!ov)micCierra();return}
+  if(!asr&&conMotor()&&ls.get('et-voz',0))motor();
+  $('ocv').innerHTML=`<div class="ocv run"><div class="ovtop"><span>${t.t}</span><button class="lk" id="ovX">Salir</button></div>
+   <div class="mesa">${[0,1].map(i=>`<figure id="dc${i}">${cara(i,76)}<figcaption>${DOC[i][0]}</figcaption></figure>`).join('')}</div>
+   ${z.aviso?`<p class="avs">${ico('warn',18)}<span>${z.aviso}</span></p>`:''}
+   <div class="case" style="margin:6px 0 14px"><div class="lb">Escuche el caso</div>${t.caso.txt}</div>
+   <button class="big" id="ovQ1">Primera pregunta</button></div>`;
+  arriba();habla(0);if(await suena('intro.mp3')&&ov===z&&$('ovQ1')){habla(1);await suena('c-'+t.id+'.mp3')}if(ov===z)habla(-1);
 }
-function ovQ(){
-  recStop();tStop();const z=ov,k=z.i;z.txt='';z.left=ovSecs;
-  $('ocv').innerHTML=`<div class="ocv run">
-   <div class="ovtop"><span>${z.t.t}</span><span class="num">${k+1} / 8</span></div>
-   <div class="qbar"><i style="width:${k/8*100}%"></i></div>
-   <div class="ovk">${OQS[k]}</div>
-   <div class="ovq">${OQ[k]}</div>
-   <div class="ovmid">
-    ${ovSecs?`<svg class="ovring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" id="ovArc" stroke-dasharray="326.7" stroke-dashoffset="0"/><text x="60" y="68" text-anchor="middle" id="ovSec" class="num">${ovSecs}</text></svg>`:''}
-    <button class="ovmic" id="ovMic" aria-label="Responder con el micrófono"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><i></i></button>
-    <button class="ovsp" id="ovRep" aria-label="Repetir la pregunta">🔊</button>
-   </div>
-   <div class="ovst" id="ovSt">${SR?'Toca el micrófono y responde':'Responde en voz alta o escribe aquí abajo'}</div>
-   <textarea id="ovTx" rows="4" placeholder="Tu respuesta aparece aquí (también puedes escribir)…"></textarea>
-   <button class="big" id="ovSee">Ver respuesta modelo</button>
-   <button class="ovq-x" id="ovX">Salir del examen</button>
-  </div>`;
-  setTimeout(()=>say(`Pregunta ${k+1}. ${OQ[k]}`),250);
-  if(ovSecs){ovTick=setInterval(()=>{z.left--;const a=$('ovArc'),s=$('ovSec');if(!a){tStop();return}a.setAttribute('stroke-dashoffset',(326.7*(1-z.left/ovSecs)).toFixed(1));s.textContent=Math.max(0,z.left);if(z.left<=10)a.classList.add('low');if(z.left<=0){tStop();vib([60,40,60]);$('ovSt').textContent='Se acabó el tiempo: mira la respuesta modelo';recStop()}},1000)}
+const habla=i=>document.querySelectorAll('.mesa figure').forEach((f,k)=>f.classList.toggle('on',k===i));
+const cab=(z,n)=>`<div class="ovtop"><span>${z.t.t}</span><span class="num">${z.i+1} / 8</span></div><div class="qbar"><i style="width:${n/8*100}%"></i></div>`;
+async function ovQ(mas){ // mas = segunda oportunidad: se agrega a lo ya dicho
+  const z=ov,k=z.i,R=z.r[k]=z.r[k]||{txt:'',pcm:[],seg:0};tStop();R.mas=!!mas;R.left=mas?30:z.secs;
+  $('ocv').innerHTML=`<div class="ocv run">${cab(z,k)}
+   <div class="mesa sm">${[0,1].map(i=>`<figure id="dc${i}">${cara(i,60)}</figure>`).join('')}</div>
+   <div class="ovk">${mas?'Repregunta · '+OQS[k]:OQS[k]}</div><div class="ovq">${mas?'¿Quiere agregar algo más?':OQ[k]}</div>
+   ${mas?`<p class="pista">Te ${R.fal===1?'falta 1 concepto':'faltan '+R.fal+' conceptos'}. Piensa en: ${R.pista}.</p>`:''}
+   <div class="esc" id="esc"><div class="ovst" id="ovSt">Escucha la pregunta…</div><canvas id="onda"></canvas><div class="etm"><div class="etb"><i id="ovBar"></i></div><b class="num" id="ovSec">${R.left?mmss(R.left):'0:00'}</b></div><div class="viv" id="ovV" aria-live="polite">${R.txt||''}</div></div>
+   ${z.mic?`<div class="ctl"><button class="cr2" id="ovRep" aria-label="Repetir la pregunta">${ico('vol')}</button><button class="ovmic" id="ovMic" aria-label="Pausar o seguir grabando">${ico('mic',34)}<i></i></button><button class="cr2 ok" id="ovSee" aria-label="Terminé de responder">${ico('ok')}</button></div><p class="ctll"><span>Repetir</span><span id="micL">Responder</span><span>Terminé</span></p>`:`<div class="prb"><button id="ovRep">${ico('vol',20)} Repetir</button><button id="ovSee">${ico('ok',20)} Terminé</button></div>`}
+   <details class="tec"${z.mic?'':' open'}><summary>${z.mic?'Prefiero escribir':'Responde en voz alta, o escribe aquí'}</summary><textarea id="ovTx" rows="4" placeholder="También puedes tocar aquí y usar el micrófono del teclado para dictar."></textarea></details></div>`;
+  arriba();habla(k%2);if(z.mic)onda();const ok=await suena(mas?'rep.mp3':`q${k}.mp3`);if(ov!==z||z.i!==k||!$('ovMic')&&!$('ovSee'))return;habla(-1);
+  if(!ok&&$('ovSt')&&!recOn())$('ovSt').textContent='No sonó la pregunta: léela y responde';
+  if(z.mic){if(!recOn()&&$('ovMic')&&!R.fin)graba()}else{$('ovSt').textContent='Responde en voz alta y toca «Terminé»';reloj()}
 }
-function recStart(){
-  if(!SR){$('ovSt').textContent='La transcripción por voz no está disponible aquí: escribe o responde en voz alta';$('ovTx').focus();return}
-  try{speechSynthesis.cancel()}catch(_){}
-  const r=new SR();r.lang='es-CL';r.continuous=true;r.interimResults=true;ovRec=r;
-  const base=$('ovTx').value?$('ovTx').value.trim()+' ':'';
-  r.onresult=e=>{let fin='',tmp='';for(let i=0;i<e.results.length;i++){const x=e.results[i][0].transcript;e.results[i].isFinal?fin+=x+' ':tmp+=x}$('ovTx').value=base+fin+tmp};
-  r.onerror=e=>{const m={'not-allowed':'Sin permiso para el micrófono: escribe tu respuesta o autoevalúate','service-not-allowed':'Sin permiso para el micrófono: escribe tu respuesta o autoevalúate','no-speech':'No te escuché, intenta de nuevo','network':'La transcripción necesita internet'};$('ovSt')&&($('ovSt').textContent=m[e.error]||'No pude usar el micrófono');recStop()};
-  r.onend=()=>{if(ovRec===r){ovRec=null;const b=$('ovMic');b&&b.classList.remove('rec');$('ovSt')&&$('ovSt').textContent.startsWith('Escuchando')&&($('ovSt').textContent='Pausado · toca para seguir')}};
-  try{r.start();$('ovMic').classList.add('rec');$('ovSt').textContent='Escuchando… toca de nuevo para pausar';vib(10)}catch(_){$('ovSt').textContent='No pude iniciar el micrófono'}
-}
-function ovReveal(){
-  recStop();tStop();try{speechSynthesis.cancel()}catch(_){}
-  const z=ov,k=z.i,said=$('ovTx').value.trim(),A=z.A[k],K=kwOf(A),H=K.map(x=>kwHit(x,said)),n=H.filter(Boolean).length,pc=K.length?Math.round(n/K.length*100):0;
-  z.said[k]=said;z.hits[k]=K.filter((x,j)=>!H[j]);
-  const sug=!said?null:pc>=80?3:pc>=50?2:pc>=25?1:0;
-  $('ocv').innerHTML=`<div class="ocv run">
-   <div class="ovtop"><span>${z.t.t}</span><span class="num">${k+1} / 8</span></div>
-   <div class="qbar"><i style="width:${(k+1)/8*100}%"></i></div>
-   <div class="ovk">${OQS[k]}</div>
-   ${said?`<div class="ovcov"><div class="cv"><b class="num">${pc}%</b><span>de los conceptos clave</span></div><div class="cvb"><i style="width:${pc}%"></i></div></div>
-   <div class="kws">${K.map((x,j)=>`<span class="${H[j]?'hit':'miss'}">${H[j]?'✓':'○'} ${x}</span>`).join('')}</div>`:`<div class="kws">${K.map(x=>`<span class="miss">○ ${x}</span>`).join('')}</div>`}
+function reloj(){const z=ov,R=z.r[z.i];tStop();ovTick=setInterval(()=>{if(ov!==z||!$('ovSec')){tStop();return}R.seg++;if(R.left||R.mas||z.secs){R.left--;$('ovSec').textContent=mmss(R.left);const T=R.mas?30:z.secs;$('ovBar').style.width=Math.max(0,R.left/T*100)+'%';$('ovBar').classList.toggle('low',R.left<=10);if(R.left<=0){vib([60,40,60]);ovReveal()}}else $('ovSec').textContent=mmss(R.seg)},1000)}
+/* Graba y va mandando trozos al motor en cada pausa, para que el texto aparezca mientras hablas */
+function graba(){const z=ov,k=z.i,R=z.r[k];if(!mic)return;calla();habla(-1);mic.buf=[];mic.n=0;mic.on=true;mic.cx.resume&&mic.cx.resume().catch(()=>{});R.pend=R.pend||[];
+  $('ovMic').classList.add('rec');$('micL').textContent='Pausar';$('ovSt').textContent='Te escucho';vib(10);reloj();R.ini=0;
+  mic.cb=()=>{const q=mic.hist.slice(-3),ruido=Math.max(.004,Math.min(...mic.hist.slice(-60))*2.5),calla2=q.length===3&&q.every(v=>v<ruido);const s=(mic.n-R.ini)/16000;if((s>7&&calla2)||s>24)corta(R)}}
+function corta(R){if(!mic||!mic.buf.length)return;const p=une(mic.buf);mic.buf=[];R.ini=mic.n;R.pcm.push(p);let mx=0;for(let i=0;i<p.length;i+=20)mx=Math.max(mx,Math.abs(p[i]));
+  if(mx<.006||asrE==='no'||asrE==='error'||!asr)return;const n=R.pend.length;R.tr=R.tr||[];const base=R.tr.length;R.tr.push('');
+  R.pend.push(oye(p.slice()).then(x=>{R.tr[base]=x;R.txt=R.tr.filter(Boolean).join(' ');const v=$('ovV');if(v&&ov&&ov.r[ov.i]===R){v.textContent=R.txt;v.scrollTop=1e6}}))}
+function pausaMic(){if(!mic)return;mic.on=false;mic.cb=null;const R=ov.r[ov.i];corta(R);tStop();if($('ovMic')){$('ovMic').classList.remove('rec');$('micL').textContent='Seguir';$('ovSt').textContent='En pausa'}}
+/* Fluidez: con el sonido basta, no necesita transcripción */
+function fluidez(R){const p=une(R.pcm);if(p.length<16000)return null;const F=800,e=[];for(let i=0;i+F<=p.length;i+=F){let s=0;for(let j=i;j<i+F;j+=4)s+=p[j]*p[j];e.push(Math.sqrt(s/(F/4)))}
+  const o=e.slice().sort((a,b)=>a-b),pi=o[Math.floor(o.length*.1)],al=o[Math.floor(o.length*.9)],u=Math.max(.003,pi+(al-pi)*.12);let a=0,b=e.length-1;while(a<b&&e[a]<u)a++;while(b>a&&e[b]<u)b--;let voz=0,pau=0,run=0;for(let i=a;i<=b;i++){if(e[i]<u){run++;if(run===40)pau++}else{run=0;voz++}}
+  const w=R.txt?R.txt.split(/\s+/).length:0,dur=(b-a+1)*.05;return{dur,voz:voz*.05,pau,ppm:w>8&&dur>4?Math.round(w/dur*60):0,mul:(R.txt.match(/(^|\s)(eh+|em+|este|o sea|como que|bueno|ya)(?=[\s,.]|$)/gi)||[]).length}}
+async function ovReveal(){
+  const z=ov;if(!z)return;const k=z.i,R=z.r[k];if(R.fin)return;R.fin=true;const esc=$('ovTx')?$('ovTx').value.trim():'';calla();tStop();
+  if(z.mic&&mic){if(recOn())pausaMic();else corta(R)}
+  if(R.pend&&R.pend.length&&asrE!=='error'){const e=$('esc');if(e){$('ovSt').innerHTML='<span class="gira"></span> '+(asrE==='carga'?'Preparando el motor de voz…':'Transcribiendo tu respuesta…')}document.querySelectorAll('.ctl button,.prb button').forEach(b=>b.disabled=true);
+    await Promise.race([Promise.all(R.pend),new Promise(r=>setTimeout(r,60000))])}
+  if(ov!==z||z.i!==k)return;R.fin=false;if(esc)R.txt=(R.txt+' '+esc).trim();
+  const said=R.txt,A=z.A[k],K=kwOf(A),P=OYENTE.prep(said),H=K.map(x=>!!said&&OYENTE.dicho(x,P)),n=H.filter(Boolean).length,pc=K.length?Math.round(n/K.length*100):0;
+  R.K=K;R.H=H;R.pc=pc;R.fal=K.length-n;R.fl=R.pcm.length?fluidez(R):null;R.pista=k===4?'nombres, mecanismo o reacción adversa':['qué se altera y por qué','qué vería primero y qué haría','el examen y su valor de corte','cómo se ve al inicio','','qué haría en la primera hora','signos de alarma y autocuidado','número, edad y plazos'][k];
+  const sug=!said?null:pc>=80?3:pc>=50?2:pc>=25?1:0;if(R.pcm.length)R.url=wav(une(R.pcm));const f=R.fl;
+  const D=window.AUDIO&&AUDIO[z.t.id];
+  $('ocv').innerHTML=`<div class="ocv run">${cab(z,k+1)}<div class="ovk">${OQS[k]}</div>
+   ${said?`<div class="ovcov"><div class="cv"><b class="num">${pc}%</b><span>de los conceptos clave</span></div><div class="cvb"><i style="width:${pc}%"></i></div></div>`:`<p class="mute" style="margin:6px 0">${R.pcm.length?'Tu respuesta quedó grabada, pero sin transcripción. Escúchate, compara y ponte nota.':'Compara lo que dijiste con la respuesta modelo y ponte nota.'}</p>`}
+   <div class="kws">${K.map((x,j)=>`<span class="${H[j]?'hit':'miss'}">${H[j]?'✓':'○'} ${x}</span>`).join('')}</div>
+   ${f?`<div class="flu">${f.ppm?`<div><b class="num">${f.ppm}</b><span>palabras por minuto · ${f.ppm<95?'algo lento':f.ppm>175?'muy rápido':'buen ritmo'}</span></div>`:''}<div><b class="num">${f.pau}</b><span>${f.pau===1?'pausa':'pausas'} de más de 2 s</span></div><div><b class="num">${mmss(f.dur)}</b><span>hablando${f.mul>1?' · '+f.mul+' muletillas':''}</span></div></div>`:''}
+   ${R.fal&&!R.rep&&said?`<button class="big alt rp" id="ovMas">Repregunta: agregar lo que faltó</button>`:''}
+   <div class="prb">${R.url?`<button id="ovMio">${ico('play',18)} Mi respuesta</button>`:''}${D?`<button id="ovMod">${ico('ear',20)} Respuesta modelo</button>`:''}</div>
    <div class="ovans"><div class="lb">Respuesta modelo</div>${A}</div>
-   ${said?`<details class="ovyou"><summary>Lo que respondiste</summary><p>${said.replace(/</g,'&lt;')}</p></details>`:''}
-   <div class="lab" style="margin-top:14px">¿Cómo te fue? ${sug!=null?'<small>(te sugiero una según lo que dijiste)</small>':''}</div>
+   ${said?`<details class="ovyou"><summary>Lo que entendí de tu respuesta</summary><p>${said.replace(/</g,'&lt;')}</p></details>`:''}
+   <div class="lab" style="margin-top:14px">¿Cómo te fue? ${sug!=null?'<small>(marqué una según lo que dijiste; cámbiala si no te entendí bien)</small>':''}</div>
    <div class="ovrate" id="ovR">${['No lo sabía','Parcial','Bien','Completo'].map((l,j)=>`<button data-r="${j}" class="${sug===j?'on':''}"><b>${j}</b>${l}</button>`).join('')}</div>
-   <button class="big" id="ovNx"${sug==null?' disabled':''}>${k<7?'Siguiente pregunta':'Ver mi nota'}</button>
-  </div>`;
-  z.pick=sug;window.scrollTo({top:$('ocv').offsetTop-10,behavior:'smooth'});
+   <button class="big" id="ovNx"${sug==null?' disabled':''}>${k<7?'Siguiente pregunta':'Ver mi nota'}</button></div>`;
+  z.pick=sug;arriba();
 }
 function ovEnd(){
-  const z=ov,pts=z.sc.reduce((a,b)=>a+b,0),nota=notaPts(pts,24),H=ls.get('et-oral',{}),prev=H[z.t.id];
+  const z=ov;micCierra();const pts=z.sc.reduce((a,b)=>a+b,0),nota=notaPts(pts,24),H=ls.get('et-oral',{}),prev=H[z.t.id];
   H[z.t.id]={best:Math.max(pts,prev?prev.best:0),last:pts,d:today(),n:(prev?prev.n:0)+1};ls.set('et-oral',H);
-  const miss=[...new Set(z.hits.flat())].slice(0,12),nn=parseFloat(nota.replace(',','.'));
-  vib([20,60,20]);say(`Terminaste. Tu nota es ${nota.replace(',',' coma ')}.`);
-  $('ocv').innerHTML=`<div class="ocv run end">
-   <div class="ovk">${z.t.t}</div>
-   <div class="ovnota ${nn>=4?'ok':'bad'}"><b class="num">${nota}</b><span>${pts} de 24 puntos · ${nn>=6?'Excelente':nn>=5?'Muy bien':nn>=4?'Aprobado':'Hay que reforzar'}</span>${prev?`<small>${pts>prev.last?'▲ Subiste desde '+notaPts(prev.last,24):pts<prev.last?'▼ La vez anterior: '+notaPts(prev.last,24):'= Igual que la vez anterior'}</small>`:''}</div>
+  const miss=[...new Set(z.r.flatMap(r=>(r.K||[]).filter((x,j)=>!r.H[j])))].slice(0,14),nn=parseFloat(nota.replace(',','.')),F=z.r.map(r=>r.fl).filter(Boolean),pm=F.filter(f=>f.ppm),av=pm.length?Math.round(pm.reduce((a,f)=>a+f.ppm,0)/pm.length):0,pau=F.reduce((a,f)=>a+f.pau,0),tt=F.reduce((a,f)=>a+f.dur,0);
+  const peor=z.sc.map((s,k)=>[s,k]).filter(x=>x[0]<2).map(x=>x[1]);
+  z.res=`Comisión virtual · ${z.t.t}\nNota ${nota} (${pts}/24)\n`+z.sc.map((s,k)=>`${s>=2?'✓':'○'} ${OQS[k]}: ${s}/3`).join('\n');
+  vib([20,60,20]);suena(nn>=4?'ok.mp3':'no.mp3');
+  $('ocv').innerHTML=`<div class="ocv run end"><div class="ovk">${z.t.t}</div>
+   <div class="ovnota ${nn>=4?'ok':'bad'}"><b class="num">${nota}</b><span>${pts} de 24 puntos · ${nn>=6?'Excelente':nn>=5?'Muy bien':nn>=4?'Aprobado':'Hay que reforzar'}</span>${prev?`<small>${pts>prev.last?'Subiste desde '+notaPts(prev.last,24):pts<prev.last?'La vez anterior: '+notaPts(prev.last,24):'Igual que la vez anterior'}</small>`:''}</div>
    <div class="ovbars">${z.sc.map((s,k)=>`<div><span>${OQS[k]}</span><i><em style="width:${s/3*100}%" class="s${s}"></em></i><b>${s}/3</b></div>`).join('')}</div>
+   ${F.length?`<div class="flu" style="margin-top:16px">${av?`<div><b class="num">${av}</b><span>palabras por minuto</span></div>`:''}<div><b class="num">${pau}</b><span>pausas largas</span></div><div><b class="num">${mmss(tt)}</b><span>hablando en total</span></div></div>`:''}
    ${miss.length?`<div class="ovmiss"><div class="lb">Conceptos que te faltaron</div>${miss.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
-   <div class="endr" style="margin-top:18px"><button class="big" id="ovAg">Repetir este tema</button><button class="big alt" id="ovRd">Leer el capítulo</button><button class="big alt" id="ovNew">Otro tema</button></div>
-  </div>`;
-  window.scrollTo({top:$('ocv').offsetTop-10,behavior:'smooth'});
+   <div class="endr" style="margin-top:18px">${peor.length&&peor.length<8?`<button class="big" id="ovPe">Repetir solo ${peor.length===1?'la pregunta débil':'las '+peor.length+' débiles'}</button>`:''}<button class="big${peor.length&&peor.length<8?' alt':''}" id="ovAg">Repetir todo el tema</button>${window.AUDIO&&AUDIO[z.t.id]?`<button class="big alt" id="ovPod">${ico('ear')} Escuchar este tema</button>`:''}<button class="big alt" id="ovRd">Leer el capítulo</button><button class="big alt" id="ovSh">${ico('share')} Compartir resultado</button><button class="big alt" id="ovNew">Otro tema</button></div></div>`;
+  arriba();
 }
-document.addEventListener('click',e=>{
-  if(!e.target.closest('#ocv'))return;
-  const s=e.target.closest('#ovS button');if(s){ovSecs=+s.dataset.s;ls.set('et-osecs',ovSecs);document.querySelectorAll('#ovS button').forEach(b=>b.classList.toggle('on',b===s));return}
-  if(e.target.closest('#ovRnd')){const L=inArea(),sel=$('ovT');sel.value=L[Math.floor(Math.random()*L.length)].id;sel.classList.remove('pop');void sel.offsetWidth;sel.classList.add('pop');vib(12);return}
-  if(e.target.closest('#ovGo')){ovStart($('ovT').value);return}
-  if(e.target.closest('#ovMic')){ovRec?recStop():recStart();return}
-  if(e.target.closest('#ovRep')){const v=ovVoice;ovVoice=true;say(OQ[ov.i]);ovVoice=v;return}
-  if(e.target.closest('#ovSee')){ovReveal();return}
-  if(e.target.closest('#ovX')){ovSetup(ov&&ov.t.id);return}
-  const r=e.target.closest('#ovR button');if(r){ov.pick=+r.dataset.r;document.querySelectorAll('#ovR button').forEach(b=>b.classList.toggle('on',b===r));$('ovNx').disabled=false;vib(8);return}
-  if(e.target.closest('#ovNx')){if(ov.pick==null)return;ov.sc[ov.i]=ov.pick;ov.pick=null;if(ov.i<7){ov.i++;ovQ();window.scrollTo({top:$('ocv').offsetTop-10})}else ovEnd();return}
-  if(e.target.closest('#ovAg')){ovStart(ov.t.id);return}
-  if(e.target.closest('#ovRd')){location.hash='t-'+ov.t.id;return}
-  if(e.target.closest('#ovNew')){ovSetup();return}
+$('ocv').addEventListener('click',async e=>{
+  const q=s=>e.target.closest(s);let b;
+  if(b=q('#ovS button')){ovSecs=+b.dataset.s;ls.set('et-osecs',ovSecs);document.querySelectorAll('#ovS button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(q('#ovRnd')){const L=inArea(),s=$('ovT');s.value=L[Math.floor(Math.random()*L.length)].id;s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop');vib(12);return}
+  if(q('#motB')){motor();return}
+  if(q('#pbS')){abrir(auE);$('pbR').innerHTML='Sonando…';const ok=await suena('prueba.mp3');if($('pbR'))$('pbR').innerHTML=ok?'<b>¿Lo escuchaste?</b> Si no, sube el volumen y desactiva el modo silencio.':'<b>No pude reproducir el audio.</b> Revisa el internet e inténtalo otra vez.';return}
+  if(q('#pbM')){probarMic();return}
+  if(q('#ovGo')){ovStart($('ovT').value);return}
+  if(!ov)return;const z=ov;
+  if(q('#ovX')){ovSetup(z.t.id);return}
+  if(q('#ovQ1')){calla();ovQ();return}
+  if(q('#ovMic')){recOn()?pausaMic():graba();return}
+  if(q('#ovRep')){if(recOn())pausaMic();habla(z.i%2);await suena(z.r[z.i].mas?'rep.mp3':`q${z.i}.mp3`);habla(-1);if(ov===z&&z.mic&&$('ovMic')&&!recOn())graba();return}
+  if(q('#ovSee')){ovReveal();return}
+  if(q('#ovMas')){z.r[z.i].rep=true;ovQ(true);return}
+  if(q('#ovMio')){calla();auE.src=z.r[z.i].url;auE.play().catch(()=>{});return}
+  if(q('#ovMod')){const s=AUDIO[z.t.id].t[z.i];suena(z.t.id+'.mp3',{desde:s[1]-.15,hasta:s[2]+.3});return}
+  if(b=q('#ovR button')){z.pick=+b.dataset.r;document.querySelectorAll('#ovR button').forEach(x=>x.classList.toggle('on',x===b));$('ovNx').disabled=false;vib(8);return}
+  if(q('#ovNx')){if(z.pick==null)return;calla();z.sc[z.i]=z.pick;z.pick=null;const s=z.sola?z.sola.find(x=>x>z.i):z.i+1;if(s!=null&&s<8){z.i=s;ovQ()}else ovEnd();return}
+  if(q('#ovPe')){const w=z.sc.map((s,k)=>s<2?k:-1).filter(k=>k>-1);z.sola=w;w.forEach(k=>z.r[k]=null);abrir(auE);if(!ENMARCO)try{await micAbre();z.mic=true}catch(_){z.mic=false}z.i=w[0];ovQ();return}
+  if(q('#ovAg')){ovStart(z.t.id);return}
+  if(q('#ovPod')){const i=z.t.id;ovSale();escuchar([i],0);ovSetup(i);return}
+  if(q('#ovRd')){location.hash='t-'+z.t.id;return}
+  if(q('#ovSh')){try{if(navigator.share)await navigator.share({text:z.res});else{await navigator.clipboard.writeText(z.res);q('#ovSh').textContent='Copiado'}}catch(_){}return}
+  if(q('#ovNew')){ovSetup();return}
 });
-document.addEventListener('change',e=>{if(e.target.id==='ovV'){ovVoice=e.target.checked;ls.set('et-ovoz',ovVoice)}});
-try{speechSynthesis&&speechSynthesis.getVoices();speechSynthesis&&speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',()=>{})}catch(_){}
-addEventListener('hashchange',()=>{if(!location.hash.startsWith('#simular')&&!location.hash.startsWith('#oral-')){recStop();tStop();try{speechSynthesis.cancel()}catch(_){}}});
+/* Escuchar desde un capítulo, un caso o el inicio */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-esc]');if(b){const v=b.dataset.esc;if(v==='*'){const L=inArea(),S=ls.get('et-ulesc','');const M=L.map(t=>[t.id,mastery(t).v]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);escuchar(M)}else escuchar([v,...inArea().map(t=>t.id).filter((x,i,a)=>i>a.indexOf(v))],b.dataset.seg!=null?+b.dataset.seg:null);return}
+  const c=e.target.closest('[data-caso]');if(c){abrir(auE);if(c.classList.contains('on')){calla();return}c.classList.add('on');suena('c-'+c.dataset.caso+'.mp3').then(()=>c.classList.remove('on'))}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&recOn())pausaMic()});
+if('serviceWorker'in navigator&&!ENMARCO&&/github\.io$|^127\.0\.0\.1$/.test(location.hostname))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+addEventListener('hashchange',()=>{if(!/^#(simular|oral-)/.test(location.hash)){if(ov)ovSale();calla()}});
 
 function route(){
   const h=location.hash.slice(1)||'estudiar';
@@ -1391,7 +1564,7 @@ function route(){
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===tab));
   if(v==='estudiar')home();
   if(h==='simular'&&!ov)ovSetup();
-  if(h.startsWith('oral-')){const id=h.slice(5);if(byId(id)&&byId(id).area!==area){area=byId(id).area;ls.set('et-area',area)}ovSetup(id);ovStart(id)}
+  if(h.startsWith('oral-')){const id=h.slice(5);if(byId(id)&&byId(id).area!==area){area=byId(id).area;ls.set('et-area',area)}ovSetup(id);requestAnimationFrame(arriba)}
   if(h==='practicar'){if(!$('pc').hidden)cList();else if(!$('pf').hidden){if(!fz)fSetup()}else if(!qz)qSetup()}
   if(!h.startsWith('t-')&&!h.startsWith('c-')&&h!=='ej')requestAnimationFrame(()=>window.scrollTo(0,0));
 }

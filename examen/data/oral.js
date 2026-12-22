@@ -30,8 +30,8 @@ conf:'Clasificación con escala <b>San Elián</b> y riesgo con el <b>monofilamen
 comp:'La más urgente es la <b>infección grave con isquemia</b> que lleva a <b>amputación</b>. Se reconoce por celulitis que avanza, necrosis, crepitación y signos sistémicos (fiebre, taquicardia).'},
 cad:{
 fis:'Normal: la insulina frena la lipólisis y la producción hepática de glucosa. Patológico: el <b>déficit de insulina</b> causa hiperglicemia, <b>cetogénesis</b> y acidosis metabólica (CAD), o hiperglicemia extrema con <b>hiperosmolaridad</b> sin cetosis importante (EHH).',
-pri:'Deterioro: <b>respiración de Kussmaul</b>, aliento cetónico, deshidratación, compromiso de conciencia y <b>K alterado</b>. Primero: ABCDE, <b>2 vías venosas</b>, HGT, gases y electrolitos, e iniciar <b>SF 0,9 %</b> según indicación; la insulina se inicia con K ≥3,3.',
-conf:'CAD: glicemia <b>>250 mg/dL</b>, <b>pH <7,3</b>, bicarbonato <18 y <b>cetonemia</b> positiva. EHH: glicemia <b>>600</b>, osmolaridad efectiva >320 y sin acidosis importante.',
+pri:'Deterioro: <b>respiración de Kussmaul</b>, aliento cetónico, deshidratación, compromiso de conciencia y <b>K alterado</b>. Primero: ABCDE, <b>2 vías venosas</b>, HGT, gases y electrolitos, e iniciar <b>cristaloides</b> según indicación; la insulina se inicia solo con <b>K ≥3,5</b>.',
+conf:'CAD: glicemia <b>≥200 mg/dL</b> o diabetes conocida, <b>pH <7,3</b> o bicarbonato <18 y <b>cetonemia ≥3</b>. EHH: glicemia <b>≥600</b>, osmolaridad efectiva >300 y sin cetosis ni acidosis importante.',
 comp:'Las más urgentes son la <b>hipokalemia</b> por la insulina (arritmias) y el <b>edema cerebral</b>. Se reconocen con <b>monitoreo de K</b> y ECG, y con cefalea, bradicardia o baja de conciencia durante el tratamiento.'},
 ic:{
 fis:'Normal: el corazón bombea según precarga, poscarga y contractilidad para cubrir la demanda. Patológico: la falla de bomba activa el <b>SRAA</b> y el simpático, que retienen agua y sodio y producen <b>congestión</b> y remodelado ventricular.',
@@ -105,7 +105,7 @@ conf:'Clínica más <b>ecografía</b> (hígado nodular, ascitis, esplenomegalia)
 comp:'La más urgente es la <b>hemorragia por várices esofágicas</b>; también la encefalopatía y la peritonitis bacteriana espontánea. Se reconoce por hematemesis, <b>taquicardia e hipotensión</b>.'},
 pancreatitis:{
 fis:'Normal: las enzimas pancreáticas se activan recién en el duodeno. Patológico: se <b>activan dentro del páncreas</b> (autodigestión), con inflamación local y <b>respuesta inflamatoria sistémica</b>.',
-pri:'Deterioro: hipotensión, <b>oliguria</b>, taquipnea o desaturación, fiebre. Primero: <b>hidratación con cristaloides</b>, analgesia, balance hídrico estricto con diuresis horaria y régimen cero al inicio.',
+pri:'Deterioro: hipotensión, <b>oliguria</b>, taquipnea o desaturación, fiebre. Primero: <b>hidratación con cristaloides</b>, analgesia, balance hídrico estricto con diuresis horaria y alimentación precoz apenas la tolere.',
 conf:'Dos de tres: <b>dolor epigástrico en cinturón</b>, <b>lipasa o amilasa ≥3 veces</b> el valor normal e imagen compatible (TC o ecografía). La ecografía busca la causa biliar.',
 comp:'La más urgente es la <b>falla orgánica</b> con SIRS (shock, insuficiencia respiratoria o renal). Se reconoce por hipotensión, <b>oliguria</b> y desaturación.'},
 gastrico:{
@@ -120,11 +120,11 @@ conf:'<b>Colonoscopía con biopsia</b>; etapificación con TC y <b>CEA</b>. El t
 comp:'Las más urgentes son la <b>obstrucción intestinal</b> y la perforación. Post operatorio: filtración de la anastomosis. Se reconoce por <b>distensión</b>, vómitos, fiebre y dolor difuso.'},
 hbp:{
 fis:'Normal: la próstata rodea la uretra y aporta líquido seminal. Patológico: la <b>hiperplasia</b> de la zona transicional estimulada por la <b>dihidrotestosterona</b> estrecha la uretra y obstruye la salida de orina.',
-pri:'Deterioro: <b>retención urinaria aguda</b> (globo vesical, dolor, imposibilidad de orinar), hematuria o fiebre. Primero: <b>cateterismo vesical</b> según indicación, vaciado progresivo y registro de diuresis.',
+pri:'Deterioro: <b>retención urinaria aguda</b> (globo vesical, dolor, imposibilidad de orinar), hematuria o fiebre. Primero: <b>cateterismo vesical</b> según indicación, vaciado según protocolo institucional y registro de diuresis.',
 conf:'Clínica con <b>IPSS</b>, tacto rectal y <b>ecografía</b> con residuo postmiccional. El <b>APE</b> ayuda a descartar cáncer.',
-comp:'La más urgente es la <b>retención urinaria aguda</b>; luego la infección y la falla renal obstructiva. Se reconoce por <b>globo vesical</b> y anuria con dolor.'},
+comp:'La más urgente es la <b>retención urinaria aguda</b>; luego la infección y la falla renal obstructiva. Se reconoce por <b>globo vesical</b>, dolor suprapúbico e <b>imposibilidad de orinar</b>.'},
 renal:{
-fis:'Normal: el riñón filtra, regula agua, electrolitos y ácido-base, y produce eritropoyetina. Patológico: la <b>caída de la VFG</b> retiene <b>urea, K y agua</b> (LRA aguda, ERC progresiva).',
+fis:'Normal: el riñón filtra, regula agua, electrolitos y ácido-base, y produce eritropoyetina. Patológico: la <b>caída de la VFG</b> retiene <b>urea, K y agua</b> (de forma brusca en la LRA y progresiva en la ERC).',
 pri:'Deterioro: <b>oliguria</b> <0,5 mL/kg/h, hiperkalemia, edema pulmonar, acidosis, confusión. Primero: <b>balance hídrico estricto</b>, diuresis horaria, peso diario, electrolitos y ECG.',
 conf:'LRA: alza de <b>creatinina ≥0,3 mg/dL en 48 h</b> u oliguria (KDIGO). ERC: <b>VFG <60</b> o daño renal (RAC) por más de 3 meses.',
 comp:'La más urgente es la <b>hiperkalemia</b> con arritmias; también el edema pulmonar y la acidosis grave. Se reconoce por <b>K alto</b> y ECG con T picudas; son indicaciones de diálisis urgente.'},
@@ -150,12 +150,12 @@ conf:'Diagnóstico <b>clínico</b>: tos perruna, disfonía y estridor; la graved
 comp:'La más urgente es la <b>obstrucción de la vía aérea</b>. Se reconoce por estridor que disminuye con <b>baja de conciencia</b>, cianosis y menos murmullo.'},
 'p-sbo':{
 fis:'Normal: los bronquiolos pequeños del lactante conducen el aire. Patológico: el <b>VRS</b> causa inflamación, edema y tapones de moco, con <b>obstrucción bronquiolar</b> y atrapamiento aéreo.',
-pri:'Deterioro: <b>apneas</b>, SatO₂ <92 %, retracción importante, mala alimentación. Primero: <b>aspirar secreciones</b> nasales, posición semisentada, O₂ y evaluar <b>Tal</b>.',
+pri:'Deterioro: <b>apneas</b>, SatO₂ <93 %, retracción importante, mala alimentación. Primero: <b>aspirar secreciones</b> nasales, posición semisentada, O₂ y evaluar <b>Tal</b>.',
 conf:'Diagnóstico <b>clínico</b> en <2 años con sibilancias o crépitos post cuadro viral; la gravedad con <b>score de Tal</b>. Panel viral si se hospitaliza.',
 comp:'La más urgente es la <b>insuficiencia respiratoria</b> con apneas (lactantes pequeños y prematuros). Se reconoce por <b>apnea</b>, cianosis y agotamiento.'},
 'p-asma':{
 fis:'Normal: la vía aérea mantiene su calibre. Patológico: la <b>inflamación crónica</b> eosinofílica con hiperreactividad produce <b>broncoespasmo</b>, edema y moco reversibles.',
-pri:'Deterioro: dificultad para hablar, <b>tórax silente</b>, SatO₂ <92 %, agitación o somnolencia. Primero: <b>salbutamol con aerocámara</b>, O₂, corticoide sistémico y reevaluar con <b>PEF o score</b>.',
+pri:'Deterioro: dificultad para hablar, <b>tórax silente</b>, SatO₂ <93 %, agitación o somnolencia. Primero: <b>salbutamol con aerocámara</b>, O₂, corticoide sistémico y reevaluar con <b>PEF o score</b>.',
 conf:'<b>Espirometría con respuesta a broncodilatador</b> (aumento de VEF₁ ≥12 %) en niños que cooperan; en menores, <b>sibilancias recurrentes</b> con respuesta al tratamiento.',
 comp:'La más urgente es la <b>crisis asmática grave</b>. Se reconoce por <b>tórax silente</b>, cianosis y alteración de conciencia.'},
 'p-neumonia':{
@@ -206,7 +206,7 @@ comp:'La más urgente es la <b>hipertensión endocraneana</b>. Se reconoce por <
 'p-quemaduras':{
 fis:'Normal: la piel es barrera. Patológico: hay <b>aumento de la permeabilidad capilar</b> y el niño tiene mayor superficie relativa y pierde más <b>líquido y calor</b>.',
 pri:'Deterioro: <b>diuresis baja</b> (meta 1 mL/kg/h en niños pequeños), hipotermia, estridor. Primero: ABC, reposición según SCQ y <b>abrigo</b>.',
-conf:'Profundidad y <b>% SCQ con la tabla de Lund-Browder</b> (cabeza proporcionalmente mayor) y <b>profundidad</b> de la lesión.',
+conf:'<b>Porcentaje de superficie quemada con la tabla de Lund-Browder</b> (cabeza proporcionalmente mayor) y <b>profundidad</b> de la lesión.',
 comp:'La más urgente es el <b>shock</b>; sospechar <b>maltrato</b> si el patrón no calza. Se reconoce por diuresis baja y taquicardia.'},
 'p-dm1':{
 fis:'Normal: la célula beta produce insulina. Patológico: la <b>destrucción autoinmune</b> de las células beta produce <b>déficit absoluto de insulina</b>.',
