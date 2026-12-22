@@ -22,7 +22,7 @@ sec:[
 ],
 fa:[
 {n:'Alteplasa (rt-PA)',f:'Fibrinolítico',a:'Convierte el plasminógeno en plasmina y disuelve el trombo.',r:'Hemorragia intracraneal y sistémica, angioedema.',c:'0,9 mg/kg (máx. 90 mg): 10 % en bolo en 1 min y 90 % en BIC en 60 min. Reconstituir sin agitar. PA y NIHSS cada 15 min por 2 h, cada 30 min por 6 h y cada 1 h hasta las 24 h. Sin punciones arteriales, SNG ni sonda vesical en las primeras horas.'},
-{n:'Tenecteplasa',f:'Fibrinolítico',a:'Igual que la alteplasa, con mayor especificidad por la fibrina.',r:'Hemorragia.',c:'ACV: 0,25 mg/kg (máx. 25 mg) en bolo único EV de 5 s. Más simple de administrar.'},
+{n:'Tenecteplasa',f:'Fibrinolítico',a:'Igual que la alteplasa, con mayor especificidad por la fibrina.',r:'Hemorragia intracraneal y sistémica, angioedema.',c:'ACV: 0,25 mg/kg (máx. 25 mg) en bolo único EV de 5 s. Más simple de administrar.'},
 {n:'Labetalol',f:'Bloqueador α y β',a:'Baja la PA.',r:'Bradicardia, hipotensión, broncoespasmo.',c:'10-20 mg EV en 1-2 min, repetir según indicación, para lograr la PA meta antes y después de la trombólisis.'},
 {n:'Atorvastatina',f:'Estatina',a:'Prevención secundaria.',r:'Mialgias, alza de transaminasas.',c:'Alta intensidad (40-80 mg).'}],
 val:`<ul><li><b>Glasgow</b> y <b>NIHSS</b> seriados; pupilas.</li><li><b>Tamizaje de deglución</b> (test del agua) antes de cualquier ingesta oral; régimen cero hasta evaluar.</li><li>PA, FC, SatO₂, T°, HGT.</li><li><b>Braden</b> (riesgo de LPP), <b>Downton</b> (caídas), <b>Barthel</b> (dependencia).</li><li>Comunicación (afasia), estado de ánimo (depresión post-ACV).</li></ul>`,
@@ -111,7 +111,7 @@ sec:[
 ],
 fa:[
 {n:'Diazepam',f:'Benzodiazepina',a:'Potencia el efecto del GABA.',r:'Depresión respiratoria, hipotensión, sedación.',c:'EV directo lento sin diluir (precipita en SF); no IM (absorción errática). Ambú y aspiración a mano. Monitor de SatO₂.'},
-{n:'Lorazepam / midazolam',f:'Benzodiazepinas',a:'Igual que diazepam.',r:'Depresión respiratoria.',c:'Midazolam IM o intranasal útil sin vía venosa.'},
+{n:'Lorazepam / midazolam',f:'Benzodiazepinas',a:'Igual que diazepam.',r:'Depresión respiratoria, somnolencia, hipotensión.',c:'Midazolam IM o intranasal útil sin vía venosa.'},
 {n:'Levetiracetam',f:'Antiepiléptico',a:'Se une a la proteína SV2A y modula la liberación de neurotransmisores.',r:'Somnolencia, irritabilidad, cambios de ánimo.',c:'Estado epiléptico: 60 mg/kg (máx. 4.500 mg) diluido en 100 mL de SF en 10-15 min. Ajustar en ERC. Pocas interacciones.'},
 {n:'Fenitoína',f:'Antiepiléptico (bloqueador de canales de sodio)',a:'Estabiliza la membrana neuronal.',r:'Hipotensión y arritmias (EV rápida), flebitis y síndrome del guante púrpura, nistagmo, ataxia, hiperplasia gingival.',c:'20 mg/kg diluida solo en SF (precipita en SG), a no más de 50 mg/min (25 mg/min en adultos mayores o cardiópatas), con filtro y monitor ECG y PA. Vía de buen calibre; lavar con SF antes y después.'},
 {n:'Ácido valproico',f:'Antiepiléptico',a:'Aumenta el GABA y bloquea canales de sodio y calcio.',r:'Hepatotoxicidad, pancreatitis, temblor, aumento de peso, teratogenia (espina bífida).',c:'Evitar en mujeres en edad fértil sin anticoncepción. Control de pruebas hepáticas.'},

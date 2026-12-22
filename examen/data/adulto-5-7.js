@@ -150,8 +150,8 @@ sec:[
 fa:[
 {n:'Paracetamol',f:'Analgésico',a:'Base de la analgesia multimodal.',r:'Hepatotoxicidad en sobredosis.',c:'1 g c/8 h EV u oral (ajustar en bajo peso o daño hepático).'},
 {n:'Opioides (tramadol, morfina)',f:'Analgésicos opioides',a:'Dolor moderado a severo.',r:'Delirium, constipación, náuseas, caídas, depresión respiratoria.',c:'Dosis bajas en adultos mayores; laxante.'},
-{n:'Enoxaparina',f:'HBPM',a:'Tromboprofilaxis.',r:'Sangrado.',c:'40 mg SC/día (ajustar en ERC); horario coordinado con la anestesia raquídea.'},
-{n:'Calcio, vitamina D y bifosfonatos',f:'Tratamiento de la osteoporosis',a:'Disminuyen la resorción ósea.',r:'Alendronato: esofagitis.',c:'Alendronato en ayunas con un vaso de agua, quedarse sentado 30 min.'},
+{n:'Enoxaparina',f:'HBPM',a:'Tromboprofilaxis.',r:'Sangrado, hematoma en el sitio, trombocitopenia.',c:'40 mg SC/día (ajustar en ERC); horario coordinado con la anestesia raquídea.'},
+{n:'Calcio, vitamina D y bifosfonatos',f:'Tratamiento de la osteoporosis',a:'Disminuyen la resorción ósea.',r:'Alendronato: esofagitis, dolor óseo o muscular. Calcio: constipación.',c:'Alendronato en ayunas con un vaso de agua, quedarse sentado 30 min.'},
 {n:'Anestésico local (bloqueo de fascia ilíaca)',f:'Anestesia regional',a:'Bloqueo nervioso.',r:'Toxicidad sistémica (rara).',c:'Lo realiza el anestesiólogo o médico capacitado; vigilar.'}],
 val:`<ul><li>EVA (o escalas de dolor para personas con demencia, como PAINAD).</li><li><b>CAM</b> para delirium; <b>Pfeiffer</b> para el estado cognitivo.</li><li><b>Braden</b> (LPP), <b>Downton</b> (caídas).</li><li><b>Barthel</b> previo y actual; Katz.</li><li>Perfusión distal, edema, herida, sangrado (Hb).</li><li>Estado nutricional, eliminación, signos de TVP.</li></ul>`,
 pae:[
@@ -197,7 +197,7 @@ fa:[
 {n:'Ringer lactato',f:'Cristaloide balanceado',a:'Reposición de volumen en la fase de shock.',r:'Sobrecarga (edema, síndrome compartimental abdominal) si se excede.',c:'Calcular desde la hora de la quemadura, no desde el ingreso. Titular por diuresis horaria.'},
 {n:'Morfina / fentanilo',f:'Opioides',a:'Analgesia potente; también antes de las curaciones.',r:'Depresión respiratoria, hipotensión, constipación.',c:'EV titulado; no IM ni SC en la fase de shock (absorción errática).'},
 {n:'Sulfadiazina de plata',f:'Antimicrobiano tópico',a:'Previene la colonización de la quemadura.',r:'Leucopenia transitoria, pseudoescara.',c:'Según protocolo de curación; evitar en cara y en alergia a sulfas.'},
-{n:'Oxígeno al 100 %',f:'Gas medicinal',a:'Acelera la eliminación del monóxido de carbono.',r:'—',c:'La oximetría de pulso puede marcar normal en intoxicación por CO.'},
+{n:'Oxígeno al 100 %',f:'Gas medicinal',a:'Acelera la eliminación del monóxido de carbono.',r:'Sequedad de mucosas; toxicidad pulmonar si se prolonga.',c:'La oximetría de pulso puede marcar normal en intoxicación por CO.'},
 {n:'Toxoide tetánico',f:'Vacuna',a:'Prevención del tétanos.',r:'Dolor local.',c:'Según esquema previo.'}],
 val:`<ul><li>xABCDE; signos de injuria inhalatoria.</li><li><b>% SCQ</b> (regla de los 9, palma), profundidad, localizaciones especiales (cara, manos, pies, genitales, pliegues, circulares).</li><li><b>Índice de Garcés</b>.</li><li><b>Diuresis horaria</b> (meta 0,5 mL/kg/h), FC, PA, conciencia, T°.</li><li>Perfusión distal en quemaduras circulares (pulsos, llene, dolor, parestesias).</li><li>EVA, signos de infección, estado nutricional, aspecto emocional.</li></ul>`,
 pae:[
