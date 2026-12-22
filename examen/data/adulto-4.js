@@ -99,7 +99,7 @@ sec:[
 ],
 fa:[
 {n:'Espironolactona',f:'Diurético antialdosterónico',a:'Bloquea el hiperaldosteronismo secundario.',r:'Hiperkalemia, ginecomastia dolorosa, alza de creatinina.',c:'Control de K, creatinina y peso.'},
-{n:'Lactulosa',f:'Laxante osmótico',a:'Acidifica el colon y convierte el amonio (NH₃) en amonio no absorbible (NH₄⁺); acelera el tránsito.',r:'Diarrea, deshidratación, hipokalemia, meteorismo.',c:'Ajustar la dosis para 2-3 deposiciones blandas al día. Registrar deposiciones.'},
+{n:'Lactulosa',f:'Laxante osmótico',a:'Acidifica el colon y convierte el amoníaco (NH₃) en amonio (NH₄⁺), que no se absorbe; acelera el tránsito.',r:'Diarrea, deshidratación, hipokalemia, meteorismo.',c:'Ajustar la dosis para 2-3 deposiciones blandas al día. Registrar deposiciones.'},
 {n:'Propranolol / carvedilol',f:'Betabloqueadores no selectivos',a:'Disminuyen el flujo y la presión portal.',r:'Bradicardia, hipotensión, fatiga.',c:'Controlar FC y PA; suspender en hipotensión o PBE según indicación.'},
 {n:'Octreotide',f:'Análogo de somatostatina',a:'Vasoconstricción esplácnica: baja la presión portal.',r:'Hiper o hipoglicemia, dolor abdominal.',c:'Bolo de 50 mcg y luego 50 mcg/h en BIC por 2-5 días (por ejemplo, 500 mcg en 250 mL SF = 2 mcg/mL a 25 mL/h).'},
 {n:'Terlipresina',f:'Análogo de vasopresina',a:'Vasoconstricción esplácnica.',r:'Isquemia (digital, intestinal, miocárdica), bradicardia, hiponatremia.',c:'1-2 mg EV cada 4 h según indicación. Vigilar perfusión distal y ECG.'},

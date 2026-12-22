@@ -448,6 +448,9 @@ th{font-size:13px;color:var(--mute)}
 .oq button .oqt{font:600 16.5px/1.4 Literata,serif;color:var(--ink);white-space:normal}
 .oq button .oqt{font:600 16.5px/1.4 Literata,serif;color:var(--ink);white-space:normal}
 .oq button .oqt{font:600 16.5px/1.4 Literata,serif;color:var(--ink);white-space:normal}
+.oq button .oqt{font:600 16.5px/1.4 Literata,serif;color:var(--ink);white-space:normal}
+.oq button .oqt{font:600 16.5px/1.4 Literata,serif;color:var(--ink);white-space:normal}
+.oq button .oqt{font:600 16.5px/1.4 Literata,serif;color:var(--ink);white-space:normal}
 .oq .oqn{font:800 12px/1 "Inter Tight",sans-serif!important;color:var(--bg)!important;background:var(--pri);width:26px;height:26px;border-radius:50%;display:grid!important;place-items:center;margin-top:1px}
 .oq p b{color:var(--pri);background:color-mix(in srgb,var(--acc) 12%,transparent);padding:0 3px;border-radius:4px}
 /* Panel de inicio */
@@ -567,6 +570,7 @@ button.dc{transition:transform .15s cubic-bezier(.2,.8,.2,1)}button.dc:active{tr
 .flu{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:4px 0 12px}.flu div{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:9px 11px}.flu b{display:block;font-size:20px;line-height:1.15}.flu span{font-size:12.5px;color:var(--mute);line-height:1.25;display:block}
 .rp{margin-bottom:10px;border:1.5px solid var(--acc);color:var(--acc)!important;background:var(--bg)!important}
 .ovans{margin-top:2px}.gira{display:inline-block;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--acc);animation:gira .8s linear infinite;vertical-align:-2px;margin-right:4px}@keyframes gira{to{transform:rotate(360deg)}}
+.drug.suena{outline:3px solid var(--acc);outline-offset:3px}.drug{position:relative}.drug .drs{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;padding:0;margin:0}.drug:has(.drs) h3{padding-right:52px}.escs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}.escs .esb{margin-top:0}#c-fa>.esb{margin:0 0 16px}.hd>.lk.drs{margin:0;padding:4px 15px 8px;text-decoration:none}.hd:not([open])>.lk.drs{display:none}
 .oq.suena{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
 .esb{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 16px;border-radius:14px;background:var(--soft);font-weight:700;font-size:15px;margin-top:14px}.esb svg{color:var(--acc)}.esb small{color:var(--mute);font-weight:600}
 .esb.on{background:var(--accBg)}
@@ -627,7 +631,7 @@ window.TEMAS=[];window.EXTRA={};window.addExtra=function(id,x){window.EXTRA[id]=
 <script src="data/fmt-a.js"></script>
 <script src="data/fmt-b.js"></script>
 <script src="data/fmt-c.js"></script>
-<script src="data/astorquiza.js"></script><script src="data/acvh.js"></script><script src="data/caso17.js"></script><script src="data/ejemplo-trad.js"></script><script src="data/oral.js"></script><script src="data/oral2.js"></script><script src="data/audio.js"></script><script src="data/oyente.js"></script><script src="data/dosis.js"></script>
+<script src="data/astorquiza.js"></script><script src="data/acvh.js"></script><script src="data/caso17.js"></script><script src="data/ejemplo-trad.js"></script><script src="data/oral.js"></script><script src="data/oral2.js"></script><script src="data/audio.js"></script><script src="data/audiof.js"></script><script src="data/oyente.js"></script><script src="data/dosis.js"></script>
 <script>
 new MutationObserver(function(){for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
 {
@@ -944,12 +948,12 @@ function reader(id){
   const secs=[['ess','Lo esencial'],...(hasMap?[['map','Mapa conceptual']]:[]),...t.sec.flatMap((s,k)=>k===fi&&t.flujo.length?[['s'+k,s[0]],['flu','Esquema']]:[['s'+k,s[0]]]),['fa','Fármacos'],['val','Valoración'],['pae','Diagnósticos y plan'],['ctx','Contexto'],['edu','Educación'],['red','Red'],...(t.com.length?[['com','Preguntas de la comisión']]:[]),['oral','Examen oral']];
   $('rbT').textContent=t.t;
   $('reader').innerHTML=`
-  <div class="rhead"><div class="s">${t.area} · ${t.sis} · ${G.modos[modo]}</div><h1>${t.t}</h1><div class="g">${t.ges}</div>${window.AUDIO&&AUDIO[t.id]?`<button class="esb" data-esc="${t.id}">${ico('ear')} Escuchar este tema <small>${Math.round(AUDIO[t.id].d/60)} min</small></button>`:''}</div>
+  <div class="rhead"><div class="s">${t.area} · ${t.sis} · ${G.modos[modo]}</div><h1>${t.t}</h1><div class="g">${t.ges}</div>${window.AUDIO&&AUDIO[t.id]?`<button class="esb" data-esc="${t.id}">${ico('ear')} Escuchar este tema <small>${minF(t.id)} min${window.AUDIOF&&AUDIOF[t.id]?', con medicamentos':''}</small></button>`:''}</div>
   <div class="toc" id="toc">${secs.map(s=>`<button data-s="${s[0]}">${s[1]}</button>`).join('')}</div>
   <div class="ess" id="c-ess"><h2>Lo esencial para la comisión</h2><ol>${t.clave.map(x=>`<li>${x}</li>`).join('')}</ol></div>
   ${hasMap?`<section class="ch" id="c-map"><h2>Mapa conceptual · formato ENF 903</h2><div class="case" style="margin-bottom:14px"><div class="lb">Caso clínico que desarrolla este mapa</div>${t.caso.txt}</div>${fmtHTML(t)}${refList(t)}</section>`:''}
   ${t.sec.map((s,k)=>`<section class="ch" id="c-s${k}"><h2>${s[0]}</h2><div class="prose">${s[1]}</div></section>`+(k===fi&&t.flujo.length?`<section class="ch" id="c-flu"><h2>Esquema de la fisiopatología</h2><div class="flow">${t.flujo.map((f,j)=>`<div data-n="${j+1}">${f}</div>`).join('')}</div></section>`:'')).join('')}
-  <section class="ch" id="c-fa"><h2>Fármacos</h2>${t.fa.map(f=>`<div class="drug"><h3>${f.n}</h3><div class="f">${f.f}</div>${dosisHTML(t.id,f)}<dl><dt>Acción</dt><dd>${f.a}</dd><dt>RAM</dt><dd>${f.r}</dd>${avisaHTML(t.id,f)}<dt>Administración y cuidados</dt><dd>${f.c}</dd></dl></div>`).join('')}</section>
+  <section class="ch" id="c-fa"><h2>Fármacos</h2>${escFT(t.id)}${t.fa.map((f,i)=>`<div class="drug">${escF(t.id,i)}<h3>${f.n}</h3><div class="f">${f.f}</div>${dosisHTML(t.id,f)}<dl><dt>Acción</dt><dd>${f.a}</dd><dt>RAM</dt><dd>${f.r}</dd>${avisaHTML(t.id,f)}<dt>Administración y cuidados</dt><dd>${f.c}</dd></dl></div>`).join('')}</section>
   <section class="ch" id="c-val"><h2>Valoración e instrumentos</h2><div class="prose">${t.val}</div></section>
   <section class="ch" id="c-pae"><h2>Diagnósticos de enfermería y plan</h2>${t.pae.map((p,k)=>`<div class="pae"><div class="no">Prioridad ${k+1}</div><div class="dx">${p.dx}</div><h4>Objetivo</h4><p>${p.obj}</p><h4>Intervenciones</h4><div class="it">${p.int.map(x=>`<div>${x[0]}<span>${x[2]}</span><em>${x[1]}</em></div>`).join('')}</div><h4>Evaluación</h4><p>${p.ev}</p></div>`).join('')}</section>
   <section class="ch" id="c-ctx"><h2>Contexto personal, familiar y comunitario</h2><div class="prose">${t.ctx}</div></section>
@@ -1299,42 +1303,52 @@ async function fuente(f){ // guarda cada audio en el dispositivo para que tambi�
 const CORTOS=['intro','rep','ok','no','prueba','q0','q1','q2','q3','q4','q5','q6','q7'].map(x=>x+'.mp3');
 const guardaCortos=()=>!ENMARCO&&CORTOS.reduce((p,f)=>p.then(()=>fuente(f)),Promise.resolve());
 async function guardaTodo(b){if(b.dataset.g)return;b.dataset.g=1;let c;try{c=await caches.open('examen-audio-1')}catch(_){b.textContent='Este navegador no permite guardar audios';return}
-  const L=[...CORTOS,...Object.keys(AUDIO).flatMap(i=>[i+'.mp3','c-'+i+'.mp3'])];let n=0,mal=0;for(const f of L){try{const u='voz/a/'+f;if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}catch(_){mal++}n++;b.textContent='Guardando audios… '+Math.round(n/L.length*100)+' %'}
-  if(!mal)ls.set('et-aud',1);b.textContent=mal?'Faltaron '+mal+' audios. Toca para reintentar':'Audios guardados: funcionan sin internet';delete b.dataset.g}
+  const L=[...CORTOS,...Object.keys(AUDIO).flatMap(i=>[archivo(i),'c-'+i+'.mp3']),...Object.keys(window.AUDIOF||{}).map(i=>'f-'+i+'.mp3')];for(const i in AUDIO)if(AUDIO[i].v)c.delete('voz/a/'+i+'.mp3');let n=0,mal=0;for(const f of L){try{const u='voz/a/'+f;if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}catch(_){mal++}n++;b.textContent='Guardando audios… '+Math.round(n/L.length*100)+' %'}
+  if(!mal)ls.set('et-aud2',1);b.textContent=mal?'Faltaron '+mal+' audios. Toca para reintentar':'Audios guardados: funcionan sin internet';delete b.dataset.g}
 let suenaId=0;
 async function suena(f,o={}){const id=++suenaId;auP.pause();try{auE.pause()}catch(_){}const u=await fuente(f);if(id!==suenaId)return false;
-  return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;clearInterval(iv);auE.onended=auE.onerror=null;res(v)};
+  return new Promise(res=>{let done=false;let q0=0;const fin=v=>{if(done)return;done=true;clearInterval(iv);if(id===suenaId)auE.onended=auE.onerror=auE.onloadedmetadata=null;res(v)};
     auE.onended=()=>fin(true);auE.onerror=()=>fin(false);auE.src=u;auE.playbackRate=1;
-    const iv=setInterval(()=>{if(id!==suenaId){fin(false);return}if(o.hasta&&auE.currentTime>=o.hasta){auE.pause();fin(true)}},80);
+    const iv=setInterval(()=>{if(id!==suenaId){fin(false);return}if(o.hasta&&auE.currentTime>=o.hasta){auE.pause();fin(true);return}if(auE.ended){fin(true);return}q0=auE.paused?q0+1:0;if(q0>75)fin(false)},80);
     const go=()=>{if(o.desde)try{auE.currentTime=o.desde}catch(_){}const p=auE.play();p&&p.catch(()=>fin(false))};
     if(o.desde&&auE.readyState<1){auE.onloadedmetadata=()=>{auE.onloadedmetadata=null;go()};auE.load()}else go()})}
 const calla=()=>{suenaId++;try{auE.pause()}catch(_){}};
 
-/* Modo escuchar: cada tema completo como un audio, con marcas por pregunta */
+/* Modo escuchar. Hay dos tipos de pista: «hta» (las 8 preguntas) y «f:hta» (todos sus medicamentos con dosis, horario y RAM) */
+const archivo=id=>id+(AUDIO[id].v?'-'+AUDIO[id].v:'')+'.mp3';
+const LIBRES={hora:'Qué se toma a cada hora',aps:'Otros fármacos de APS'};
+function pista(k){if(!k)return null;const f=k.startsWith('f:'),id=f?k.slice(2):k,t=byId(id),D=(f?window.AUDIOF:window.AUDIO)||{};if(!D[id]||!t&&!LIBRES[id])return null;
+  return{k,f,id,t,D:D[id],file:f?'f-'+id+'.mp3':archivo(id),tit:t?t.t:LIBRES[id],marca:i=>i<0?(f&&t?'Medicamentos':'Inicio'):f?D[id].n[i]:(i+1)+' · '+OQS[i]}}
+const conF=ids=>ids.flatMap(i=>[i,'f:'+i]).filter(pista),minF=id=>Math.round(((window.AUDIO&&AUDIO[id]||{d:0}).d+(window.AUDIOF&&AUDIOF[id]||{d:0}).d)/60);
 let pq=[],pi=-1;const VEL=[1,1.25,1.5,.85];let pv=ls.get('et-vel',1);
-function mini(){const t=pi>-1&&byId(pq[pi]),b=$('mini');if(!t){b.hidden=true;document.body.classList.remove('conmini');return}
-  const D=AUDIO[t.id],c=auP.currentTime||0;let k=-1;D.t.forEach((x,i)=>{if(c>=x[0]-.2)k=i});
-  if(b.hidden||b.dataset.id!==t.id){b.hidden=false;b.dataset.id=t.id;document.body.classList.add('conmini');
-    b.innerHTML=`<div class="mbar" id="mB"><i></i>${D.t.map(x=>`<u style="left:${x[0]/D.d*100}%"></u>`).join('')}</div><button class="mt" id="mT"><b>${t.t}</b><small id="mS"></small></button><button id="mA" aria-label="Atrás 15 segundos">${ico('b15')}</button><button id="mP" class="mp" aria-label="Reproducir o pausar"></button><button id="mN" aria-label="Siguiente pregunta">${ico('sig')}</button><button id="mV" aria-label="Velocidad"></button><button id="mX" aria-label="Cerrar">${ico('x',18)}</button>`}
-  b.querySelector('.mbar i').style.width=Math.min(100,c/D.d*100)+'%';$('mS').textContent=(k<0?'Inicio':(k+1)+' · '+OQS[k])+' · '+mmss(D.d-c);$('mV').textContent=String(pv).replace('.',',')+'×';
+function mini(){const p=pi>-1&&pista(pq[pi]),b=$('mini');if(!p){b.hidden=true;document.body.classList.remove('conmini');document.querySelectorAll('.suena').forEach(e=>e.classList.remove('suena'));return}
+  const D=p.D,c=auP.currentTime||0;let k=-1;D.t.forEach((x,i)=>{if(c>=x[0]-.2)k=i});
+  if(b.hidden||b.dataset.id!==p.k){b.hidden=false;b.dataset.id=p.k;document.body.classList.add('conmini');
+    b.innerHTML=`<div class="mbar" id="mB"><i></i>${D.t.map(x=>`<u style="left:${x[0]/D.d*100}%"></u>`).join('')}</div><button class="mt" id="mT"><b>${p.tit}</b><small id="mS"></small></button><button id="mA" aria-label="Atrás 15 segundos">${ico('b15')}</button><button id="mP" class="mp" aria-label="Reproducir o pausar"></button><button id="mN" aria-label="${p.f?'Siguiente medicamento':'Siguiente pregunta'}">${ico('sig')}</button><button id="mV" aria-label="Velocidad"></button><button id="mX" aria-label="Cerrar">${ico('x',18)}</button>`}
+  b.querySelector('.mbar i').style.width=Math.min(100,c/D.d*100)+'%';$('mS').textContent=p.marca(k)+' · '+mmss(D.d-c);$('mV').textContent=String(pv).replace('.',',')+'×';
   const pl=!auP.paused;if($('mP').dataset.p!==String(pl)){$('mP').dataset.p=pl;$('mP').innerHTML=ico(pl?'pause':'play',24)}
-  document.querySelectorAll('#c-oral .oq').forEach((e,i)=>e.classList.toggle('suena',cur&&cur.id===t.id&&i===k&&pl))}
-async function pon(i,seg){pi=i;const t=byId(pq[i]);if(!t){pi=-1;mini();return}calla();mini();const u=await fuente(t.id+'.mp3');if(pq[pi]!==t.id)return;auP.src=u;auP.playbackRate=pv;
-  auP.onloadedmetadata=()=>{const s=seg!=null?seg:(ls.get('et-pos',{})[t.id]||0);if(s>1&&s<AUDIO[t.id].d-8)try{auP.currentTime=s}catch(_){}auP.playbackRate=pv};
-  auP.play().catch(()=>{});try{navigator.mediaSession.metadata=new MediaMetadata({title:t.t,artist:'Examen de título · repaso oral',album:t.sis,artwork:[{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(_){}markDay()}
-function escuchar(ids,seg){abrir(auP);if(recOn())return;pq=ids.filter(x=>window.AUDIO&&AUDIO[x]);pq.length&&pon(0,seg)}
-let ps=0;auP.addEventListener('timeupdate',()=>{if(pi<0||auP.src===SIL)return;mini();if(Date.now()-ps>4000){ps=Date.now();const P=ls.get('et-pos',{});P[pq[pi]]=Math.round(auP.currentTime);ls.set('et-pos',P)}});
+  const aqui=cur&&cur.id===p.id&&pl;document.querySelectorAll('#c-oral .oq').forEach((e,i)=>e.classList.toggle('suena',!!(aqui&&!p.f&&i===k)));document.querySelectorAll('#c-fa .drug').forEach((e,i)=>e.classList.toggle('suena',!!(aqui&&p.f&&i===k)))}
+async function pon(i,seg){pi=i;const p=pista(pq[i]);if(!p){pi=-1;mini();return}calla();mini();const u=await fuente(p.file);if(pq[pi]!==p.k)return;auP.src=u;auP.playbackRate=pv;
+  auP.onloadedmetadata=()=>{const s=seg!=null?seg:(ls.get('et-pos',{})[p.k]||0);if(s>1&&s<p.D.d-3)try{auP.currentTime=s}catch(_){}auP.playbackRate=pv};
+  auP.play().catch(()=>{});try{navigator.mediaSession.metadata=new MediaMetadata({title:p.tit,artist:p.f&&p.t?'Medicamentos: dosis, horario y RAM':'Examen de título · repaso oral',album:p.t?p.t.sis:'Fármacos',artwork:[{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(_){}markDay()}
+function escuchar(ks,seg){abrir(auP);if(recOn())return;pq=ks.filter(pista);pq.length&&pon(0,seg)}
+let ps=0,pr2='';auP.addEventListener('timeupdate',()=>{if(pi<0||auP.src===SIL)return;mini();const p=pista(pq[pi]),q=pista(pq[pi+1]);if(q&&p&&p.D.d-auP.currentTime<60&&pr2!==q.file){pr2=q.file;fuente(q.file)}
+  if(Date.now()-ps>4000){ps=Date.now();const P=ls.get('et-pos',{});P[pq[pi]]=Math.round(auP.currentTime);ls.set('et-pos',P)}});
 for(const e of['play','pause'])auP.addEventListener(e,()=>pi>-1&&mini());
 auP.addEventListener('ended',()=>{if(pi<0||auP.src===SIL)return;const P=ls.get('et-pos',{});delete P[pq[pi]];ls.set('et-pos',P);if(pi+1<pq.length)pon(pi+1,0);else mini()});
 try{const m=navigator.mediaSession,s=(a,f)=>{try{m.setActionHandler(a,f)}catch(_){}};s('play',()=>auP.play());s('pause',()=>auP.pause());s('seekbackward',()=>auP.currentTime-=15);s('seekforward',()=>auP.currentTime+=15);s('nexttrack',()=>pi+1<pq.length&&pon(pi+1,0));s('previoustrack',()=>pi>0?pon(pi-1,0):(auP.currentTime=0))}catch(_){}
-$('mini').addEventListener('click',e=>{const q=s=>e.target.closest(s),D=pi>-1&&AUDIO[pq[pi]];if(!D)return;
+$('mini').addEventListener('click',e=>{const q=s=>e.target.closest(s),p=pi>-1&&pista(pq[pi]);if(!p)return;const D=p.D;
   if(q('#mP')){auP.paused?auP.play().catch(()=>{}):auP.pause()}
   else if(q('#mA'))auP.currentTime=Math.max(0,auP.currentTime-15);
   else if(q('#mN')){const n=D.t.find(x=>x[0]>auP.currentTime+.5);n?auP.currentTime=n[0]:pi+1<pq.length&&pon(pi+1,0)}
   else if(q('#mV')){pv=VEL[(VEL.indexOf(pv)+1)%VEL.length];ls.set('et-vel',pv);auP.playbackRate=pv;mini()}
   else if(q('#mX')){auP.pause();pi=-1;mini()}
-  else if(q('#mT'))location.hash='t-'+pq[pi];
+  else if(q('#mT')){if(!p.t){location.hash='guia';setTimeout(()=>$('g-hor')&&$('g-hor').scrollIntoView(),60)}else{location.hash='t-'+p.id;if(p.f)setTimeout(()=>{const s=$('v-tema').querySelector('.drug.suena')||$('c-fa');s&&s.scrollIntoView({block:'center'})},120)}}
   else if(q('#mB')){const r=$('mB').getBoundingClientRect();auP.currentTime=D.d*(e.clientX-r.left)/r.width}});
+/* Botones «Escuchar» de los fármacos */
+const seg0=k=>Math.max(0,k-.1).toFixed(2);
+const escF=(id,i)=>window.AUDIOF&&AUDIOF[id]&&AUDIOF[id].t[i]?`<button class="lk drs" data-esc="f:${id}" data-seg="${seg0(AUDIOF[id].t[i][0])}" aria-label="Escuchar este medicamento">${ico('vol',20)}</button>`:'';
+const escFT=id=>window.AUDIOF&&AUDIOF[id]?`<button class="esb" data-esc="f:${id}">${ico('ear')} Escuchar los medicamentos <small>${mmss(AUDIOF[id].d)} min</small></button>`:'';
 
 /* Micrófono: se graba como PCM a 16 kHz, así sirve igual en iPhone, iPad, Android y computador */
 let mic=null;const recOn=()=>!!(mic&&mic.on);
@@ -1382,18 +1396,19 @@ const avisaHTML=(id,f)=>{const d=dosF(id,f);return d?`<dt class="dal">Avisar de 
 const dosisMini=t=>window.DOSIS?`<div class="dzm"><div class="lb">Dosis y horario</div>${t.fa.slice(0,3).map(f=>{const d=dosF(t.id,f);return d?`<div><span>${f.n}</span><p>${d[0]}. ${d[1]}.</p><div class="moms">${momC(d[2])}</div></div>`:''}).join('')}</div>`:'';
 /* Guía: todos los fármacos por momento del día */
 let hoF='',hoQ='';
-function horLista(){const m=new Map();for(const t of inArea())for(const f of t.fa){const n=strip(f.n),d=dosF(t.id,f);if(!d)continue;const k=(DOSIS[t.id+'|'+n]?t.id+'|':'')+n;const e=m.get(k)||{n,f:strip(f.f),d,r:f.r,t:[]};e.t.push(t);m.set(k,e)}
-  const L=[...m.values()];if(area==='Adulto')for(const x of DOSISX)L.push({n:x[0],f:x[1],d:x.slice(2,6).concat(x[7]),r:x[6],t:[]});return L.sort((a,b)=>a.n.localeCompare(b.n,'es'))}
+function horLista(){const m=new Map();for(const t of inArea())for(const f of t.fa){const n=strip(f.n),d=dosF(t.id,f);if(!d)continue;const k=(DOSIS[t.id+'|'+n]?t.id+'|':'')+n;const e=m.get(k)||{n,f:strip(f.f),d,r:f.r,t:[],s:[t.id,t.fa.indexOf(f)]};e.t.push(t);m.set(k,e)}
+  const L=[...m.values()];if(area==='Adulto')DOSISX.forEach((x,i)=>L.push({n:x[0],f:x[1],d:x.slice(2,6).concat(x[7]),r:x[6],t:[],s:['aps',i]}));return L.sort((a,b)=>a.n.localeCompare(b.n,'es'))}
 const FILT=[['AY','Ayunas'],['AC','Antes de comer'],['AM','Mañana'],['CO','Con comida'],['TA','Tarde'],['NO','Noche'],['CQ','Hora fija'],['HF','Cada X horas'],['SOS','Según síntoma'],['UN','Urgencia o única'],['BIC','Infusión']];
 function horPinta(){const b=$('horL');if(!b)return;const L=horLista(),q=norm(hoQ.trim());const has=(e,c)=>e.d[2].split(' ').includes(c);
   $('horC').innerHTML=`<button data-h="" class="${hoF?'':'on'}">Todos (${L.length})</button>`+FILT.map(([c,l])=>{const n=L.filter(e=>has(e,c)).length;return n?`<button data-h="${c}" class="${hoF===c?'on':''}">${l} (${n})</button>`:''}).join('');
   const M=L.filter(e=>(!hoF||has(e,hoF))&&(!q||norm(e.n+' '+e.f+' '+e.t.map(t=>t.t).join(' ')).includes(q)));
-  b.innerHTML=M.length?M.map(e=>`<details class="hd"${M.length<4?' open':''}><summary><span><b>${e.n}</b><small>${e.d[0]} · ${e.d[1]}</small></span><span class="moms">${momC(e.d[2])}</span></summary><dl>${e.d[3]?`<dt>Horario</dt><dd>${e.d[3]}</dd>`:''}<dt>RAM</dt><dd>${e.r}</dd><dt class="dal">Avisar de inmediato</dt><dd class="dal">${e.d[4]}</dd>${e.t.length?`<dt>Se usa en</dt><dd>${[...new Set(e.t)].map(t=>`<a href="#t-${t.id}">${t.t}</a>`).join(', ')}</dd>`:'<dt>Nota</dt><dd>No está en el temario, pero es muy usado en APS.</dd>'}</dl></details>`).join(''):'<div class="empty">No hay fármacos con ese filtro.</div>'}
+  b.innerHTML=M.length?M.map(e=>`<details class="hd"${M.length<4?' open':''}><summary><span><b>${e.n}</b><small>${e.d[0]} · ${e.d[1]}</small></span><span class="moms">${momC(e.d[2])}</span></summary>${escF(...e.s).replace('aria-label="Escuchar este medicamento"','').replace('</svg>','</svg> Escuchar')}<dl>${e.d[3]?`<dt>Horario</dt><dd>${e.d[3]}</dd>`:''}<dt>RAM</dt><dd>${e.r}</dd><dt class="dal">Avisar de inmediato</dt><dd class="dal">${e.d[4]}</dd>${e.t.length?`<dt>Se usa en</dt><dd>${[...new Set(e.t)].map(t=>`<a href="#t-${t.id}">${t.t}</a>`).join(', ')}</dd>`:'<dt>Nota</dt><dd>No está en el temario, pero es muy usado en APS.</dd>'}</dl></details>`).join(''):'<div class="empty">No hay fármacos con ese filtro.</div>'}
 /* Los nombres dobles se separan, porque cada uno puede ir a distinta hora */
 const RN={'Calcio, vitamina D y bifosfonatos':{AY:'Alendronato (1 vez por semana)',CO:'Calcio con vitamina D'},'Gemfibrozilo / fenofibrato':{AC:'Gemfibrozilo',CO:'Fenofibrato'},'Terapia de erradicación de H. pylori':{AY:'Omeprazol',CO:'Antibióticos para H. pylori'},'Ondansetrón / metoclopramida':{AC:'Metoclopramida'},'Bromuro de ipratropio / tiotropio':{AM:'Tiotropio'},'Carvedilol / bisoprolol':{CO:'Carvedilol'},'Propranolol / carvedilol':{CO:'Propranolol'},'Rivaroxabán / apixabán':{CO:'Rivaroxabán de 15 y 20 mg'},'Prednisona / hidrocortisona':{AM:'Prednisona',CO:'Prednisona'},'5-fluorouracilo / capecitabina':{CO:'Capecitabina'},'Vareniclina / bupropión':{AM:'Bupropión (primera dosis)',TA:'Bupropión (segunda dosis)'},'Ácido acetilsalicílico (AAS)':{CO:'Aspirina 100 mg'},'Insulina':{AC:''},'Enoxaparina':{TA:'Enoxaparina profiláctica'},'Insulina cristalina (regular)':{AC:'Insulina cristalina'},'Budesonida / fluticasona inhalada':{AM:'Corticoide inhalado (y en la noche)',NO:'Corticoide inhalado (y en la mañana)'},'Insulina NPH':{NO:'Insulina NPH (22-23 h)'},'Dapagliflozina':{AM:''},'Furosemida':{AM:'Furosemida oral'},'Suero fisiológico nasal':{NO:''},'Sertralina / fluoxetina':{AM:'Sertralina y fluoxetina'},'Carbonato de calcio / sevelamer':{CO:'Carbonato de calcio y sevelamer'},'Empagliflozina / dapagliflozina':{AM:'Empagliflozina y dapagliflozina'}};
 function horHTML(){const L=horLista(),has=(e,c)=>e.d[2].split(' ').includes(c),nom=c=>L.filter(e=>has(e,c)).map(e=>RN[e.n]&&RN[e.n][c]!=null?RN[e.n][c]:e.n.replace(/ \(.*?\)/g,'')).filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join(', ');
   return `<section class="gsec" id="g-hor"><h2>Horario, dosis y RAM</h2><p class="mute" style="margin-top:0">Dosis habituales en Chile para estudiar. La indicación médica y el protocolo local mandan.</p>
   <div class="regla">${[['AY','En ayunas'],['AC','Antes de comer'],['AM','En la mañana'],['CO','Con comida'],['TA','En la tarde'],['NO','En la noche']].map(([c,l])=>nom(c)?`<div class="rg m-${c}">${ico(MIC[c],20)}<div><b>${l}</b><span>${nom(c)}</span></div></div>`:'').join('')}</div>
+  ${window.AUDIOF?`<div class="escs">${area==='Adulto'&&AUDIOF.hora?`<button class="esb" data-esc="f:hora">${ico('reloj')} Escuchar qué se toma a cada hora <small>${mmss(AUDIOF.hora.d)} min</small></button>`:''}<button class="esb" data-esc="f*">${ico('ear')} Escuchar todos los fármacos <small>${Math.round(inArea().map(t=>AUDIOF[t.id]?AUDIOF[t.id].d:0).concat(area==='Adulto'&&AUDIOF.aps?AUDIOF.aps.d:0).reduce((a,b)=>a+b,0)/60)} min</small></button></div>`:''}
   <input type="search" id="horQ" class="horq" placeholder="Buscar fármaco, familia o patología…" value="${hoQ}" aria-label="Buscar fármaco"><div class="chips" id="horC"></div><div id="horL"></div></section>`}
 document.addEventListener('click',e=>{const b=e.target.closest('#horC button');if(b){hoF=b.dataset.h;horPinta()}});
 document.addEventListener('input',e=>{if(e.target.id==='horQ'){hoQ=e.target.value;horPinta()}});
@@ -1423,8 +1438,8 @@ function dash(){
     <div class="dc"><small>Dominio</small><b class="num">${avg}%</b><span>de ${area.toLowerCase()}</span></div>
    </div>
    <input type="date" id="dDate" value="${ex}" hidden>
-   ${window.AUDIO?`<button class="lsn" data-esc="*"><span class="li">${ico('ear',28)}</span><span><b>Modo escuchar</b><small>${L.filter(t=>AUDIO[t.id]).length} temas en audio, partiendo por los más débiles. Sigue sonando con la pantalla bloqueada.</small></span><span class="lp">${ico('play',20)}</span></button>`:''}
-   ${window.AUDIO&&!ENMARCO&&!ls.get('et-aud',0)?`<button class="lk" id="gAud">${ico('dl',18)} Guardar los audios para usar sin internet (36 MB)</button>`:''}
+   ${window.AUDIO?`<button class="lsn" data-esc="*"><span class="li">${ico('ear',28)}</span><span><b>Modo escuchar</b><small>${L.filter(t=>AUDIO[t.id]).length} temas en audio, partiendo por los más débiles. Cada tema trae las 8 preguntas y todos sus medicamentos.</small></span><span class="lp">${ico('play',20)}</span></button>`:''}
+   ${window.AUDIO&&!ENMARCO&&!ls.get('et-aud2',0)?`<button class="lk" id="gAud">${ico('dl',18)} Guardar los audios para usar sin internet (60 MB)</button>`:''}
    <div class="dhead"><h2>Mapa de dominio</h2><span class="dleg"><i style="background:var(--soft2)"></i>Sin datos<i style="background:var(--acc)"></i>Débil<i style="background:#e3a008"></i>Medio<i style="background:var(--ok)"></i>Fuerte</span></div>
    <div class="hm">${M.map(([t,m],i)=>`<button class="hc t${m.v>=75?3:m.v>=45?2:m.v>0?1:0}" data-go="${t.id}" style="background:${col(m.v)}" title="${t.t}: ${m.v}%" aria-label="${t.t}, dominio ${m.v}%"><b class="num">${String(i+1).padStart(2,'0')}</b><span>${t.t.split(/[:·(]/)[0].trim()}</span></button>`).join('')}</div>
    <p class="dnote">El dominio mezcla lectura (20 %), aciertos en alternativas (40 %) y tu mejor nota ante la comisión virtual (40 %).</p>
@@ -1573,7 +1588,7 @@ $('ocv').addEventListener('click',async e=>{
   if(q('#ovSee')){ovReveal();return}
   if(q('#ovMas')){z.r[z.i].rep=true;ovQ(true);return}
   if(q('#ovMio')){calla();auE.src=z.r[z.i].url;auE.play().catch(()=>{});return}
-  if(q('#ovMod')){const s=AUDIO[z.t.id].t[z.i];suena(z.t.id+'.mp3',{desde:s[1]-.15,hasta:s[2]+.3});return}
+  if(q('#ovMod')){const s=AUDIO[z.t.id].t[z.i];suena(archivo(z.t.id),{desde:s[1]-.15,hasta:s[2]+.3});return}
   if(b=q('#ovR button')){z.pick=+b.dataset.r;document.querySelectorAll('#ovR button').forEach(x=>x.classList.toggle('on',x===b));$('ovNx').disabled=false;vib(8);return}
   if(q('#ovNx')){if(z.pick==null)return;calla();z.sc[z.i]=z.pick;z.pick=null;const s=z.sola?z.sola.find(x=>x>z.i):z.i+1;if(s!=null&&s<8){z.i=s;ovQ()}else ovEnd();return}
   if(q('#ovPe')){const w=z.sc.map((s,k)=>s<2?k:-1).filter(k=>k>-1);z.sola=w;w.forEach(k=>z.r[k]=null);abrir(auE);if(!ENMARCO)try{await micAbre();z.mic=true}catch(_){z.mic=false}z.i=w[0];ovQ();return}
@@ -1584,7 +1599,7 @@ $('ocv').addEventListener('click',async e=>{
   if(q('#ovNew')){ovSetup();return}
 });
 /* Escuchar desde un capítulo, un caso o el inicio */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-esc]');if(b){const v=b.dataset.esc;if(v==='*'){const L=inArea(),S=ls.get('et-ulesc','');const M=L.map(t=>[t.id,mastery(t).v]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);escuchar(M)}else escuchar([v,...inArea().map(t=>t.id).filter((x,i,a)=>i>a.indexOf(v))],b.dataset.seg!=null?+b.dataset.seg:null);return}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-esc]');if(b){const v=b.dataset.esc;if(b.closest('summary'))e.preventDefault();const L=inArea().map(t=>t.id);if(v==='*')escuchar(conF(inArea().map(t=>[t.id,mastery(t).v]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])));else if(v==='f*')escuchar([...L.map(i=>'f:'+i),...(area==='Adulto'?['f:aps']:[])],0);else if(v.startsWith('f:'))escuchar([v],b.dataset.seg!=null?+b.dataset.seg:0);else escuchar(conF([v,...L.filter((x,i,a)=>i>a.indexOf(v))]),b.dataset.seg!=null?+b.dataset.seg:null);return}
   const c=e.target.closest('[data-caso]');if(c){abrir(auE);if(c.classList.contains('on')){calla();return}c.classList.add('on');suena('c-'+c.dataset.caso+'.mp3').then(()=>c.classList.remove('on'))}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&recOn())pausaMic()});
 if('serviceWorker'in navigator&&!ENMARCO&&/github\.io$|^127\.0\.0\.1$/.test(location.hostname))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
