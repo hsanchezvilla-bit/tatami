@@ -187,7 +187,7 @@ tb:{ccp:[50,60,70]},tn:'Desde 70 kg se usa el máximo: 210 UI/min.',
 no:['Dejar que entre sangre a la jeringa: forma fibrina','Mezclarlo con glucosado o Ringer','Darlo sin vitamina K en quien usa acenocumarol'],
 vi:[['Dolor de pecho, disnea o déficit neurológico','Trombosis: detén y avisa.'],['Ronchas o hipotensión','Reacción alérgica.'],['INR','Contrólalo después de la infusión.']],
 es:'Úsalo de inmediato. La guía acepta hasta 24 h a 25 °C.',lo:['La dosis se calcula con un máximo de 100 kg de peso.'],fu:['pino']});
-f('protamina',{n:'Protamina',g:'hem',c:'Antídoto de la heparina',al:'Muy lenta',pr:'Ampolla de 50 mg/5 mL',m:[],tp:['tvp','sca'],
+f('protamina',{n:'Protamina',ant:'Tenla ubicada mientras se use heparina.',g:'hem',c:'Antídoto de la heparina',al:'Muy lenta',pr:'Ampolla de 50 mg/5 mL',m:[],tp:['tvp','sca'],
 p:[['jeringa','Cargar','50 mg','una ampolla de 5 mL',''],['bolsa','Diluir','45 mL','de SF o SG 5 %','queda a 1 mg/mL'],['reloj','Pasar','10 min','o más por ampolla','máximo 5 mg/min']],co:SA,
 er:['Empujarla en 1 minuto','Causa hipotensión grave y bradicardia.','10 minutos o más por ampolla'],
 tb:{g:[['50 mg',50,'mg',50,10]]},
@@ -289,7 +289,7 @@ tb:{l:{h:['Dosis','Volumen','Tiempo'],r:[['25 mcg','0,5 mL','1 a 2 min'],['50 mc
 no:['Empujarlo rápido: da rigidez de tórax','Dejar sola a la persona'],
 vi:[['Apnea, tórax rígido o FR bajo 10','Ventila y prepara naloxona.'],['Bradicardia o hipotensión','Avisa.']],
 es:'48 h a temperatura ambiente.',lo:['Con aclaramiento bajo 10 se ajusta la dosis.'],fu:['pino']});
-f('naloxona',{n:'Naloxona',g:'neu',c:'Antídoto de los opioides',al:'Dura menos que el opioide',pr:'Ampolla de 0,4 mg/mL',m:[],tp:['sca','gastrico','pancreatitis','politrauma','cadera','quemados'],
+f('naloxona',{n:'Naloxona',ant:'Tenla ubicada mientras se usen opioides.',g:'neu',c:'Antídoto de los opioides',al:'Dura menos que el opioide',pr:'Ampolla de 0,4 mg/mL',m:[],tp:['sca','gastrico','pancreatitis','politrauma','cadera','quemados'],
 p:[['jeringa','Cargar','0,4 mg','una ampolla de 1 mL',''],['reloj','Empujar','Más de 30 s','EV; también sirve IM',''],['bolsa','Infusión','100 mL','0,4 mg quedan a 4 mcg/mL','titula según respuesta']],co:SA,
 er:['Retirar el monitor apenas despierta','El opioide puede durar más que la naloxona.','Vigila al menos las horas que dure el opioide'],
 tb:{l:{h:['Preparación','Concentración'],r:[['0,4 mg en 100 mL','4 mcg/mL'],['1 mg en 250 mL','4 mcg/mL'],['2 mg en 500 mL','4 mcg/mL']]}},
