@@ -338,7 +338,7 @@ const PG={hta:[.02,.1,.25,.55,9],dlp:[.02,.06,.16,.45,.85],obesidad:[.02,.1,.45,
 const nf=(v,d)=>(v+1e-9).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:true});
 const cifra=(z,g)=>{if(z.r)return'×'+Math.round(1/Math.pow(L(1,.5,tr(g,.12,1)),4));if(z.l)return z.l[mn(z.l.length-1,Math.floor(cl(g)*z.l.length))];const u=z.e==='tarde'?tr(g,.68,1):z.e==='pronto'?tr(g,.02,.45):z.e==='fc'?tr(g,.05,.75):tr(g,.12,1),v=[].concat(z.a).map((a,i)=>nf(L(a,[].concat(z.b)[i],u),z.d));return v.join('/')+(z.u?' '+z.u:'')};
 /* motor: un solo reloj, dibuja solo lo que se ve en pantalla */
-const viv=new Set();let raf=0,ant=0;const qt=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const viv=new Set();let raf=0,ant=0;const qt=()=>window.quietoOn?quietoOn():matchMedia('(prefers-reduced-motion:reduce)').matches;
 function pinta(v){const k=v.cv,dpr=mn(2.5,devicePixelRatio||1),w=k.clientWidth;if(!w)return;const pw=Math.round(w*dpr),ph=Math.round(w*H/W*dpr);if(k.width!==pw||k.height!==ph){k.width=pw;k.height=ph}c=k.getContext('2d');mudo=v.mudo;c.setTransform(pw/W,0,0,pw/W,0,0);c.globalAlpha=1;v.s.g=v.g;E[X[v.id][0]](v.g,v.s,X[v.id][1]);
   if(v.hud){const t=X[v.id][2].map(z=>cifra(z,v.g));t.forEach((x,i)=>{if(v.hud[i]&&v.hud[i].textContent!==x)v.hud[i].textContent=x})}if(v.cb)v.cb(v.g)}
 function reloj(t){raf=0;const dt=mn(.05,(t-ant)/1000||.016);ant=t;let hay=0;for(const v of viv){if(!v.cv.isConnected){viv.delete(v);v.ob&&v.ob.disconnect();continue}if(!v.ve)continue;hay=1;
@@ -348,7 +348,41 @@ function reloj(t){raf=0;const dt=mn(.05,(t-ant)/1000||.016);ant=t;let hay=0;for(
   if(hay&&!document.hidden)raf=requestAnimationFrame(reloj)}
 const anda=()=>{if(!raf){ant=performance.now();raf=requestAnimationFrame(reloj)}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)anda()});
-window.FISIO={tiene:id=>!!X[id],pasos:id=>PG[id],escena:id=>X[id][0]+(X[id][1].k||''),cifras:id=>X[id][2].map(z=>z.n),
+/* ---------- corazón del electro: contracción y conducción siguen al trazado ---------- */
+const est=new WeakMap();
+function electro(cv,d,T){const dpr=mn(2.5,devicePixelRatio||1),w=cv.clientWidth;if(!w)return;const pw=Math.round(w*dpr),ph=Math.round(w*H/W*dpr);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}c=cv.getContext('2d');mudo=false;c.setTransform(pw/W,0,0,pw/W,0,0);c.globalAlpha=1;
+  let s=est.get(cv);if(!s){s={T,x:0};est.set(cv,s)}const dt=mx(0,mn(.1,T-s.T));s.T=T;s.dt=dt;
+  const k=d.k,W0=d.W||600,u=md(T*100,W0),desde=L2=>{let m=1e9;for(const x of L2)m=mn(m,md(u-x,W0));return m},Q=d.q||[],PP=d.p||(d.pq?Q.map(x=>x-d.pq):null),dq=Q.length?desde(Q.map(x=>x-5)):1e9,dp=PP?desde(PP.map(x=>x-6)):1e9,bell=(x,m,a)=>Math.exp(-((x-m)*(x-m))/(2*a*a));
+  const tv=k==='tv',V=k==='fv'||k==='as'||k==='tdp'?0:bell(dq,20,8)*(tv?.6:k==='tsv'?.72:1),A=PP?bell(dp,13,6):k==='tsv'?bell(dq,18,6)*.5:0,X=176,Y=112,co=k==='as'?'#a08a90':'#d8434a';fondo('#fff0ea');
+  /* grandes vasos y lo que alcanza a salir en cada latido */
+  const ao=curva([[X+6,Y-34],[X+4,Y-78],[X+34,Y-100],[X+64,Y-84],[X+70,Y-40]]),pul=curva([[X-10,Y-34],[X+14,Y-70],[X+52,Y-62]]);li(pul,'#6f4a8c',17);li(ao,'#c23b41',21);li(ao,'#ffb0a6',12);s.x+=dt*V*2.6;for(let i=0;i<7;i++){const z=por(ao,md(i/7+s.x*.5,1));gr(z[0],z[1],5)}
+  const tem=k==='fv'?1:k==='tdp'?.7:0,jx=tem*1.5*S(T*61),jy=tem*1.3*S(T*47+1),K=5.4;
+  c.save();c.translate(X+jx,Y+jy);c.scale(K*(1-.07*V),K*(1-.055*V));c.translate(-20,-19.5);pa(HE,co,'#a5282f',.9);c.restore();
+  const cam=(x,y,a,b,z,f)=>el(X+x+jx,Y+y+jy,a*z,b*z,f),af=k==='fa'?.05*S(T*37):k==='fl'?.05*S(T*2*PI*5):0;cam(-39,-33,23,20,1-.24*A+af,k==='as'?'#7d6a80':'#8a3a63');cam(35,-33,22,19,1-.24*A-af,k==='as'?'#c9b3b3':'#ff9c94');cam(-20,18,21,36,1-.34*V,k==='as'?'#7d6a80':'#8a3a63');cam(24,20,22,40,1-.36*V,k==='as'?'#c9b3b3':'#ff9c94');
+  /* pared comprometida y su arteria */
+  if(d.pared!==undefined){const pr=d.pared,te={ant:[12,26,34,46],inf:[2,66,66,27],lat:[62,0,27,54]}[pr],rep=bell(dq,20,8);if(te){c.save();c.translate(X,Y);c.scale(K,K);c.translate(-20,-19.5);if(!pd[HE])pd[HE]=new Path2D(HE);c.clip(pd[HE]);c.translate(20,19.5);c.scale(1/K,1/K);c.translate(-X,-Y);al(.88,()=>el(X+te[0],Y+te[1],te[2],te[3],'#4c4768'));al(.35+.25*S(T*5),()=>el(X+te[0],Y+te[1],te[2]*1.12,te[3]*1.1,0,0,'#ffb347',4));c.restore()}
+    const AR={ant:[[X+16,Y-52],[X+10,Y-24],[X+14,Y+10],[X+10,Y+50],[X+2,Y+68]],lat:[[X+16,Y-52],[X+44,Y-50],[X+70,Y-24],[X+66,Y+10],[X+48,Y+34]],inf:[[X-12,Y-50],[X-52,Y-46],[X-72,Y-20],[X-58,Y+18],[X-24,Y+54],[X+6,Y+66]]};for(const q in AR){const p=curva(AR[q]),t=q===pr;cu(p,'#fff',9);cu(p,t?'#8d7f9a':'#d8232f',5.5);if(t){cu(p.slice(0,8),'#d8232f',5.5);ci(p[8][0],p[8][1],7,'#5f0f18','#fff',2)}else for(let i=0;i<4;i++){const z=por(p,md(i/4+T*.35,1));ci(z[0],z[1],1.9,'#ffd9d2')}}
+    const no={ant:['Descendente anterior',292,196,16,20],lat:['Circunfleja',310,150,68,4],inf:['Coronaria derecha',72,196,-60,14]};if(no[pr]){const n=no[pr];ro(n[0],n[1],n[2],1,[X+n[3],Y+n[4]])}else ro('Las tres coronarias abiertas',180,212);return}
+  if(k==='st')al(.8,()=>el(X+17,Y+42,22,22,'#4c4768'));
+  /* sistema de conducción */
+  const SA=[X-50,Y-54],AV=[X-4,Y-6],HI=[X-1,Y+10],ra=[[SA,[X-30,Y-34],AV],[SA,[X-10,Y-52],[X+40,Y-40]]],rv=[[AV,HI,[X-10,Y+46],[X-30,Y+56],[X-44,Y+14]],[AV,HI,[X+12,Y+54],[X+36,Y+60],[X+50,Y+12]]],ap=k==='as'?.35:.75;[...ra,...rv].forEach(p=>al(ap,()=>cu(p,'#ffe3b0',3)));
+  const tramo=(p,f)=>{const q=curva(p,16),n=Math.round(cl(f)*16);if(n>0)cu(q.slice(0,mx(2,n+1)),'#fff27a',5.5)},luz=(z,a,m=15)=>al(a,()=>{ci(z[0],z[1],m,'#ffd16699');ci(z[0],z[1],m*.6,'#fff27a')});
+  if(PP&&dp<26){const f=dp/11;if(dp<16)ra.forEach(p=>tramo(p,f));al(bell(dp,8,5)*.4,()=>{cam(-39,-33,23,20,1,'#fff27a');cam(35,-33,22,19,1,'#fff27a')});luz(SA,1-cl(dp/9))}
+  if(d.pq){const pr=dq>40&&dp>11&&dp<26;if(pr)luz(AV,.95,13+3*S(T*20))}
+  const nace=!['tv','fv','tdp','as'].includes(k);if(nace&&dq<14)rv.forEach(p=>tramo(p,dq/9));al(nace||tv?bell(dq,28,1)*0+bell(dq,33,6)*.42:0,()=>{cam(-20,18,21,36,1,'#b9a0ff');cam(24,20,22,40,1,'#b9a0ff')});
+  ci(SA[0],SA[1],6.5,'#ffc531','#fff',2);ci(AV[0],AV[1],6,'#ffc531','#fff',2);
+  if(k==='fa')for(let i=0;i<9;i++){const e=Math.floor(T*9+i*.37),x=X+(i%2?-39:35)+(h(e+i*13)-.5)*34,y=Y-33+(h(e*3+i)-.5)*26;al(1-md(T*9+i*.37,1),()=>li([[x-6,y+5],[x+1,y-2],[x-1,y+2],[x+6,y-5]],'#fff27a',3.2))}
+  if(k==='fl'){const a=-T*TAU*5,R2=15;el(X-39,Y-33,R2,R2*.85,0,0,'#ffe3b0',3);for(let i=0;i<7;i++)al(1-i/7,()=>ci(X-39+C(a+i*.26)*R2,Y-33+S(a+i*.26)*R2*.85,5-i*.4,'#fff27a'))}
+  if(k==='tsv'){const a=-T*TAU*3,R2=12;for(let i=0;i<8;i++)al(1-i/8,()=>ci(AV[0]+C(a+i*.24)*R2,AV[1]+S(a+i*.24)*R2,5-i*.35,'#fff27a'))}
+  if(tv){const z=[X+36,Y+42];ci(z[0],z[1],7,'#fff27a','#e8461c',2.6);for(let i=0;i<3;i++){const f=cl((dq-i*4)/22);if(f>0&&f<1)al((1-f)*.9,()=>ci(z[0],z[1],8+f*52,0,'#fff27a',4))}}
+  if(k==='tdp'){const a=T*TAU*.5;for(let i=0;i<10;i++)al(1-i/10,()=>ci(X+4+C(a-i*.22)*34,Y+26+S(a-i*.22)*30,8-i*.5,'#fff27a'))}
+  if(k==='fv')for(let i=0;i<14;i++){const e=Math.floor(T*10+i*.31),x=X+(h(e+i*13)-.5)*92,y=Y+22+(h(e*3+i)-.5)*64;al(1-md(T*10+i*.31,1),()=>li([[x-6,y+5],[x+1,y-2],[x-1,y+2],[x+6,y-5]],'#fff27a',3.2))}
+  if(d.bl){li([[AV[0]-9,AV[1]+2],[AV[0]+9,AV[1]+18]],'#fff',8);li([[AV[0]+9,AV[1]+2],[AV[0]-9,AV[1]+18]],'#fff',8);li([[AV[0]-9,AV[1]+2],[AV[0]+9,AV[1]+18]],'#e5353f',4.5);li([[AV[0]+9,AV[1]+2],[AV[0]-9,AV[1]+18]],'#e5353f',4.5)}
+  if(d.ka)for(let i=0;i<9;i++)ion('K',X+C(i*TAU/9+T*.2)*112,Y+4+S(i*TAU/9+T*.2)*84,'#8a3fb0',9);
+  const t2={rs:'La señal nace aquí',bs:'Dispara, pero lento',st:'La señal nace aquí',tk:'La señal nace aquí',bav:'Sigue disparando'}[k];if(t2)ro(t2,70,24,1,SA);
+  const t3={rs:['Nodo AV: la frena un instante',86,206,AV],bs:['Nodo AV',62,190,AV],fa:['Muchos focos en las aurículas',96,24,[X-39,Y-33]],fl:['Circuito en la aurícula derecha',98,24,[X-39,Y-33]],tsv:['Circuito en el nodo AV',84,196,AV],tv:['Foco en el ventrículo',292,204,[X+36,Y+42]],tdp:['El impulso va girando',290,204,[X+30,Y+40]],fv:['Tiembla y no bombea',290,204,[X+30,Y+40]],as:['Sin actividad eléctrica',290,204,[X+30,Y+30]],bav:['Aquí se corta',72,196,[X-10,Y+6]],st:['Músculo sin sangre',294,204,[X+26,Y+48]],tk:['Potasio alto',296,20,[X+100,Y-34]]}[k];if(t3)ro(t3[0],t3[1],t3[2],1,t3[3]);
+}
+window.FISIO={electro,tiene:id=>!!X[id],pasos:id=>PG[id],escena:id=>X[id][0]+(X[id][1].k||''),cifras:id=>X[id][2].map(z=>z.n),
  /* o.g inicio · o.mudo sin rótulos · o.cb(g) en cada cuadro · o.hud elementos para las cifras */
  monta(cv,id,o={}){const v={cv,id,g:o.g||0,s:{t:h(id.length)*3+2,dt:0},mudo:!!o.mudo,cb:o.cb,hud:o.hud,ve:0,d:0,q:qt(),suc:1,esp:0};viv.add(v);
   /* deja la escena andando antes de mostrarla, para que no parta vacía */
