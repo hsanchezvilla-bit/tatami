@@ -35,7 +35,7 @@ cadera:{s:'m',e:'v',p:0,h:'mono',k:'#f0ece8',r:'#5d9a8b',f:'#ffe6d1',x:['aros'],
 quemados:{s:'h',e:'a',p:1,h:'corto',k:'#2d2320',r:'#4f6b86',f:'#ffcf9f',z:['quemado','hollin','humo','vendabrazo']},
 'p-laringitis':{s:'h',e:'n',p:0,h:'jopo',k:'#b9773f',r:'#f2b632',f:'#cfe6ff',z:['fiebre','tosw','bufanda']},
 'p-sbo':{s:'m',e:'b',p:1,h:'bebe',k:'#4b342a',r:'#f3a6bd',f:'#e4f3d8',z:['naricera','moco']},
-'p-asma':{s:'h',e:'n',p:2,h:'rizos',k:'#241b18',r:'#3aa05a',f:'#ffe2b0',z:['cian','aerocamara']},
+'p-asma':{s:'h',e:'n',p:2,h:'rizos',k:'#241b18',r:'#3aa05a',f:'#ffe2b0',z:['aerocamara']},
 'p-neumonia':{s:'m',e:'n',p:0,h:'coletas',k:'#6b3f26',r:'#7c6bd6',f:'#ffd9d0',z:['fiebre','compresa','termo']},
 'p-shock':{s:'h',e:'b',p:2,h:'bebe',k:'#2a1f1a',r:'#69b7c9',f:'#ffe9bd',z:['pal','moteada','ojohundido','dormida']},
 'p-diarrea':{s:'m',e:'b',p:0,h:'bebe',k:'#a06a3c',r:'#f28f59',f:'#d6ecff',z:['ojohundido','seca'],g:['llanto']},
@@ -43,8 +43,8 @@ quemados:{s:'h',e:'a',p:1,h:'corto',k:'#2d2320',r:'#4f6b86',f:'#ffcf9f',z:['quem
 'p-nefrotico':{s:'h',e:'n',p:1,h:'flequillo',k:'#1e1715',r:'#4a90d9',f:'#ffe7ae',z:['parpados','hinchado']},
 'p-shu':{s:'m',e:'n',p:2,h:'coletas',k:'#231916',r:'#e9857b',f:'#dfe3ff',z:['pal','petequias','parpados']},
 'p-convfebril':{s:'m',e:'b',p:0,h:'bebe',k:'#d29a56',r:'#9ad0c2',f:'#ffd8cf',z:['fiebre','termo','temblor','dormida']},
-'p-meningitis':{s:'m',e:'b',p:1,h:'bebe',k:'#33251e',r:'#c9a3e6',f:'#ffe8c4',z:['fiebre','fontanela','purpura'],g:['llanto']},
-'p-tec':{s:'h',e:'n',p:0,h:'flequillo',k:'#c08a4a',r:'#38a3b8',f:'#ffdcae',z:['venda','collar','moreton','estrellas']},
+'p-meningitis':{s:'m',e:'b',p:1,h:'bebe',k:'#33251e',r:'#c9a3e6',f:'#ffe8c4',z:['fiebre','fontanela'],g:['llanto']},
+'p-tec':{s:'h',e:'n',p:0,h:'flequillo',k:'#c08a4a',r:'#38a3b8',f:'#ffdcae',z:['venda','collar','estrellas']},
 'p-quemaduras':{s:'m',e:'n',p:1,h:'cola',k:'#4a3024',r:'#f0c93d',f:'#d5e9ff',z:['quemcuerpo'],g:['llanto']},
 'p-dm1':{s:'h',e:'n',p:3,h:'rizos',k:'#17110f',r:'#5cb85c',f:'#ffe0d0',z:['ojohundido','vaso','sensor'],g:['seca']}};
 let N=0;
@@ -163,7 +163,7 @@ function busto(X,S,a,ty,cy,ry){
 function avatar(id,o){
   o=o||{};const a=P[id]||P.hta,c=cabeza(a,o.m||'reg'),k='v'+(++N),bb=a.e==='b',kid=a.e==='n',ny=c.cy+c.ry-7,w=bb?28:kid?30:a.x&&a.x.includes('ancha')?46:40,ty=bb?86:kid?84:87,bata=o.bata;
   const R=bata?'#cfe3ee':a.r,l=60-w,r=60+w;
-  return `<svg class="av${o.c?' '+o.c:''}" viewBox="0 0 120 120" ${o.s?`width="${o.s}" height="${o.s}"`:''} aria-hidden="true"><defs><clipPath id="${k}">${o.sc?'<path d="M-20-20H140V120H-20Z"/>':'<circle cx="60" cy="60" r="60"/>'}</clipPath><clipPath id="${k}b"><path d="M${l} 124C${l} ${ty+10} ${l+12} ${ty+2} 60 ${ty}C${r-12} ${ty+2} ${r} ${ty+10} ${r} 124Z"/></clipPath></defs><g clip-path="url(#${k})">${o.sf||o.sc?'':`<circle cx="60" cy="60" r="60" fill="${o.f||a.f}"/><path d="M0 78Q60 60 120 84V120H0Z" fill="#fff" fill-opacity=".28"/>`}
+  return `<svg class="av${o.c?' '+o.c:''}" data-av="${id}" viewBox="0 0 120 120" ${o.s?`width="${o.s}" height="${o.s}"`:''} aria-hidden="true"><defs><clipPath id="${k}">${o.sc?'<path d="M-20-20H140V120H-20Z"/>':'<circle cx="60" cy="60" r="60"/>'}</clipPath><clipPath id="${k}b"><path d="M${l} 124C${l} ${ty+10} ${l+12} ${ty+2} 60 ${ty}C${r-12} ${ty+2} ${r} ${ty+10} ${r} 124Z"/></clipPath></defs><g clip-path="url(#${k})">${o.sf||o.sc?'':`<circle cx="60" cy="60" r="60" fill="${o.f||a.f}"/><path d="M0 78Q60 60 120 84V120H0Z" fill="#fff" fill-opacity=".28"/>`}
   ${c.back}<g clip-path="url(#${k}b)"><rect x="0" y="80" width="120" height="44" fill="${R}"/><path d="M78 80H124V124H70Q84 104 78 80Z" fill="#000" fill-opacity=".13"/>${bata?'<g fill="#8fb6cc"><circle cx="36" cy="108" r="1.8"/><circle cx="48" cy="115" r="1.8"/><circle cx="74" cy="110" r="1.8"/><circle cx="86" cy="116" r="1.8"/><circle cx="62" cy="117" r="1.8"/></g>':''}</g>
   <path d="M51 ${ny}H69V${ty+4}Q60 ${ty+13} 51 ${ty+4}Z" fill="${c.S[1]}"/><path d="M47 ${ty+1}Q60 ${ty+17} 73 ${ty+1}" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="3"/>
   ${(a.x||[]).includes('chal')?`<path d="M${l} 124C${l+2} 100 42 90 50 88L60 112L70 88C78 90 ${r-2} 100 ${r} 124H72L60 112L48 124Z" fill="#b5674f"/>`:''}${c.X.includes('manocabeza')||c.X.includes('tubo')?'':busto(c.X,c.S,a,ty,c.cy,c.ry)}${c.collar}${c.svg}${c.X.includes('manocabeza')?busto(c.X,c.S,a,ty,c.cy,c.ry):''}</g>${o.i&&window.insignia?insignia(id,o.i):''}</svg>`;
@@ -189,7 +189,6 @@ function cuerpo(id,o){
   if(L==='politrauma')b(Li('M94 262L74 316',32,S[0])+Li(`M74 316L92 ${pies-8}`,28,S[0])+man([[78,308,15,13]],'#6b2f7a',.55)+`<path d="M66 300l16 12M70 294l14 10" stroke="#b0182a" stroke-width="3" stroke-linecap="round"/>`+man([[122,190,13,10],[96,150,9,8]],'#6b2f7a',.35)+man([[163,190,8,10]],'#6b2f7a',.5));
   if(L==='cadera')b(`<rect x="76" y="268" width="36" height="${pies-250}" fill="#fff" fill-opacity="0"/>`);
   if(L==='p-shu')b([[86,300],[97,312],[88,328],[95,345],[124,304],[133,318],[126,336],[132,352],[84,360],[127,366],[56,186],[60,200],[163,190],[168,206]].map(z=>`<circle cx="${z[0]}" cy="${z[1]}" r="2.600" fill="#c01f2e"/>`).join(''));
-  if(L==='p-meningitis')b([[88,300,6],[98,322,4],[86,346,5],[126,306,4],[133,330,6.500],[124,352,4],[56,190,4.500],[164,196,4.500]].map(z=>`<circle cx="${z[0]}" cy="${z[1]}" r="${z[2]}" fill="#6a1f6e" fill-opacity=".85"/>`).join(''));
   if(L==='p-shock')b(man([[88,300,9,13],[98,334,7,11],[86,360,8,9],[126,304,8,12],[133,338,9,13],[126,364,7,9],[54,196,7,11],[166,198,7,11]],'#7a5aa0',.42));
   if(L==='apendicitis'||L==='p-apendicitis')b(`<circle cx="94" cy="216" r="13" fill="#e5353f" fill-opacity=".5"/><circle cx="94" cy="216" r="6.500" fill="#e5353f"/>`);
   if(L==='biliar')b(`<circle cx="92" cy="180" r="13" fill="#e5353f" fill-opacity=".5"/><circle cx="92" cy="180" r="6.500" fill="#e5353f"/>`);
