@@ -2,54 +2,55 @@
 (function(){
 const SK=[['#f7cdaa','#e6ab84','#c98a66'],['#ebb48c','#d3946a','#b0754f'],['#c98d62','#ab6f47','#8a5534'],['#9c6643','#7f4e30','#633a22']];
 const MIX={ict:['#e8c763','#cda443','#a88230'],pal:['#efdfd1','#d9c3b1','#b79f8c']};
-/* s sexo · e etapa (b bebé, n niño, j joven, a adulto, v mayor) · p piel · h peinado · k pelo · r ropa · f fondo · x siempre · g cuando está mal */
+/* z signos que delatan la patología (se ven hasta el alta) · s sexo · e etapa (b bebé, n niño, j joven, a adulto, v mayor) · p piel · h peinado · k pelo · r ropa · f fondo · x siempre · g cuando está mal */
 const P={
-hta:{s:'h',e:'a',p:1,h:'corto',k:'#3a2c26',r:'#3f6fb5',f:'#ffd9a8',x:['bigote'],g:['fiebre']},
-dlp:{s:'m',e:'a',p:0,h:'melena',k:'#7a4a2c',r:'#b5485e',f:'#cfe3ff',x:['lentes']},
-obesidad:{s:'m',e:'a',p:1,h:'cola',k:'#2b201d',r:'#e07a3a',f:'#d9f0e2',x:['ancha'],g:['ojeras']},
-dm:{s:'h',e:'v',p:1,h:'calvo',k:'#a9a29c',r:'#6c7a4f',f:'#ffe3b8',x:['bigote'],g:['sudor']},
-pie:{s:'m',e:'v',p:1,h:'mono',k:'#c9c4bf',r:'#7d5a9c',f:'#fbd7d2',x:['lentes']},
-cad:{s:'m',e:'j',p:0,h:'melena',k:'#2a1f2b',r:'#36a3a0',f:'#ffe08a',g:['pal','seca']},
-ic:{s:'h',e:'v',p:0,h:'corto',k:'#cfcac5',r:'#8a5a3b',f:'#d2e6f7',x:['cejas'],g:['naricera','cian']},
-sca:{s:'h',e:'a',p:2,h:'corto',k:'#231b18',r:'#d8a02b',f:'#ffcfc4',x:['barba'],g:['sudor','pal']},
-arritmias:{s:'m',e:'v',p:0,h:'rizos',k:'#d8d3ce',r:'#4c8c6b',f:'#e6dcff',g:['ojeras']},
-tvp:{s:'m',e:'j',p:2,h:'mono',k:'#241a17',r:'#dd6f8e',f:'#d8f0f5'},
-acv:{s:'h',e:'v',p:1,h:'corto',k:'#8e8883',r:'#44618f',f:'#ffe2c9',g:['droop']},
-acvh:{s:'m',e:'v',p:0,h:'rizos',k:'#b9b2ab',r:'#9a4f6d',f:'#d5e2fb',g:['pal','dolor']},
-'acvh-pe':{s:'m',e:'a',p:1,h:'melena',k:'#1f1715',r:'#6a8fd0',f:'#ffd6df',g:['dormida','naricera']},
-epilepsia:{s:'h',e:'j',p:2,h:'rizos',k:'#1d1614',r:'#e24e35',f:'#d7ecff',g:['dormida']},
-neumonia:{s:'m',e:'v',p:0,h:'mono',k:'#e4e0dc',r:'#5f7fa8',f:'#ffe7c7',x:['chal'],g:['fiebre','naricera']},
-epoc:{s:'h',e:'v',p:2,h:'gorro',k:'#5b5550',r:'#4b4f57',f:'#dfe7ea',x:['barba'],g:['cian','naricera']},
-epa:{s:'m',e:'v',p:1,h:'pixie',k:'#cfc9c4',r:'#a84c4c',f:'#d3e4ff',g:['mascara','sudor']},
-apendicitis:{s:'h',e:'j',p:0,h:'jopo',k:'#8a5a34',r:'#2f8f7c',f:'#ffe8a3',g:['dolor']},
-biliar:{s:'m',e:'a',p:1,h:'cola',k:'#4a2d20',r:'#f0b429',f:'#ffdccb',g:['dolor','fiebre']},
-cirrosis:{s:'h',e:'a',p:1,h:'calvo',k:'#5a4a40',r:'#6a6f86',f:'#e6efc9',x:['barba'],g:['ict','ojeras']},
-pancreatitis:{s:'m',e:'a',p:0,h:'pixie',k:'#9c5a32',r:'#4b7bd0',f:'#ffe0ec',x:['ancha'],g:['dolor','sudor']},
-gastrico:{s:'h',e:'v',p:2,h:'chupalla',k:'#8b847d',r:'#7c8f4a',f:'#fbe5b0',x:['bigote'],g:['pal']},
-colon:{s:'m',e:'v',p:0,h:'pixie',k:'#b6a99f',r:'#8f6ac0',f:'#d9f1ea',x:['lentes'],g:['llanto']},
-hbp:{s:'h',e:'v',p:0,h:'calvo',k:'#d9d4cf',r:'#5a86a8',f:'#d7dcff',x:['lentes'],g:['dolor']},
-renal:{s:'h',e:'a',p:2,h:'corto',k:'#6d655f',r:'#c86a3c',f:'#cfeef0',x:['cejas'],g:['parpados']},
-politrauma:{s:'h',e:'j',p:1,h:'jopo',k:'#1f1816',r:'#30343f',f:'#ffd2c2',g:['collar','pal','rasp']},
-cadera:{s:'m',e:'v',p:0,h:'mono',k:'#f0ece8',r:'#5d9a8b',f:'#ffe6d1',x:['aros'],g:['ojeras']},
-quemados:{s:'h',e:'a',p:1,h:'corto',k:'#2d2320',r:'#4f6b86',f:'#ffcf9f',g:['hollin','mascara']},
-'p-laringitis':{s:'h',e:'n',p:0,h:'jopo',k:'#b9773f',r:'#f2b632',f:'#cfe6ff',g:['fiebre']},
-'p-sbo':{s:'m',e:'b',p:1,h:'bebe',k:'#4b342a',r:'#f3a6bd',f:'#e4f3d8',g:['naricera']},
-'p-asma':{s:'h',e:'n',p:2,h:'rizos',k:'#241b18',r:'#3aa05a',f:'#ffe2b0',g:['cian']},
-'p-neumonia':{s:'m',e:'n',p:0,h:'coletas',k:'#6b3f26',r:'#7c6bd6',f:'#ffd9d0',g:['fiebre']},
-'p-shock':{s:'h',e:'b',p:2,h:'bebe',k:'#2a1f1a',r:'#69b7c9',f:'#ffe9bd',g:['pal','dormida']},
-'p-diarrea':{s:'m',e:'b',p:0,h:'bebe',k:'#a06a3c',r:'#f28f59',f:'#d6ecff',g:['ojeras','llanto']},
-'p-apendicitis':{s:'h',e:'n',p:1,h:'corto',k:'#3a2a22',r:'#d9534a',f:'#d9f2e6',g:['dolor']},
-'p-nefrotico':{s:'h',e:'n',p:1,h:'flequillo',k:'#1e1715',r:'#4a90d9',f:'#ffe7ae',g:['parpados']},
-'p-shu':{s:'m',e:'n',p:2,h:'coletas',k:'#231916',r:'#e9857b',f:'#dfe3ff',g:['pal','parpados']},
-'p-convfebril':{s:'m',e:'b',p:0,h:'bebe',k:'#d29a56',r:'#9ad0c2',f:'#ffd8cf',g:['fiebre','dormida']},
-'p-meningitis':{s:'m',e:'b',p:1,h:'bebe',k:'#33251e',r:'#c9a3e6',f:'#ffe8c4',g:['fiebre','llanto']},
-'p-tec':{s:'h',e:'n',p:0,h:'flequillo',k:'#c08a4a',r:'#38a3b8',f:'#ffdcae',g:['collar','venda']},
-'p-quemaduras':{s:'m',e:'n',p:1,h:'cola',k:'#4a3024',r:'#f0c93d',f:'#d5e9ff',g:['llanto']},
-'p-dm1':{s:'h',e:'n',p:3,h:'rizos',k:'#17110f',r:'#5cb85c',f:'#ffe0d0',g:['seca','ojeras']}};
+enf:{s:'h',e:'j',p:1,h:'jopo',k:'#2b201d',r:'#1fa39a',f:'#ffe3a3',x:['feto']},
+hta:{s:'h',e:'a',p:1,h:'corto',k:'#3a2c26',r:'#3f6fb5',f:'#ffd9a8',x:['bigote'],z:['rojo','vena','manguito']},
+dlp:{s:'m',e:'a',p:0,h:'melena',k:'#7a4a2c',r:'#b5485e',f:'#cfe3ff',z:['xantel']},
+obesidad:{s:'m',e:'a',p:1,h:'cola',k:'#2b201d',r:'#e07a3a',f:'#d9f0e2',x:['ancha'],z:['papada','cuellosc'],g:['ojeras']},
+dm:{s:'h',e:'v',p:1,h:'calvo',k:'#a9a29c',r:'#6c7a4f',f:'#ffe3b8',x:['bigote'],z:['vaso'],g:['sudor','seca']},
+pie:{s:'m',e:'v',p:1,h:'mono',k:'#c9c4bf',r:'#7d5a9c',f:'#fbd7d2',x:['lentes'],z:['muleta']},
+cad:{s:'m',e:'j',p:0,h:'melena',k:'#2a1f2b',r:'#36a3a0',f:'#ffe08a',z:['pal','seca','ojohundido','aliento']},
+ic:{s:'h',e:'v',p:0,h:'corto',k:'#cfcac5',r:'#8a5a3b',f:'#d2e6f7',x:['cejas'],z:['naricera','cian','yugular'],g:['ojeras']},
+sca:{s:'h',e:'a',p:2,h:'corto',k:'#231b18',r:'#d8a02b',f:'#ffcfc4',x:['barba'],z:['pal','sudor','manopecho'],g:['dolor']},
+arritmias:{s:'m',e:'v',p:0,h:'rizos',k:'#d8d3ce',r:'#4c8c6b',f:'#e6dcff',z:['electrodos'],g:['ojeras']},
+tvp:{s:'m',e:'j',p:2,h:'mono',k:'#241a17',r:'#dd6f8e',f:'#d8f0f5',z:['pierna'],g:['dolor']},
+acv:{s:'h',e:'v',p:1,h:'corto',k:'#8e8883',r:'#44618f',f:'#ffe2c9',z:['droop','baba']},
+acvh:{s:'m',e:'v',p:0,h:'rizos',k:'#b9b2ab',r:'#9a4f6d',f:'#d5e2fb',z:['pal','manocabeza'],g:['dolor']},
+'acvh-pe':{s:'m',e:'a',p:1,h:'melena',k:'#1f1715',r:'#6a8fd0',f:'#ffd6df',z:['turbante','tubo','dormida','edema']},
+epilepsia:{s:'h',e:'j',p:2,h:'rizos',k:'#1d1614',r:'#e24e35',f:'#d7ecff',z:['temblor','espuma'],g:['dormida']},
+neumonia:{s:'m',e:'v',p:0,h:'mono',k:'#e4e0dc',r:'#5f7fa8',f:'#ffe7c7',x:['chal'],z:['fiebre','naricera','tosw']},
+epoc:{s:'h',e:'v',p:2,h:'gorro',k:'#5b5550',r:'#4b4f57',f:'#dfe7ea',x:['barba'],z:['cian','naricera','fruncidos']},
+epa:{s:'m',e:'v',p:1,h:'pixie',k:'#cfc9c4',r:'#a84c4c',f:'#d3e4ff',z:['mascara','espumarosa','yugular','sudor']},
+apendicitis:{s:'h',e:'j',p:0,h:'jopo',k:'#8a5a34',r:'#2f8f7c',f:'#ffe8a3',z:['nausea','manoabd'],g:['dolor']},
+biliar:{s:'m',e:'a',p:1,h:'cola',k:'#4a2d20',r:'#f0b429',f:'#ffdccb',z:['fiebre','manoabd'],g:['dolor']},
+cirrosis:{s:'h',e:'a',p:1,h:'calvo',k:'#5a4a40',r:'#6a6f86',f:'#e6efc9',x:['barba'],z:['ict','aranas','ojeras']},
+pancreatitis:{s:'m',e:'a',p:0,h:'pixie',k:'#9c5a32',r:'#4b7bd0',f:'#ffe0ec',x:['ancha'],z:['sudor','manoabd','faja'],g:['dolor']},
+gastrico:{s:'h',e:'v',p:2,h:'chupalla',k:'#8b847d',r:'#7c8f4a',f:'#fbe5b0',x:['bigote'],z:['pal','flaco'],g:['ojeras']},
+colon:{s:'m',e:'v',p:0,h:'pixie',k:'#b6a99f',r:'#8f6ac0',f:'#d9f1ea',x:['lentes'],z:['pal','estoma'],g:['llanto']},
+hbp:{s:'h',e:'v',p:0,h:'calvo',k:'#d9d4cf',r:'#5a86a8',f:'#d7dcff',x:['lentes'],z:['bolsaorina'],g:['dolor']},
+renal:{s:'h',e:'a',p:2,h:'corto',k:'#6d655f',r:'#c86a3c',f:'#cfeef0',x:['cejas'],z:['pal','parpados','dialisis']},
+politrauma:{s:'h',e:'j',p:1,h:'jopo',k:'#1f1816',r:'#30343f',f:'#ffd2c2',z:['collar','moreton','rasp','sangre']},
+cadera:{s:'m',e:'v',p:0,h:'mono',k:'#f0ece8',r:'#5d9a8b',f:'#ffe6d1',x:['aros'],z:['ojeras','andador'],g:['dolor']},
+quemados:{s:'h',e:'a',p:1,h:'corto',k:'#2d2320',r:'#4f6b86',f:'#ffcf9f',z:['quemado','hollin','humo','vendabrazo']},
+'p-laringitis':{s:'h',e:'n',p:0,h:'jopo',k:'#b9773f',r:'#f2b632',f:'#cfe6ff',z:['fiebre','tosw','bufanda']},
+'p-sbo':{s:'m',e:'b',p:1,h:'bebe',k:'#4b342a',r:'#f3a6bd',f:'#e4f3d8',z:['naricera','moco']},
+'p-asma':{s:'h',e:'n',p:2,h:'rizos',k:'#241b18',r:'#3aa05a',f:'#ffe2b0',z:['cian','aerocamara']},
+'p-neumonia':{s:'m',e:'n',p:0,h:'coletas',k:'#6b3f26',r:'#7c6bd6',f:'#ffd9d0',z:['fiebre','compresa','termo']},
+'p-shock':{s:'h',e:'b',p:2,h:'bebe',k:'#2a1f1a',r:'#69b7c9',f:'#ffe9bd',z:['pal','moteada','ojohundido','dormida']},
+'p-diarrea':{s:'m',e:'b',p:0,h:'bebe',k:'#a06a3c',r:'#f28f59',f:'#d6ecff',z:['ojohundido','seca'],g:['llanto']},
+'p-apendicitis':{s:'h',e:'n',p:1,h:'corto',k:'#3a2a22',r:'#d9534a',f:'#d9f2e6',z:['nausea','manoabd'],g:['dolor']},
+'p-nefrotico':{s:'h',e:'n',p:1,h:'flequillo',k:'#1e1715',r:'#4a90d9',f:'#ffe7ae',z:['parpados','hinchado']},
+'p-shu':{s:'m',e:'n',p:2,h:'coletas',k:'#231916',r:'#e9857b',f:'#dfe3ff',z:['pal','petequias','parpados']},
+'p-convfebril':{s:'m',e:'b',p:0,h:'bebe',k:'#d29a56',r:'#9ad0c2',f:'#ffd8cf',z:['fiebre','termo','temblor','dormida']},
+'p-meningitis':{s:'m',e:'b',p:1,h:'bebe',k:'#33251e',r:'#c9a3e6',f:'#ffe8c4',z:['fiebre','fontanela','purpura'],g:['llanto']},
+'p-tec':{s:'h',e:'n',p:0,h:'flequillo',k:'#c08a4a',r:'#38a3b8',f:'#ffdcae',z:['venda','collar','moreton','estrellas']},
+'p-quemaduras':{s:'m',e:'n',p:1,h:'cola',k:'#4a3024',r:'#f0c93d',f:'#d5e9ff',z:['quemcuerpo'],g:['llanto']},
+'p-dm1':{s:'h',e:'n',p:3,h:'rizos',k:'#17110f',r:'#5cb85c',f:'#ffe0d0',z:['ojohundido','vaso','sensor'],g:['seca']}};
 let N=0;
 function cabeza(a,m){
-  const id='h'+(++N),mal=m==='mal',G=mal?(a.g||[]):[],X=(a.x||[]).concat(G),has=k=>X.includes(k),kid=a.e==='n',bb=a.e==='b';
-  const S=has('ict')?MIX.ict:has('pal')&&a.p<2?MIX.pal:SK[a.p],W=has('ancha')?3:0,rx=(bb?30:kid?27:24)+W,ry=bb?27:kid?27:28,cy=bb?58:kid?55:51,ey=cy+(bb?5:kid?4:1),ex=bb?12:kid?11:9.5,K=a.k;
+  const id='h'+(++N),mal=m==='mal',G=(mal?(a.g||[]):[]).concat(m==='bien'?[]:a.z||[]),X=(a.x||[]).concat(G),has=k=>X.includes(k),kid=a.e==='n',bb=a.e==='b';
+  const S=has('ict')?MIX.ict:has('pal')&&a.p<2?MIX.pal:SK[a.p],W=(has('papada')?6:has('ancha')?3:0)+(has('hinchado')||has('edema')?3:0)-(has('flaco')?4:0),rx=(bb?30:kid?27:24)+W,ry=bb?27:kid?27:28,cy=bb?58:kid?55:51,ey=cy+(bb?5:kid?4:1),ex=bb?12:kid?11:9.5,K=a.k;
   const H=(d,f)=>`<path d="${d}" fill="${f||K}"/>`,T=cy-ry,L=60-rx,Rr=60+rx,o='#2a2030';
   let back='',front='';
   if(a.h==='melena')back=H(`M${L-5} ${cy+4}C${L-8} ${T-14} ${Rr+8} ${T-14} ${Rr+5} ${cy+4}L${Rr+7} 98Q60 108 ${L-7} 98Z`);
@@ -74,16 +75,37 @@ function cabeza(a,m){
   const eye=(x,d)=>dorm?`<path d="M${x-4} ${ey}Q${x} ${ey+3.4} ${x+4} ${ey}" stroke="${o}" stroke-width="2" fill="none" stroke-linecap="round"/>`:dol?`<path d="M${x-d*3.6} ${ey-3}L${x+d*3} ${ey}L${x-d*3.6} ${ey+3}" stroke="${o}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:bien?`<path d="M${x-4} ${ey+1.4}Q${x} ${ey-4.2} ${x+4} ${ey+1.4}" stroke="${o}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:`<ellipse cx="${x}" cy="${ey}" rx="${bb||kid?3.2:2.6}" ry="${bb||kid?3.8:3.1}" fill="${o}"/><circle cx="${x+1}" cy="${ey-1.2}" r="1" fill="#fff"/>${mal?`<path d="M${x-4.6} ${ey-2.6}Q${x} ${ey-5} ${x+4.6} ${ey-2.2}V${ey-5}H${x-4.6}Z" fill="${S[1]}"/>`:''}`;
   const brow=(x,d)=>`<path d="M${x-d*4.6} ${b0+(mal?2:0)}Q${x} ${b0-2.4} ${x+d*4.4} ${b0+(mal?-2.6:.4)}" stroke="${has('cejas')?'#efeae5':bb?S[2]:a.h==='gorro'||a.h==='chupalla'?K:K}" stroke-width="${has('cejas')?3.4:bb?1.6:2.4}" fill="none" stroke-linecap="round"/>`;
   const my=ey+(bb?11:kid?12:14.5),lip=has('cian')?'#6f86c9':'#a4453f';
-  let boca=bien?`<path d="M52 ${my-1}Q60 ${my+8} 68 ${my-1}Q60 ${my+2} 52 ${my-1}Z" fill="#fff" stroke="${lip}" stroke-width="1.8" stroke-linejoin="round"/>`:has('droop')?`<path d="M52 ${my}Q60 ${my+1} 69 ${my+7}" stroke="${lip}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`:has('llanto')?`<path d="M53 ${my+5}Q60 ${my-4} 67 ${my+5}Q60 ${my+7} 53 ${my+5}Z" fill="#7c2f35"/>`:mal?`<path d="M53.5 ${my+3}Q60 ${my-2.4} 66.5 ${my+3}" stroke="${lip}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`:`<path d="M54 ${my+.6}Q60 ${my+3} 66 ${my+.6}" stroke="${lip}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  let boca=bien?`<path d="M52 ${my-1}Q60 ${my+8} 68 ${my-1}Q60 ${my+2} 52 ${my-1}Z" fill="#fff" stroke="${lip}" stroke-width="1.8" stroke-linejoin="round"/>`:has('droop')?`<path d="M48 ${my+10}Q56 ${my+1} 69 ${my-2}" stroke="${lip}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`:has('fruncidos')&&!bien?`<ellipse cx="59" cy="${my+1}" rx="3.400" ry="4" fill="#5b2030" stroke="${lip}" stroke-width="2.200"/>`:has('tosw')&&!bien?`<path d="M53 ${my}Q60 ${my-6} 67 ${my}Q68 ${my+9} 60 ${my+9.500}Q52 ${my+9} 53 ${my}Z" fill="#6d2430"/><path d="M55.500 ${my+6.500}Q60 ${my+3.500} 64.500 ${my+6.500}Q63 ${my+9} 60 ${my+9}Q57 ${my+9} 55.500 ${my+6.500}Z" fill="#ee8a8a"/>`:has('llanto')?`<path d="M53 ${my+5}Q60 ${my-4} 67 ${my+5}Q60 ${my+7} 53 ${my+5}Z" fill="#7c2f35"/>`:mal?`<path d="M53.5 ${my+3}Q60 ${my-2.4} 66.5 ${my+3}" stroke="${lip}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`:`<path d="M54 ${my+.6}Q60 ${my+3} 66 ${my+.6}" stroke="${lip}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
   if(has('seca')&&!bien)boca+=`<path d="M57 ${my}v3M61 ${my}v3" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>`;
   let ex2='';
   if(a.e==='v')ex2+=`<path d="M${60-ex-6} ${ey+6}q3 2.4 6.4 1.6M${60+ex+6} ${ey+6}q-3 2.4-6.4 1.6M${51} ${my-5}q-3 3-2.4 7M69 ${my-5}q3 3 2.4 7" stroke="${S[1]}" stroke-width="1.7" fill="none" stroke-linecap="round"/>`;
   if(has('ojeras'))ex2+=`<path d="M${60-ex-4} ${ey+5}q4 3 8 .4M${60+ex-4} ${ey+5.4}q4 2.6 8-.4" stroke="#7b5a86" stroke-opacity=".55" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
-  if(has('parpados'))ex2+=[-1,1].map(d=>`<ellipse cx="${60+d*ex}" cy="${ey-3.6}" rx="6.6" ry="3.6" fill="${S[0]}" stroke="${S[1]}" stroke-width="1.2"/><ellipse cx="${60+d*ex}" cy="${ey+4.4}" rx="6.2" ry="2.8" fill="${S[0]}" stroke="${S[1]}" stroke-width="1.2"/>`).join('');
+  if(has('parpados'))ex2+=[-1,1].map(d=>`<ellipse cx="${60+d*ex}" cy="${ey-3}" rx="8" ry="4.300" fill="${S[0]}" stroke="${S[2]}" stroke-width="1.300"/><path d="M${60+d*ex-5} ${ey-5}q5-2.600 9 0" stroke="#fff" stroke-opacity=".5" stroke-width="1.500" fill="none" stroke-linecap="round"/><ellipse cx="${60+d*ex}" cy="${ey+5.200}" rx="7.800" ry="3.900" fill="${S[0]}" stroke="${S[2]}" stroke-width="1.300"/>`).join('');
   const rub=has('fiebre')?'#ef5a4e':bien?'#f08c7a':bb||kid?'#ef9b86':null;if(rub)ex2+=[-1,1].map(d=>`<ellipse cx="${60+d*(ex+5)}" cy="${ey+8}" rx="5" ry="3.4" fill="${rub}" fill-opacity="${has('fiebre')?.6:.4}"/>`).join('');
+  const bl=(x,y,q)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="#ffd9b8" stroke="#c9553c" stroke-width=".8"/><circle cx="${x-q*.3}" cy="${y-q*.35}" r="${q*.32}" fill="#fff"/>`,cara=h=>`<g clip-path="url(#${id})">${h}</g>`;
+  if(has('rojo')&&!bien)ex2+=cara(`<ellipse cx="60" cy="${cy+4}" rx="${rx}" ry="${ry}" fill="#e8432f" fill-opacity=".26"/>`);
+  if(has('nausea'))ex2+=[-1,1].map(d=>`<ellipse cx="${60+d*(ex+5)}" cy="${ey+8}" rx="6.500" ry="4.600" fill="#8fbf3f" fill-opacity=".55"/>`).join('');
+  if(has('ojohundido'))ex2+=[-1,1].map(d=>`<ellipse cx="${60+d*ex}" cy="${ey+.6}" rx="7.400" ry="6.200" fill="#6d4d70" fill-opacity=".36"/><path d="M${60+d*ex-5} ${ey+6}q5 3.400 10 0" stroke="#6d4d70" stroke-opacity=".7" stroke-width="1.600" fill="none" stroke-linecap="round"/>`).join('');
+  if(has('xantel'))ex2+=[-1,1].map(d=>`<path d="M${60+d*(ex-6)} ${ey-4.500}q${d*4.500}-3.600 ${d*9} -.4q${-d*3} 3.200-${0} 0q${-d*5} 1.200 ${-d*9} .4Z" fill="#ffd24d" stroke="#d99a1c" stroke-width=".9"/><ellipse cx="${60+d*(ex-4.500)}" cy="${ey+4.800}" rx="4" ry="2.300" fill="#ffd24d" stroke="#d99a1c" stroke-width=".9"/>`).join('');
+  if(has('flaco'))ex2+=[-1,1].map(d=>`<path d="M${60+d*(rx-2)} ${ey+4}Q${60+d*(rx-11)} ${ey+11} ${60+d*(rx-9)} ${ey+21}Q${60+d*(rx-2)} ${ey+16} ${60+d*(rx-2)} ${ey+4}Z" fill="${S[2]}" fill-opacity=".8"/>`).join('');
+  if(has('hinchado')||has('edema'))ex2+=[-1,1].map(d=>`<path d="M${60+d*(rx-15)} ${ey+16}Q${60+d*(rx-2)} ${ey+18} ${60+d*(rx-3)} ${ey+4}" stroke="${S[1]}" stroke-width="2" fill="none" stroke-linecap="round"/>`).join('');
+  if(has('papada'))ex2+=`<path d="M46 ${cy+ry-6}Q60 ${cy+ry+3} 74 ${cy+ry-6}" stroke="${S[2]}" stroke-width="2.200" fill="none" stroke-linecap="round"/>`;
+  if(has('moteada'))ex2+=cara([[44,46,7,4],[72,40,8,4.500],[79,62,5,6],[41,66,5,6],[60,38,5,3],[66,76,8,3.500]].map(q=>`<ellipse cx="${q[0]}" cy="${q[1]}" rx="${q[2]}" ry="${q[3]}" fill="#7a5aa0" fill-opacity=".34"/>`).join(''));
+  if(has('petequias'))ex2+=[[42,58],[46,65],[41,66],[50,70],[76,58],[79,65],[73,68],[69,72],[56,42],[66,40],[50,46],[72,46]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="1.300" fill="#c01f2e"/>`).join('');
+  if(has('purpura'))ex2+=[[40,60,3],[45,67,2],[79,58,3.200],[75,66,2.200],[70,44,2.600],[50,45,2]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]}" fill="#6a1f6e" fill-opacity=".85"/>`).join('');
+  if(has('aranas'))ex2+=[[43,60],[77,64],[70,38]].map(q=>`<g transform="translate(${q[0]} ${q[1]})"><path d="M0 0L4 0M0 0L-4 .6M0 0L2-3.600M0 0L-2-3.400M0 0L2.200 3.400M0 0L-2 3.500" stroke="#d3202f" stroke-width="1" stroke-linecap="round"/><circle r="1.500" fill="#d3202f"/></g>`).join('');
+  if(has('moreton'))ex2+=`<ellipse cx="${60-ex}" cy="${ey+1}" rx="8.600" ry="7.400" fill="#5b3a8c" fill-opacity=".6"/><ellipse cx="${60-ex-1}" cy="${ey+4.500}" rx="6" ry="3.200" fill="#8c2f5f" fill-opacity=".55"/>`;
+  if(has('quemado'))ex2+=cara(`<path d="M${Rr+4} ${T-2}L62 ${T-2}Q60 ${T+9} 67 ${T+11}Q63 ${cy-9} 69 ${cy-6}Q66 ${cy+3} 73 ${cy+3}Q68 ${cy+11} 74 ${cy+14}Q70 ${cy+22} 77 ${cy+30}H${Rr+4}Z" fill="#8a2a20"/><path d="M${Rr+4} ${T-2}L66 ${T-2}Q65 ${T+7} 71 ${T+10}Q67 ${cy-9} 73 ${cy-6}Q70 ${cy+2} 77 ${cy+3}Q72 ${cy+10} 78 ${cy+14}Q75 ${cy+20} 81 ${cy+26}H${Rr+4}Z" fill="#e5503a"/><path d="M${Rr+4} ${cy-14}Q76 ${cy-12} 78 ${cy-6}Q75 ${cy+4} 81 ${cy+5}Q79 ${cy+11} ${Rr+4} ${cy+14}Z" fill="#ff9a7a"/><path d="M${L-3} ${cy+3}Q${L+9} ${cy+2} ${L+9} ${cy+10}Q${L+15} ${cy+13} ${L+9} ${cy+18}Q${L+8} ${cy+25} ${L-3} ${cy+22}Z" fill="#8a2a20"/><path d="M${L-3} ${cy+6}Q${L+6} ${cy+5} ${L+6} ${cy+11}Q${L+11} ${cy+13} ${L+6} ${cy+17}Q${L+5} ${cy+21} ${L-3} ${cy+19}Z" fill="#e5503a"/>`)+bl(75,cy+9,2.700)+bl(80,cy+15,1.900)+bl(73,cy-10,2.200)+bl(L+5,cy+13,2.100);
   if(has('barba'))ex2+=`<path d="M${L+1} ${cy+4}C${L+3} ${cy+ry+6} ${Rr-3} ${cy+ry+6} ${Rr-1} ${cy+4}C${Rr-5} ${cy+13} 70 ${my-6} 60 ${my-5}C50 ${my-6} ${L+5} ${cy+13} ${L+1} ${cy+4}Z" fill="${K}"/>`;
   const big=has('bigote')?`<path d="M60 ${my-5}C55 ${my-9} 47 ${my-5} 46 ${my-1}C51 ${my-1.6} 56 ${my-1} 60 ${my-2.6}C64 ${my-1} 69 ${my-1.6} 74 ${my-1}C73 ${my-5} 65 ${my-9} 60 ${my-5}Z" fill="${K}"/>`:'';
   let top='';
+  if(has('quemado')){front=front.replace(/^/,'')+`<path d="M${L-1} ${cy-6}l3-5 2 4 3-7 2 5 3-8 3 6 4-8 3 7 4-7 4 8 4-6 3 7 4-5 2 7 3-3" stroke="#e8461c" stroke-width="1.800" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="50" cy="${T+3}" r="1.500" fill="#ffc531"/><circle cx="66" cy="${T-3}" r="1.500" fill="#ffc531"/><circle cx="76" cy="${T+5}" r="1.300" fill="#ffc531"/>`}
+  if(has('humo'))top+=`<g stroke="#6b6f80" stroke-opacity=".75" stroke-width="3" fill="none" stroke-linecap="round"><path d="M48 ${T-5}C44 ${T-10} 52 ${T-13} 47 ${T-19}"/><path d="M62 ${T-9}C58 ${T-14} 66 ${T-16} 62 ${T-21}"/><path d="M76 ${T-5}C72 ${T-10} 80 ${T-13} 76 ${T-19}"/></g>`;
+  if(has('vena'))top+=`<path d="M${Rr-5} ${cy-13}l-4 3.500 3 3-4 4" stroke="#b4232a" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${L+5} ${cy-13}l4 3.500-3 3 4 4" stroke="#b4232a" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(has('baba'))top+=`<path d="M51.500 ${my+9}q-2.600 5 0 7.500q2.600-2.500 0-7.500Z" fill="#8fd0f5"/>`;
+  if(has('espuma'))top+=[[53,2,2.600],[57,4,3],[61.500,3.500,2.600],[65,2,2.200],[59,7,2.200],[55,7,1.700]].map(q=>`<circle cx="${q[0]}" cy="${my+q[1]}" r="${q[2]}" fill="#fff" stroke="#b8cfe0" stroke-width=".7"/>`).join('');
+  if(has('moco'))top+=`<ellipse cx="60" cy="${ey+5}" rx="4.400" ry="3.200" fill="#ef6a5a" fill-opacity=".6"/><path d="M57 ${ey+6}q-2 5 0 7.500q2.400-1.500 1.400-7.300ZM62.500 ${ey+6}q2.300 3.500 .6 5.500q-2.400-1.200-1.700-5.300Z" fill="#a9d65c" stroke="#7fae37" stroke-width=".7"/>`;
+  if(has('fontanela'))top+=`<path d="M50 ${T+4}Q60 ${T-9} 70 ${T+4}Q60 ${T+9} 50 ${T+4}Z" fill="#ff9a8a" stroke="#d9483a" stroke-width="1.400"/><path d="M44 ${T-3}l-4-4M76 ${T-3}l4-4M60 ${T-10}v-5" stroke="#d9483a" stroke-width="2.200" stroke-linecap="round"/>`;
   if(has('lentes'))top+=`<g fill="#fff" fill-opacity=".22" stroke="#3b3550" stroke-width="2"><circle cx="${60-ex}" cy="${ey}" r="7"/><circle cx="${60+ex}" cy="${ey}" r="7"/><path d="M${60-ex+7} ${ey-1}Q60 ${ey-3.4} ${60+ex-7} ${ey-1}M${60-ex-7} ${ey-1}L${L+1} ${ey-3}M${60+ex+7} ${ey-1}L${Rr-1} ${ey-3}" fill="none"/></g>`;
   if(has('aros'))top+=`<circle cx="${L-1}" cy="${cy+10}" r="2.6" fill="#f0c04a"/><circle cx="${Rr+1}" cy="${cy+10}" r="2.6" fill="#f0c04a"/>`;
   if(has('sudor'))top+=[[L+4,cy-10,1],[Rr-3,cy-3,1.15],[Rr-9,T+9,.8]].map(([x,y,k])=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0-5C3-1 4 1 4 3A4 4 0 0 1-4 3C-4 1-3-1 0-5Z" fill="#7cc7f2" stroke="#fff" stroke-width=".8"/>`).join('');
@@ -92,20 +114,59 @@ function cabeza(a,m){
   if(has('rasp'))top+=`<path d="M70 ${cy-14}l7 5M69 ${cy-10}l6 4M72 ${cy-17}l6 5" stroke="#c23b34" stroke-width="1.8" stroke-linecap="round"/>`;
   if(has('venda'))top+=`<path d="M${L-1} ${cy-12}Q60 ${T+4} ${Rr+1} ${cy-16}V${cy-7}Q60 ${T+14} ${L-1} ${cy-3}Z" fill="#fdfcf8" stroke="#d9d4c8" stroke-width="1"/><circle cx="74" cy="${T+13}" r="4" fill="#d64b43" fill-opacity=".8"/>`;
   if(has('naricera'))top+=`<path d="M${L} ${cy+2}C${L+6} ${my-4} 52 ${my-7} 57 ${my-7}M${Rr} ${cy+2}C${Rr-6} ${my-4} 68 ${my-7} 63 ${my-7}M57 ${my-7}v-3M63 ${my-7}v-3M57 ${my-7}h6" stroke="#58b7d8" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
-  if(has('mascara'))top+=`<path d="M${L+1} ${cy+1}L48 ${ey+7}M${Rr-1} ${cy+1}L72 ${ey+7}" stroke="#58b7d8" stroke-width="2"/><path d="M60 ${ey+1}C68 ${ey+3} 75 ${my-2} 74 ${my+5}C73 ${my+11} 47 ${my+11} 46 ${my+5}C45 ${my-2} 52 ${ey+3} 60 ${ey+1}Z" fill="#bfe9f7" fill-opacity=".8" stroke="#58b7d8" stroke-width="2"/><rect x="54" y="${my+8}" width="12" height="7" rx="2" fill="#58b7d8"/>`;
+  if(has('mascara'))top+=`<path d="M${L+1} ${cy+1}L48 ${ey+7}M${Rr-1} ${cy+1}L72 ${ey+7}" stroke="#58b7d8" stroke-width="2"/><path d="M60 ${ey+1}C68 ${ey+3} 75 ${my-2} 74 ${my+5}C73 ${my+11} 47 ${my+11} 46 ${my+5}C45 ${my-2} 52 ${ey+3} 60 ${ey+1}Z" fill="${has('espumarosa')?'#ffd0d6':'#bfe9f7'}" fill-opacity=".85" stroke="#58b7d8" stroke-width="2"/>${has('espumarosa')?[[54,3,2.600],[59,5,3],[65,3,2.600],[61,0,2],[56,-1,1.800]].map(q=>`<circle cx="${q[0]}" cy="${my+q[1]}" r="${q[2]}" fill="#ff8fa0" stroke="#fff" stroke-width=".8"/>`).join(''):''}<rect x="54" y="${my+8}" width="12" height="7" rx="2" fill="#58b7d8"/>`;
+  if(has('sangre'))top+=`<path d="M47 ${cy-17}l8 4" stroke="#8a1220" stroke-width="3" stroke-linecap="round"/><path d="M50 ${cy-15}q-2.600 7-.6 11q3-2 1.800-10Z" fill="#c8202e"/><g transform="rotate(24 76 ${ey+10})"><rect x="69" y="${ey+7}" width="14" height="6" rx="3" fill="#f7d2a4" stroke="#d3a163" stroke-width=".8"/><rect x="73.500" y="${ey+7.300}" width="5" height="5.400" fill="#fff1dc"/></g>`;
+  if(has('compresa'))top+=`<path d="M${L+4} ${cy-17}Q60 ${T-1} ${Rr-4} ${cy-17}V${cy-7}Q60 ${T+12} ${L+4} ${cy-7}Z" fill="#9ad5ff" stroke="#5aa9de" stroke-width="1.300"/><path d="M${L+10} ${cy-13}Q60 ${T+5} ${Rr-10} ${cy-13}" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(has('turbante'))top+=`<path d="M${L-3} ${cy-3}C${L-6} ${T-12} ${Rr+6} ${T-12} ${Rr+3} ${cy-3}Q60 ${T+13} ${L-3} ${cy-3}Z" fill="#fdfcf8" stroke="#d3cdbf" stroke-width="1.300"/><path d="M${L} ${cy-12}Q58 ${T+1} ${Rr-2} ${cy-19}M${L+4} ${cy-20}Q62 ${T-3} ${Rr+1} ${cy-10}M${L-2} ${cy-5}Q50 ${T+8} ${Rr-10} ${T}" stroke="#d3cdbf" stroke-width="1.500" fill="none"/><circle cx="73" cy="${T+6}" r="4.600" fill="#d64b43" fill-opacity=".8"/>`;
+  if(has('tubo'))top+=`<path d="M46 ${my-4}L74 ${my-4}" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M60 ${my+1}C58 ${my+13} 40 ${my+8} 30 ${my+19}C22 ${my+28} 12 ${my+24} 4 ${my+30}" stroke="#58b7d8" stroke-width="5.500" fill="none" stroke-linecap="round"/><path d="M60 ${my+1}C58 ${my+13} 40 ${my+8} 30 ${my+19}C22 ${my+28} 12 ${my+24} 4 ${my+30}" stroke="#d3f1fb" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="60" cy="${my}" r="4" fill="#58b7d8" stroke="#fff" stroke-width="1.300"/>`;
+  if(has('termo'))top+=`<path d="M58 ${my+1}L33 ${my+10}" stroke="#7a86ad" stroke-width="7" stroke-linecap="round"/><path d="M58 ${my+1}L33 ${my+10}" stroke="#fff" stroke-width="4.600" stroke-linecap="round"/><path d="M57 ${my+1.400}L42 ${my+6.800}" stroke="#e5353f" stroke-width="2.600" stroke-linecap="round"/>`;
+  if(has('aerocamara'))top+=`<path d="M48 ${ey+8}C54 ${ey+4} 66 ${ey+4} 72 ${ey+8}C73 ${my+8} 47 ${my+8} 48 ${ey+8}Z" fill="#cfeefb" fill-opacity=".85" stroke="#4aa8d8" stroke-width="1.800"/><g transform="rotate(20 60 ${my})"><rect x="16" y="${my-5}" width="42" height="15" rx="6" fill="#dff4ff" fill-opacity=".92" stroke="#4aa8d8" stroke-width="1.800"/><path d="M10 ${my-12}h9v20h-9z" fill="#2f8fdb"/><rect x="11" y="${my-17}" width="7" height="8" rx="1.500" fill="#dfe6f7" stroke="#aab6d3"/></g>`;
+  if(has('tosw'))top+=`<g stroke="#e8461c" stroke-width="2.600" fill="none" stroke-linecap="round"><path d="M34 ${my-4}q-5 6 0 12"/><path d="M27 ${my-8}q-8 10 0 20"/></g>`;
+  if(has('fruncidos'))top+=`<g stroke="#8fb6cc" stroke-width="2.400" fill="none" stroke-linecap="round"><path d="M51 ${my+1}H41M50 ${my+5}L42 ${my+8}M50 ${my-3}L42 ${my-6}"/></g>`;
+  if(has('aliento'))top+=`<g fill="none" stroke="#6fbf3c" stroke-width="2.800" stroke-linecap="round"><path d="M50 ${my+2}C44 ${my-3} 42 ${my+7} 35 ${my+2}C30 ${my-2} 27 ${my+5} 21 ${my+1}"/><path d="M50 ${my+7}C45 ${my+5} 42 ${my+13} 36 ${my+9}C32 ${my+6} 29 ${my+12} 25 ${my+9}"/></g>`;
+  if(has('temblor'))top+=`<g stroke="#e8461c" stroke-width="2.800" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M${L-9} ${cy-16}l-5 5 5 5-5 5 5 5"/><path d="M${Rr+9} ${cy-16}l5 5-5 5 5 5-5 5"/></g>`;
+  if(has('estrellas'))top+=[[34,T-2,1],[60,T-9,1.200],[87,T,1]].map(q=>`<path transform="translate(${q[0]} ${q[1]}) scale(${q[2]})" d="M0-5L1.500-1.500 5-1 2.300 1.500 3 5 0 3.200-3 5-2.300 1.500-5-1-1.500-1.500Z" fill="#ffc531" stroke="#d99a1c" stroke-width=".7"/>`).join('');
   const collar=has('collar')?`<path d="M40 ${cy+ry-6}Q60 ${cy+ry+8} 80 ${cy+ry-6}V${cy+ry+9}Q60 ${cy+ry+20} 40 ${cy+ry+9}Z" fill="#f7f4ea" stroke="#cfc8b6" stroke-width="1.6"/><rect x="54" y="${cy+ry+3}" width="12" height="7" rx="3" fill="#e8461c"/>`:'';
   const nariz=bb?`<path d="M58.4 ${ey+5}q1.6 1.6 3.2 0" stroke="${S[2]}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`:`<path d="M60 ${ey+1}q3.4 5 1.6 ${kid?5.6:7.4}q-2.4 1.4-4.2 0" stroke="${S[2]}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  return{S,back,cy,ry,collar,svg:`<defs><clipPath id="${id}"><ellipse cx="60" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath></defs>
+  return{S,X,back,cy,ry,collar,svg:`<defs><clipPath id="${id}"><ellipse cx="60" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath></defs>
   ${[-1,1].map(d=>`<ellipse cx="${60+d*(rx+.5)}" cy="${cy+3}" rx="4.6" ry="6.4" fill="${d<0?S[0]:S[1]}"/>`).join('')}<ellipse cx="60" cy="${cy}" rx="${rx}" ry="${ry}" fill="${S[0]}"/><path clip-path="url(#${id})" d="M${Rr-7} ${T-4}C${Rr-1} ${cy} ${Rr-8} ${cy+ry-4} 54 ${cy+ry+3}H${Rr+8}V${T-4}Z" fill="${S[1]}" fill-opacity=".62"/>
   ${ex2}${nariz}${boca}${big}${eye(60-ex,-1)}${eye(60+ex,1)}${front}${brow(60-ex,1)}${brow(60+ex,-1)}${top}`}
+}
+/* lo que se ve en el busto: manos, vendas, tubos y equipos, siempre a la izquierda para no tapar el ícono */
+function busto(X,S,a,ty,cy,ry){
+  const has=k=>X.includes(k),sk=S[0],sd=S[2],mano=(x,y,g=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${g}) scale(${e})"><path d="M-7 5C-9-3-6-8-1-8C4-8 8-5 8 1C8 6 5 9 0 9C-4 9-6.500 8-7 5Z" fill="${sk}"/><path d="M-3-7.500V-1M1-8V-1.500M5-6V-1" stroke="${sd}" stroke-width="1.200" stroke-linecap="round"/></g>`,rayos=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})" stroke="#e5353f" stroke-width="2.800" stroke-linecap="round"><path d="M0-14V-19M-12-8L-16-12M12-8L16-12M-14 3H-19"/></g>`;
+  let q='';
+  if(has('cuellosc'))q+=`<path d="M50 ${ty-3}Q60 ${ty+3} 70 ${ty-3}V${ty+4}Q60 ${ty+12} 50 ${ty+4}Z" fill="#4a2f28" fill-opacity=".55"/><path d="M51 ${ty+1}Q60 ${ty+7} 69 ${ty+1}" stroke="#3a231d" stroke-opacity=".6" stroke-width="1.300" fill="none"/>`;
+  if(has('yugular'))q+=`<path d="M54.500 ${ty-8}C52 ${ty-3} 56.500 ${ty} 54 ${ty+6}" stroke="#3f6fd0" stroke-width="3.600" fill="none" stroke-linecap="round"/><path d="M54.500 ${ty-8}C52 ${ty-3} 56.500 ${ty} 54 ${ty+6}" stroke="#8fb3f5" stroke-width="1.200" fill="none" stroke-linecap="round"/>`;
+  if(has('manguito'))q+=`<path d="M15 107L42 98L47 113L22 122Z" fill="#2b3566"/><path d="M20 111.500L45 103.500" stroke="#7f8fd0" stroke-width="2.200"/><path d="M44 101C50 90 58 104 55 113" stroke="#2b3566" stroke-width="2.600" fill="none"/><circle cx="55" cy="112" r="6.500" fill="#fff" stroke="#2b3566" stroke-width="2.200"/><path d="M55 112L58 108.500" stroke="#e5353f" stroke-width="1.800" stroke-linecap="round"/>`;
+  if(has('vaso'))q+=`<path d="M20 124L27 105L42 108L38 124Z" fill="${a.r}"/><path d="M24 80H45L42 106H27Z" fill="#e6f6ff" fill-opacity=".95" stroke="#7fb6d8" stroke-width="1.800" stroke-linejoin="round"/><path d="M25.200 88H43.900L42 105H27Z" fill="#59b5ea"/><path d="M29 82L27.800 76" stroke="#fff" stroke-width="0"/>${mano(33,102,8,1.050)}`;
+  if(has('muleta'))q+=`<path d="M17 92L25 124M39 92L31 124M21 108H35" stroke="#a8713c" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="11" y="84" width="34" height="9.500" rx="4.700" fill="#6b4a2c"/><path d="M15 87H41" stroke="#94683f" stroke-width="2" stroke-linecap="round"/>${mano(28,107,0,.95)}`;
+  if(has('manopecho'))q+=`${rayos(48,104,1.050)}<path d="M8 124C12 110 26 104 40 103L45 116C34 116 28 118 24 126Z" fill="${a.r}"/><path d="M8 124C12 110 26 104 40 103L45 116C34 116 28 118 24 126Z" fill="#000" fill-opacity=".12"/>${mano(49,109,80,1.150)}`;
+  if(has('manocabeza'))q+=[-1,1].map(d=>`<path d="M${60+d*48} 124C${60+d*50} 100 ${60+d*46} 80 ${60+d*35} 62L${60+d*26} 68C${60+d*34} 84 ${60+d*36} 102 ${60+d*32} 124Z" fill="${d<0?a.r:a.r}"/>${d>0?`<path d="M108 124C110 100 106 80 95 62L86 68C94 84 96 102 92 124Z" fill="#000" fill-opacity=".13"/>`:''}<g transform="translate(${60+d*28} 52) scale(${d} 1)">${mano(0,0,-22,1.150)}</g>`).join('')+`<g stroke="#e5353f" stroke-width="3" stroke-linecap="round"><path d="M22 34L15 29M29 22L24 15M98 34L105 29M91 22L96 15"/></g>`;
+  if(has('electrodos'))q+=`<path d="M34 104C28 112 34 118 30 126M50 108C46 114 42 116 38 126M44 98C38 104 40 112 34 126" stroke="#3b4a86" stroke-width="1.800" fill="none"/>${[[34,103,'#e5353f'],[51,107,'#ffc531'],[45,96,'#2f9e5b']].map(k=>`<circle cx="${k[0]}" cy="${k[1]}" r="5.400" fill="#fff" stroke="#c4cad9" stroke-width="1.200"/><circle cx="${k[0]}" cy="${k[1]}" r="2.300" fill="${k[2]}"/>`).join('')}`;
+  if(has('pierna'))q+=`<rect x="2" y="110" width="60" height="18" rx="8" fill="#fff" stroke="#cfd6e6" stroke-width="1.200"/><path d="M66 124C62 108 46 99 24 100C12 100 10 113 22 115C38 116 48 118 52 126Z" fill="#e8604c"/><path d="M58 118C48 108 36 106 22 107" stroke="#7a1f3a" stroke-width="2.400" fill="none" stroke-linecap="round"/><path d="M25 100C20 100 17 97 16 90C15 84 8 84 7.500 90C7 98 8 112 18 115C24 116 28 112 27 106Z" fill="#e8604c"/><path d="M16 90C15 84 8 84 7.500 90L8 96Q12 98 16.800 95Z" fill="${sk}"/><g stroke="#e5353f" stroke-width="2.600" stroke-linecap="round"><path d="M31 94L29 88M40 95L40 89M49 98L52 92.500"/></g>`;
+  if(has('manoabd'))q+=`${rayos(44,113,.95)}<path d="M4 124C6 112 20 106 38 110L41 120C30 120 24 122 22 128Z" fill="${a.r}"/><path d="M4 124C6 112 20 106 38 110L41 120C30 120 24 122 22 128Z" fill="#000" fill-opacity=".14"/>${mano(45,115,84,1.150)}`;
+  if(has('faja'))q+=`<path d="M22 122Q60 104 98 122" stroke="#ff6b3d" stroke-opacity=".7" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="9 7"/>`;
+  if(has('estoma'))q+=`<path d="M22 100H48V114C48 126 22 126 22 114Z" fill="#efdcc0" stroke="#c2a77e" stroke-width="1.800"/><circle cx="35" cy="107" r="6" fill="#d8323c"/><circle cx="35" cy="107" r="2.400" fill="#8c1420"/>`;
+  if(has('bolsaorina'))q+=`<path d="M46 124C48 104 34 106 32 98" stroke="#d9b64a" stroke-width="3" fill="none"/><path d="M14 74H40V98C40 106 14 106 14 98Z" fill="#fdfbef" stroke="#b9bfae" stroke-width="1.800"/><path d="M15 84H39V98C39 105 15 105 15 98Z" fill="#f4c430"/><path d="M17 79H23M17 90H23M17 96H23" stroke="#6b6b50" stroke-width="1.500" stroke-linecap="round"/><path d="M27 74V68" stroke="#8a93ad" stroke-width="3" stroke-linecap="round"/>`;
+  if(has('dialisis'))q+=`<rect x="37" y="${ty+2}" width="15" height="13" rx="3" fill="#fff" stroke="#d5d9e2" stroke-width="1.300" transform="rotate(-14 44 ${ty+8})"/><path d="M43 ${ty+10}C38 ${ty+18} 30 ${ty+16} 27 ${ty+27}" stroke="#d8232f" stroke-width="4.200" fill="none" stroke-linecap="round"/><path d="M47 ${ty+11}C45 ${ty+20} 40 ${ty+20} 38 ${ty+30}" stroke="#2f6fd0" stroke-width="4.200" fill="none" stroke-linecap="round"/><path d="M27 ${ty+25}l-1 6M38 ${ty+28}l0 5" stroke="#fff" stroke-width="2"/>`;
+  if(has('andador'))q+=`<path d="M14 126L19 88H51L56 126M17 106H53" stroke="#7f8bab" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 126L19 88H51" stroke="#c3cbe0" stroke-width="1.600" fill="none"/><rect x="21" y="84" width="28" height="8" rx="4" fill="#3b4468"/>${mano(35,88,4,1.150)}`;
+  if(has('vendabrazo'))q+=`<path d="M18 124C18 106 26 95 42 91L47 100C40 106 40 116 40 126Z" fill="#8a2a20"/><path d="M22 124C22 109 29 99 41 95L44 101C38 107 37 116 37 126Z" fill="#e5503a"/><path d="M26 118C27 109 31 103 38 100" stroke="#ff9a7a" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#ffd9b8" stroke="#c9553c" stroke-width=".9"><circle cx="32" cy="106" r="2.700"/><circle cx="37" cy="101" r="1.900"/><circle cx="28" cy="114" r="2.100"/></g><path d="M14 117L42 111L42 126H14Z" fill="#fdfcf8" stroke="#d3cdbf" stroke-width="1.200"/><path d="M15 122L42 116" stroke="#d3cdbf" stroke-width="1.300"/><path d="M44 91L49 95L46 98L51 101L47 104" stroke="#2a2030" stroke-width="2.400" fill="none" stroke-linejoin="round"/>`;
+  if(has('quemcuerpo'))q+=`<path d="M29 124C27 106 34 93 50 ${ty+1}Q60 ${ty+10} 70 ${ty+1}Q72 100 64 104Q68 112 58 114Q56 122 48 124Z" fill="#8a2a20"/><path d="M33 124C31 108 37 96 51 ${ty+4}Q60 ${ty+13} 67 ${ty+5}Q67 99 60 102Q63 109 54 111Q52 120 45 124Z" fill="#e5503a"/><path d="M39 118C38 106 44 97 54 ${ty+10}Q60 ${ty+13} 59 98Q52 104 50 112Q46 118 39 118Z" fill="#ff9a7a"/><g fill="#ffd9b8" stroke="#c9553c" stroke-width=".9"><circle cx="46" cy="104" r="3.200"/><circle cx="53" cy="99" r="2.300"/><circle cx="41" cy="112" r="2.400"/><circle cx="50" cy="109" r="1.700"/></g>`;
+  if(has('petequias'))q+=[[54,ty],[64,ty+1],[58,ty+5]].map(k=>`<circle cx="${k[0]}" cy="${k[1]}" r="1.300" fill="#c01f2e"/>`).join('');
+  if(has('aranas'))q+=`<g transform="translate(56 ${ty+3})"><path d="M0 0L4 0M0 0L-4 .6M0 0L2-3.600M0 0L-2-3.400M0 0L2.200 3.400M0 0L-2 3.500" stroke="#d3202f" stroke-width="1"/><circle r="1.500" fill="#d3202f"/></g>`;
+  if(has('bufanda'))q+=`<path d="M42 ${ty-5}Q60 ${ty+7} 78 ${ty-5}V${ty+5}Q60 ${ty+17} 42 ${ty+5}Z" fill="#3f6fd0"/><path d="M46 ${ty+6}L42 ${ty+26}H53L55 ${ty+9}Z" fill="#2f57a8"/><path d="M47 ${ty-1}l1 9M56 ${ty+2}l0 9M65 ${ty+2}l-1 9" stroke="#8fb3f5" stroke-width="2"/>`;
+  if(has('feto'))q+=`<path d="M46 ${ty+2}C40 ${ty+14} 44 ${ty+24} 50 ${ty+26}M74 ${ty+2}C80 ${ty+16} 72 ${ty+24} 62 ${ty+25}" stroke="#2b3566" stroke-width="3.400" fill="none" stroke-linecap="round"/><circle cx="52" cy="${ty+27}" r="6" fill="#dfe6f7" stroke="#2b3566" stroke-width="2.400"/>`;
+  if(has('sensor'))q+=`<circle cx="38" cy="${ty+11}" r="0" fill="#fff"/>`;
+  return q;
 }
 function avatar(id,o){
   o=o||{};const a=P[id]||P.hta,c=cabeza(a,o.m||'reg'),k='v'+(++N),bb=a.e==='b',kid=a.e==='n',ny=c.cy+c.ry-7,w=bb?28:kid?30:a.x&&a.x.includes('ancha')?46:40,ty=bb?86:kid?84:87,bata=o.bata;
   const R=bata?'#cfe3ee':a.r,l=60-w,r=60+w;
-  return `<svg class="av${o.c?' '+o.c:''}" viewBox="0 0 120 120" ${o.s?`width="${o.s}" height="${o.s}"`:''} aria-hidden="true"><defs><clipPath id="${k}"><circle cx="60" cy="60" r="60"/></clipPath><clipPath id="${k}b"><path d="M${l} 124C${l} ${ty+10} ${l+12} ${ty+2} 60 ${ty}C${r-12} ${ty+2} ${r} ${ty+10} ${r} 124Z"/></clipPath></defs><g clip-path="url(#${k})">${o.sf?'':`<circle cx="60" cy="60" r="60" fill="${o.f||a.f}"/><path d="M0 78Q60 60 120 84V120H0Z" fill="#fff" fill-opacity=".28"/>`}
+  return `<svg class="av${o.c?' '+o.c:''}" viewBox="0 0 120 120" ${o.s?`width="${o.s}" height="${o.s}"`:''} aria-hidden="true"><defs><clipPath id="${k}">${o.sc?'<path d="M-20-20H140V120H-20Z"/>':'<circle cx="60" cy="60" r="60"/>'}</clipPath><clipPath id="${k}b"><path d="M${l} 124C${l} ${ty+10} ${l+12} ${ty+2} 60 ${ty}C${r-12} ${ty+2} ${r} ${ty+10} ${r} 124Z"/></clipPath></defs><g clip-path="url(#${k})">${o.sf||o.sc?'':`<circle cx="60" cy="60" r="60" fill="${o.f||a.f}"/><path d="M0 78Q60 60 120 84V120H0Z" fill="#fff" fill-opacity=".28"/>`}
   ${c.back}<g clip-path="url(#${k}b)"><rect x="0" y="80" width="120" height="44" fill="${R}"/><path d="M78 80H124V124H70Q84 104 78 80Z" fill="#000" fill-opacity=".13"/>${bata?'<g fill="#8fb6cc"><circle cx="36" cy="108" r="1.8"/><circle cx="48" cy="115" r="1.8"/><circle cx="74" cy="110" r="1.8"/><circle cx="86" cy="116" r="1.8"/><circle cx="62" cy="117" r="1.8"/></g>':''}</g>
   <path d="M51 ${ny}H69V${ty+4}Q60 ${ty+13} 51 ${ty+4}Z" fill="${c.S[1]}"/><path d="M47 ${ty+1}Q60 ${ty+17} 73 ${ty+1}" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="3"/>
-  ${(a.x||[]).includes('chal')?`<path d="M${l} 124C${l+2} 100 42 90 50 88L60 112L70 88C78 90 ${r-2} 100 ${r} 124H72L60 112L48 124Z" fill="#b5674f"/>`:''}${c.collar}${c.svg}</g></svg>`;
+  ${(a.x||[]).includes('chal')?`<path d="M${l} 124C${l+2} 100 42 90 50 88L60 112L70 88C78 90 ${r-2} 100 ${r} 124H72L60 112L48 124Z" fill="#b5674f"/>`:''}${c.X.includes('manocabeza')||c.X.includes('tubo')?'':busto(c.X,c.S,a,ty,c.cy,c.ry)}${c.collar}${c.svg}${c.X.includes('manocabeza')?busto(c.X,c.S,a,ty,c.cy,c.ry):''}</g>${o.i&&window.insignia?insignia(id,o.i):''}</svg>`;
 }
 /* cuerpo de frente para ubicar signos. o.pins:[[n,zona]] · o.zonas:true dibuja áreas tocables */
 const Z={cabeza:[[110,58]],cuello:[[110,103]],torax:[[110,143]],abdomen:[[110,196]],pelvis:[[110,240]],brazos:[[52,196],[168,196]],piernas:[[92,338],[128,338]],piel:[[158,140]]};
@@ -115,12 +176,31 @@ function cuerpo(id,o){
   const Li=(d,w,col)=>`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   const pin=([n,z],i,A)=>{const same=A.slice(0,i).filter(q=>q[1]===z).length,B=Z[z];let x,y,l='';if(z==='cabeza'){const d=same%2?1:-1,f=Math.floor(same/2);x=110+d*52;y=34+f*32;l=`<path d="M${x-d*12} ${y}L${110+d*24} ${y+(f?-4:8)}"/>`}else{const b=B[same%B.length],q=B.length>1?Math.floor(same/B.length):same,m=A.filter(q=>q[1]===z).length;x=b[0]+(B.length>1?0:m>1?(q%2?16:-16)*(m===3&&q===2?0:1):0);y=b[1]+(q>1?20:0)}return `<g class="pn" data-n="${n}">${l}<circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y+5}" text-anchor="middle">${n}</text></g>`};
   const area=o.zonas?`<g class="zs">${[['cabeza','M62 8H158V84H62Z'],['cuello','M74 85H146V115H74Z'],['torax','M76 116H144V168H76Z'],['abdomen','M74 169H146V220H74Z'],['pelvis','M70 221H150V266H70Z'],['brazos','M22 110H74V262H22ZM146 110H198V262H146Z'],['piernas','M58 268H162V424H58Z']].map(([z,d])=>`<path d="${d}" data-z="${z}" role="button" tabindex="0" aria-label="${ZN[z]}"/>`).join('')}</g>`:'';
+  const B=[],b=h=>B.push(h),bl=(x,y,q)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="#ffd9b8" stroke="#c9553c" stroke-width="1"/>`,L=o.m==='bien'?'':id,q1=(d,d2)=>`<path d="${d}" fill="#8a2a20"/><path d="${d2}" fill="#e5503a"/>`,man=(L2,col,op)=>L2.map(z=>`<ellipse cx="${z[0]}" cy="${z[1]}" rx="${z[2]}" ry="${z[3]}" fill="${col}" fill-opacity="${op}"/>`).join('');
+  if(L==='quemados')b(q1('M84 118Q100 126 112 118Q132 122 137 116Q142 150 138 182Q128 176 122 190Q112 180 104 194Q96 178 84 188Q80 150 84 118Z','M88 123Q100 131 112 124Q128 128 133 122Q137 150 133 175Q126 170 120 182Q112 173 104 185Q97 172 89 180Q85 150 88 123Z')+bl(100,146,5)+bl(118,156,4)+bl(108,168,3.500)+bl(124,138,3)+Li('M76 132L58 176L50 226',21,'#8a2a20')+Li('M76 134L59 176L51 224',14,'#f3ead9')+Li('M66 160L58 178',14,'#4a2420')+Li('M147 146L162 176L166 200',21,'#e5503a')+bl(158,172,3.500)+bl(163,188,2.800));
+  if(L==='p-quemaduras')b(q1('M84 118Q104 128 128 118Q136 138 124 150Q120 164 108 158Q94 170 86 156Q80 136 84 118Z','M88 123Q104 132 124 123Q130 138 120 146Q115 157 107 152Q95 162 90 152Q85 138 88 123Z')+bl(100,140,4.500)+bl(113,146,3.500)+bl(97,150,2.800)+`<ellipse cx="106" cy="196" rx="20" ry="12" fill="#ff9a86" fill-opacity=".7"/>`+Li('M76 132L58 176L54 206',21,'#e5503a')+bl(64,166,3.500)+bl(58,186,2.800));
+  if(L==='tvp')b(Li(`M125 262L129 ${pies-10}`,38,'#e8604c')+Li(`M122 280C132 310 120 340 130 ${pies-14}`,3.500,'#7a1f3a')+`<ellipse cx="129" cy="${pies}" rx="20" ry="11" fill="#e8604c"/>`);
+  if(L==='pie')b(`<path d="M76 ${pies-34}H108L109 ${pies+4}Q92 ${pies+16} 70 ${pies+7}Q66 ${pies-4} 78 ${pies-10}Z" fill="#fdfcf8" stroke="#d3cdbf" stroke-width="2"/><path d="M78 ${pies-24}L107 ${pies-30}M77 ${pies-12}L108 ${pies-18}M72 ${pies}L109 ${pies-7}" stroke="#d3cdbf" stroke-width="2"/><circle cx="80" cy="${pies+2}" r="6" fill="#d64b43" fill-opacity=".85"/>`);
+  if(['ic','renal','p-nefrotico','epa'].includes(L))b(Li(`M94 285L91 ${pies-10}`,36,S[0])+Li(`M126 285L129 ${pies-10}`,36,S[1])+[[88,pies-46],[132,pies-40],[90,pies-80]].map(z=>`<ellipse cx="${z[0]}" cy="${z[1]}" rx="6" ry="4" fill="${S[2]}" fill-opacity=".7"/>`).join(''));
+  if(L==='cirrosis')b(`<path d="M72 176Q58 216 74 250Q110 270 146 250Q162 216 148 176Q110 160 72 176Z" fill="${G}"/><path d="M130 170Q152 200 136 254Q146 250 148 246Q160 214 148 176Z" fill="${G2}"/><path d="M92 214Q110 206 128 214M96 232Q110 240 126 230" stroke="${G2}" stroke-width="2.500" fill="none"/>`);
+  if(L==='obesidad'||L==='pancreatitis')b(`<path d="M74 160Q56 210 72 262Q110 276 148 262Q164 210 146 160Q110 146 74 160Z" fill="${G}"/><path d="M130 156Q154 200 138 266L148 262Q164 210 146 160Z" fill="${G2}"/>`);
+  if(L==='colon')b(`<path d="M116 192H146V216C146 234 116 234 116 216Z" fill="#efdcc0" stroke="#c2a77e" stroke-width="2"/><circle cx="131" cy="203" r="8" fill="#d8323c"/><circle cx="131" cy="203" r="3.200" fill="#8c1420"/>`);
+  if(L==='hbp')b(`<ellipse cx="110" cy="236" rx="22" ry="17" fill="#f4c430" fill-opacity=".85" stroke="#d99a1c" stroke-width="2"/>`);
+  if(L==='politrauma')b(Li('M94 262L74 316',32,S[0])+Li(`M74 316L92 ${pies-8}`,28,S[0])+man([[78,308,15,13]],'#6b2f7a',.55)+`<path d="M66 300l16 12M70 294l14 10" stroke="#b0182a" stroke-width="3" stroke-linecap="round"/>`+man([[122,190,13,10],[96,150,9,8]],'#6b2f7a',.35)+man([[163,190,8,10]],'#6b2f7a',.5));
+  if(L==='cadera')b(`<rect x="76" y="268" width="36" height="${pies-250}" fill="#fff" fill-opacity="0"/>`);
+  if(L==='p-shu')b([[86,300],[97,312],[88,328],[95,345],[124,304],[133,318],[126,336],[132,352],[84,360],[127,366],[56,186],[60,200],[163,190],[168,206]].map(z=>`<circle cx="${z[0]}" cy="${z[1]}" r="2.600" fill="#c01f2e"/>`).join(''));
+  if(L==='p-meningitis')b([[88,300,6],[98,322,4],[86,346,5],[126,306,4],[133,330,6.500],[124,352,4],[56,190,4.500],[164,196,4.500]].map(z=>`<circle cx="${z[0]}" cy="${z[1]}" r="${z[2]}" fill="#6a1f6e" fill-opacity=".85"/>`).join(''));
+  if(L==='p-shock')b(man([[88,300,9,13],[98,334,7,11],[86,360,8,9],[126,304,8,12],[133,338,9,13],[126,364,7,9],[54,196,7,11],[166,198,7,11]],'#7a5aa0',.42));
+  if(L==='apendicitis'||L==='p-apendicitis')b(`<circle cx="94" cy="216" r="13" fill="#e5353f" fill-opacity=".5"/><circle cx="94" cy="216" r="6.500" fill="#e5353f"/>`);
+  if(L==='biliar')b(`<circle cx="92" cy="180" r="13" fill="#e5353f" fill-opacity=".5"/><circle cx="92" cy="180" r="6.500" fill="#e5353f"/>`);
+  if(L==='sca')b(`<circle cx="118" cy="146" r="16" fill="#e5353f" fill-opacity=".4"/><circle cx="118" cy="146" r="8" fill="#e5353f"/>`);
+  if(L==='pancreatitis')b(`<path d="M72 190Q110 178 148 190" stroke="#e5353f" stroke-opacity=".6" stroke-width="13" fill="none" stroke-linecap="round"/>`);
   return `<svg class="cpo" viewBox="14 0 192 ${pies+22}" role="img" aria-label="Cuerpo de frente"><ellipse cx="110" cy="${pies+10}" rx="62" ry="8" fill="currentColor" fill-opacity=".1"/>
-  ${Li(`M95 250L91 ${pies-8}`,28,S[0])}${Li(`M125 250L129 ${pies-8}`,28,S[1])}<ellipse cx="86" cy="${pies}" rx="17" ry="9" fill="${S[0]}"/><ellipse cx="134" cy="${pies}" rx="17" ry="9" fill="${S[1]}"/>
+  ${L==='cadera'?Li(`M95 250L80 ${pies-34}`,28,S[0]):Li(`M95 250L91 ${pies-8}`,28,S[0])}${Li(`M125 250L129 ${pies-8}`,28,S[1])}${L==='cadera'?`<ellipse cx="66" cy="${pies-24}" rx="19" ry="9" transform="rotate(14 66 ${pies-24})" fill="${S[0]}"/>`:`<ellipse cx="86" cy="${pies}" rx="17" ry="9" fill="${S[0]}"/>`}<ellipse cx="134" cy="${pies}" rx="17" ry="9" fill="${S[1]}"/>
   ${Li('M80 126L58 176L50 228',21,S[0])}${Li('M140 126L162 176L170 228',21,S[1])}<circle cx="49" cy="236" r="12" fill="${S[0]}"/><circle cx="171" cy="236" r="12" fill="${S[1]}"/>
   <path d="M100 66H120V112H100Z" fill="${S[1]}"/><path d="M80 112Q95 103 101 106Q110 118 119 106Q125 103 140 112C146 150 146 210 152 262Q110 274 68 262C74 210 74 150 80 112Z" fill="${G}"/><path d="M124 104Q133 106 140 112C146 150 146 210 152 262Q142 266 128 268C132 210 132 160 124 104Z" fill="${G2}" fill-opacity=".8"/>
   ${Li('M81 122L66 156',30,G)}${Li('M139 122L154 156',30,G2)}<g fill="#8fb6cc">${[[92,132],[106,150],[94,170],[112,186],[92,206],[108,224],[90,244],[122,140],[126,204]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="2.2"/>`).join('')}</g>
-  <g transform="translate(${110-60*k} ${kid?-2:6}) scale(${k})">${c.back}${c.svg}</g>${c.collar?`<path d="M88 90Q110 104 132 90V108Q110 122 88 108Z" fill="#f7f4ea" stroke="#cfc8b6" stroke-width="2"/>`:''}${area}${(o.pins||[]).map(pin).join('')}</svg>`;
+  <g transform="translate(${110-60*k} ${kid?-2:6}) scale(${k})">${c.back}${c.svg}</g>${c.collar?`<path d="M88 90Q110 104 132 90V108Q110 122 88 108Z" fill="#f7f4ea" stroke="#cfc8b6" stroke-width="2"/>`:''}${B.join('')}${area}${(o.pins||[]).map(pin).join('')}</svg>`;
 }
-window.PERS=P;window.avatar=avatar;window.cuerpo=cuerpo;window.ZONAS=ZN;
+const PE=P.enf;delete P.enf;Object.defineProperty(P,'enf',{value:PE,enumerable:false});window.PERS=P;window.avatar=avatar;window.cuerpo=cuerpo;window.ZONAS=ZN;
 })();
