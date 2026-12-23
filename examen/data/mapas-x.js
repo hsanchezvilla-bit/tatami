@@ -43,7 +43,7 @@ window.ADM={
 'Amoxicilina':'VO cada 8 h por 7 días','Ceftriaxona':'EV 1-2 g en 100 mL SF en 30 min, cada 24 h',
 'Salbutamol':'Inhalador con aerocámara 2-4 puff','Bromuro de ipratropio / tiotropio':'Inhalado con aerocámara o nebulizado',
 'Furosemida EV':'EV en bolo lento','Nitroglicerina EV':'BIC 50 mg en 250 mL SG 5 %, equipo sin PVC',
-'Metronidazol':'EV 500 mg en 30-60 min cada 8 h','Ketorolaco / diclofenaco':'EV diluido y lento',
+'Metronidazol':'EV 500 mg en 30-60 min cada 8 h','Ketorolaco / diclofenaco':'Ketorolaco EV lento; diclofenaco solo IM',
 'Hioscina (butilbromuro)':'EV lento','Espironolactona':'VO en la mañana, proporción 100:40 con furosemida',
 'Lactulosa':'VO, ajustar a 2-3 deposiciones blandas al día','Ringer lactato':'EV según metas de diuresis y hemodinamia',
 'Morfina / fentanilo':'EV titulado en dosis pequeñas','Omeprazol':'EV 40 mg en 100 mL SF en 20-30 min',

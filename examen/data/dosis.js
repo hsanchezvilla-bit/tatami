@@ -86,7 +86,7 @@ window.DOSIS={
 'Metronidazol':['500 mg EV o VO','Cada 8 h','CO','VO con comida. Sin alcohol hasta 48-72 h después de terminar.','Hormigueo en manos o pies, convulsión'],
 'Metamizol':['1 g EV lento','Cada 6-8 h','SOS','','Fiebre con dolor de garganta (agranulocitosis), PAS <90'],
 'apendicitis|Ondansetrón':['4-8 mg EV lento','Cada 8 h','SOS','','Palpitaciones o desmayo (QT largo)'],
-'Ketorolaco / diclofenaco':['Ketorolaco 30 mg EV, máx. 90 mg/día y 5 días (15 mg por dosis en ≥65 años). Diclofenaco 75 mg IM o EV','Ketorolaco cada 8 h; diclofenaco cada 12-24 h','SOS','VO siempre con comida.','Deposiciones negras, menos orina, crisis de asma'],
+'Ketorolaco / diclofenaco':['Ketorolaco 30 mg EV, máx. 90 mg/día y 5 días (15 mg por dosis en ≥65 años). Diclofenaco 75 mg solo IM','Ketorolaco cada 8 h; diclofenaco cada 12-24 h','SOS','VO siempre con comida.','Deposiciones negras, menos orina, crisis de asma'],
 'Hioscina (butilbromuro)':['20 mg EV lento','Cada 6-8 h','SOS','','No puede orinar, dolor ocular, taquicardia'],
 'Ceftriaxona + metronidazol':['Ceftriaxona 1-2 g + metronidazol 500 mg EV','Ceftriaxona cada 24 h; metronidazol cada 8 h','HF','','Anafilaxia, diarrea intensa'],
 'Lactulosa':['15-30 mL','Cada 8-12 h, ajustando a 2-3 deposiciones blandas','CQ','Repartida en el día, sola o con agua o jugo.','Más de 4 deposiciones líquidas al día, o ninguna con confusión'],

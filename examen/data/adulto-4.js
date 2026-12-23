@@ -19,7 +19,7 @@ sec:[
 fa:[
 {n:'Ceftriaxona',f:'Cefalosporina de 3ª generación',a:'Cubre gramnegativos.',r:'Alergia, diarrea.',c:'1-2 g en 100 mL SF en 30 min, c/24 h. No mezclar con soluciones con calcio.'},
 {n:'Metronidazol',f:'Nitroimidazol',a:'Cubre anaerobios.',r:'Sabor metálico, náuseas, efecto antabus con alcohol, neuropatía.',c:'500 mg EV en 30-60 min c/8 h; viene listo para infundir. No beber alcohol hasta 48-72 h después de terminar.'},
-{n:'Metamizol',f:'Analgésico no opioide (pirazolona)',a:'Analgésico y antipirético.',r:'Hipotensión si se pasa rápido, agranulocitosis (rara), alergia.',c:'1 g EV diluido en 100 mL de SF lento (≥15-20 min). Controlar PA.'},
+{n:'Metamizol',f:'Analgésico no opioide (pirazolona)',a:'Analgésico y antipirético.',r:'Hipotensión si se pasa rápido, agranulocitosis (rara), alergia.',c:'1 g EV diluido en 100 mL o más de SF, en 60 min según la guía del Hospital El Pino (2026); nunca en bolo. Controlar PA.'},
 {n:'Ondansetrón',f:'Antiemético (antagonista 5-HT3)',a:'Bloquea los receptores de serotonina.',r:'Cefalea, constipación, QT largo.',c:'4-8 mg EV lento.'}],
 val:`<ul><li>EVA, localización e irradiación del dolor; signos peritoneales.</li><li>CSV con T°; signos de sepsis.</li><li>Hidratación, vómitos, tránsito intestinal.</li><li>Postoperatorio: herida operatoria, drenajes, dolor, deambulación, tolerancia oral, diuresis.</li></ul>`,
 pae:[
@@ -57,7 +57,7 @@ sec:[
 ['Tratamiento',`<ul><li><b>Cólico biliar:</b> analgesia y antiespasmódicos; colecistectomía electiva.</li><li><b>Colecistitis:</b> régimen cero, hidratación, analgesia, antibiótico (moderada o grave) y <b>colecistectomía laparoscópica precoz</b>; si el riesgo quirúrgico es alto, colecistostomía percutánea.</li><li><b>Coledocolitiasis:</b> <b>CPRE</b> con papilotomía y extracción del cálculo, luego colecistectomía.</li><li><b>Colangitis:</b> antibiótico EV, reanimación y drenaje biliar urgente (CPRE).</li></ul>`]
 ],
 fa:[
-{n:'Ketorolaco / diclofenaco',f:'AINE',a:'Inhiben la COX: analgesia y antiinflamatorio.',r:'Gastritis y sangrado digestivo, daño renal.',c:'Ketorolaco EV diluido; evitar en ERC, adultos mayores, sangrado.'},
+{n:'Ketorolaco / diclofenaco',f:'AINE',a:'Inhiben la COX: analgesia y antiinflamatorio.',r:'Gastritis y sangrado digestivo, daño renal.',c:'Ketorolaco EV directo en más de 15 segundos o diluido; diclofenaco solo IM profundo. Evitar en ERC, adultos mayores y sangrado.'},
 {n:'Hioscina (butilbromuro)',f:'Antiespasmódico anticolinérgico',a:'Relaja el músculo liso.',r:'Sequedad de boca, taquicardia, retención urinaria.',c:'EV lento; precaución en glaucoma y HBP.'},
 {n:'Ceftriaxona + metronidazol',f:'Antibióticos',a:'Cobertura de bacterias entéricas y anaerobios.',r:'Alergia, diarrea; metronidazol con alcohol.',c:'Ver diluciones en otros temas.'}],
 val:`<ul><li>EVA, Murphy, características del dolor y su relación con las comidas.</li><li>Ictericia (piel y escleras), coluria, acolia, prurito.</li><li>T° y signos de sepsis (colangitis).</li><li>Estado nutricional y tolerancia oral.</li><li>Postoperatorio: herida, drenaje, dolor de hombro por el CO₂ (laparoscopía).</li></ul>`,
