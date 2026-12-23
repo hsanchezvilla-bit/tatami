@@ -124,7 +124,7 @@ csv:'Globo vesical palpable: retención urinaria aguda; EVA 9/10: dolor intenso;
 nec3:['1. Eliminar: retención','2. Evitar peligros: dolor y riesgo de caídas nocturnas','3. Dormir y descansar: nicturia'],
 inm:['Instalar sonda vesical con técnica aséptica','Registrar volumen evacuado','Analgesia según indicación'],
 dxr:'Retención urinaria R/C obstrucción de la salida vesical por crecimiento prostático y descongestionante M/P globo vesical, 10 horas sin orinar y EVA 9/10',
-dxk:'Riesgo de infección urinaria R/C sonda vesical permanente',
+dxk:'Riesgo de infección R/C sonda vesical permanente',
 obj:'Don Alberto logrará vaciamiento vesical y EVA ≤3 en 1 hora',
 cui:['Instalar sonda vesical con técnica aséptica según indicación','Mantener sistema cerrado y bolsa bajo el nivel de la vejiga','Administrar tamsulosina 0,4 mg VO en la noche (bloqueador α1; hipotensión ortostática)','Educar a evitar antigripales con descongestionantes','Prevención de caídas nocturnas y derivación a urología (GES 35)'],
 inf:'Que se informe hematuria, fiebre, sonda sin débito o dolor suprapúbico',

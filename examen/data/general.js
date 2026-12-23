@@ -49,7 +49,7 @@ farmacos:[
 ['Alteplasa (ACV)','0,9 mg/kg (máx. 90 mg): 10 % en bolo en 1 min + 90 % en 60 min','PA <185/110 antes y <180/105 después; NIHSS seriado'],
 ['Tenecteplasa','ACV 0,25 mg/kg (máx. 25 mg); IAM 30-50 mg según peso, bolo único','Reconstituir sin agitar; vigilar sangrado'],
 ['Fenitoína','20 mg/kg en SF (nunca SG), ≤50 mg/min (≤25 en adultos mayores), con filtro','Hipotensión, arritmias, flebitis; monitor'],
-['Levetiracetam','60 mg/kg (máx. 4.500 mg) en 100 mL SF en 10-15 min','Somnolencia, irritabilidad; ajustar en ERC'],
+['Levetiracetam','60 mg/kg (máx. 4.500 mg) en SF, a no más de 15 mg/mL (4.500 mg en 300 mL), en 15 min','Somnolencia, irritabilidad; ajustar en ERC'],
 ['Diazepam','0,15-0,2 mg/kg EV (máx. 10 mg), directo y lento, sin diluir','Depresión respiratoria: SatO₂ y ambú a mano'],
 ['Ceftriaxona','1-2 g en 100 mL SF en 30 min','No mezclar con soluciones con calcio'],
 ['Piperacilina-tazobactam','4,5 g en 100 mL SF en 30 min (o extendida en 4 h) c/6-8 h','Hipokalemia, alergia; ajuste renal'],

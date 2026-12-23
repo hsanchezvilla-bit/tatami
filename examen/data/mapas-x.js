@@ -39,7 +39,7 @@ window.ADM={
 'Amiodarona':'EV carga 150 mg en 100 mL SG 5 % en 10 min (TV estable) o 300 mg (5 mg/kg) en 250 mL SG 5 % en 20-60 min (FA)','Acenocumarol':'VO a la misma hora, dosis según INR',
 'Enoxaparina':'SC en abdomen sin purgar ni frotar (tratamiento 1 mg/kg c/12 h; profilaxis 40 mg/día)','Rivaroxabán / apixabán':'VO según indicación y función renal',
 'Alteplasa (rt-PA)':'EV 0,9 mg/kg: 10 % en bolo y 90 % en 60 min','Labetalol':'EV 10-20 mg en 1-2 min, repetir según indicación',
-'Diazepam':'EV directo y lento 0,15-0,2 mg/kg, sin diluir (máx. 10 mg)','Levetiracetam':'EV 60 mg/kg en 100 mL SF en 10-15 min',
+'Diazepam':'EV directo y lento 0,15-0,2 mg/kg, sin diluir (máx. 10 mg)','Levetiracetam':'EV 60 mg/kg (máx. 4.500 mg) diluido en SF a no más de 15 mg/mL, en 15 min',
 'Amoxicilina':'VO cada 8 h por 7 días','Ceftriaxona':'EV 1-2 g en 100 mL SF en 30 min, cada 24 h',
 'Salbutamol':'Inhalador con aerocámara 2-4 puff','Bromuro de ipratropio / tiotropio':'Inhalado con aerocámara o nebulizado',
 'Furosemida EV':'EV en bolo lento','Nitroglicerina EV':'BIC 50 mg en 250 mL SG 5 %, equipo sin PVC',

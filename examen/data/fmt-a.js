@@ -153,7 +153,7 @@ inm:['Proteger la cabeza, lateralizar y aspirar','Administrar diazepam EV según
 dxr:'Conocimientos deficientes sobre el manejo de la epilepsia R/C información insuficiente M/P abandono del valproato y consumo de alcohol con privación de sueño',
 dxk:'Riesgo de aspiración R/C disminución del nivel de conciencia y aumento de secreciones',
 obj:'Matías explicará la importancia de la adherencia y sus desencadenantes antes del alta',
-cui:['Durante la crisis no sujetar ni introducir objetos en la boca; registrar duración','Administrar diazepam EV directo lento sin diluir (benzodiazepina; depresión respiratoria)','Administrar levetiracetam EV en SF en 10-15 min si persiste (antiepiléptico; somnolencia)','Posición lateral de seguridad y vigilar SatO₂','Educar a Matías y su polola sobre adherencia, sueño y alcohol'],
+cui:['Durante la crisis no sujetar ni introducir objetos en la boca; registrar duración','Administrar diazepam EV directo lento sin diluir (benzodiazepina; depresión respiratoria)','Administrar levetiracetam EV en SF a no más de 15 mg/mL en 15 min si persiste (antiepiléptico; somnolencia)','Posición lateral de seguridad y vigilar SatO₂','Educar a Matías y su polola sobre adherencia, sueño y alcohol'],
 inf:'Que se informe nueva crisis, SatO₂ <92 % o FR <10',
 rev:'La FR y la SatO₂: las benzodiazepinas pueden deprimir la respiración',
 con:'El estado epiléptico es una urgencia por tiempo. Fundamento 1: después de 5 minutos la crisis no suele ceder sola. Fundamento 2: la principal causa de recaída es el abandono del fármaco.'}

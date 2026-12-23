@@ -366,13 +366,21 @@ th{font-size:13px;color:var(--mute)}
 .ejsum{margin:0 16px 14px;padding:10px 12px;border-radius:12px;background:light-dark(#e3f6e9,#16301f);font-size:14px}
 .ejq{border-top:1px solid var(--line);padding:8px 0}.ejq summary{font-weight:700;cursor:pointer}.ejq p{margin:6px 0 2px}
 .ejerr{background:light-dark(#fff1ef,#3a1c18)}
+/*mapa-css*/
 .cxv-case{display:none}.cxv-full .cxv-case{display:block;margin:0 0 8px;font:500 14px/1.45 "Inter Tight",sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;max-height:40vh;overflow:auto}.cxv-case summary{font-weight:700;cursor:pointer}
-.cxv-t{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.cxv-t button{font:600 13.5px "Inter Tight",sans-serif;padding:8px 13px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:40px}
-.cxv[data-v=l] .cxv-t [data-v=l],.cxv[data-v=m] .cxv-t [data-v=m]{background:var(--pri);border-color:var(--pri);color:#fff}
-.cxv[data-v=l] .cx-bar,.cxv[data-v=l] .cx-wrap{display:none}.cxv[data-v=m] .cxl{display:none}
+.cxv-sg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 10px;border-radius:16px;background:var(--soft);max-width:520px}
+.cxv-sg button{font:700 14px/1.2 "Inter Tight",sans-serif;padding:8px 10px;border:0;border-radius:12px;background:none;color:var(--ink);min-height:46px;cursor:pointer}.cxv-sg small{display:block;font-weight:500;font-size:12px;opacity:.75;margin-top:2px}
+.cxv[data-s=c] .cxv-sg [data-s=c],.cxv[data-s=e] .cxv-sg [data-s=e]{background:var(--card);box-shadow:0 1px 4px rgb(0 0 0/.18);color:var(--pri)}
+.cxv-t{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.cxv-t button{font:600 13.5px "Inter Tight",sans-serif;padding:8px 13px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:40px;cursor:pointer}
+.cxv[data-v=l] .cxv-t [data-v=l],.cxv[data-v=m] .cxv-t [data-v=m],.cxv.tapa .cxv-t [data-h]{background:var(--pri);border-color:var(--pri);color:#fff}
+.cxv[data-v=l] .cx-bar,.cxv[data-v=l] .cx-wrap,.cxv[data-v=m] .cxl,.cxv[data-s=c] .s-e,.cxv[data-s=e] .s-c{display:none}
+.cxv-hp{display:none;margin:0 0 10px;font-size:14px;color:var(--mute)}.cxv.tapa .cxv-hp{display:block}
+.cxv.tapa .cx-n:not(.fm-pac):not(.cx-h){cursor:pointer}
+.cxv.tapa .cx-n:not(.fm-pac):not(.cx-h):not(.vis){position:relative}.cxv.tapa .cx-n:not(.fm-pac):not(.vis)>:not(b:first-child){opacity:0}
+.cxv.tapa .cx-n:not(.fm-pac):not(.cx-h):not(.vis)::after{content:"Toca para ver";position:absolute;inset:auto 0 8px;text-align:center;font:600 12px "Inter Tight",sans-serif;opacity:.6}
+.cxv.tapa summary .cx-n::after{display:none}
 .cxv-full{position:fixed;inset:0;z-index:80;background:var(--bg);padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-.cxv-full .cx-wrap{flex:1;height:auto!important;overflow:auto}.cxv-full .cxv-t [data-v=f],.cxv-t .cxv-x{display:none}.cxv-full .cxv-t .cxv-x{display:inline-block;margin-left:auto;background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cxv-full .cxv-t::after{content:"Gira el teléfono para ver más grande";font:500 12px "Inter Tight",sans-serif;opacity:.7;align-self:center}
+.cxv-full .cx-wrap{flex:1;height:auto!important;overflow:auto}.cxv-full .cxv-t [data-v=f],.cxv-full .cxv-t [data-v=l],.cxv-t .cxv-x{display:none}.cxv-full .cxv-t .cxv-x{display:inline-block;margin-left:auto;background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cxl{display:flex;flex-direction:column;align-items:stretch;gap:0;font:500 15px/1.45 "Inter Tight",sans-serif}
 .cxl .cl-n{max-width:none;width:100%;box-sizing:border-box;text-align:left;font-size:15px}
 .cxl .cl-main{font-size:16px;box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 18%,transparent)}
@@ -388,26 +396,31 @@ th{font-size:13px;color:var(--mute)}
 .cl-kids{margin-left:10px;padding-left:10px;border-left:2px solid var(--line)}
 .cl-s{display:flex;flex-direction:column}
 @media(min-width:900px){.cl-tri{grid-template-columns:repeat(3,1fr);align-items:start}}
-.cx-bar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.cx-bar button{font:600 13px "Inter Tight",sans-serif;padding:7px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:36px}
+.cx-bar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.cx-bar button{font:600 13px "Inter Tight",sans-serif;padding:7px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:36px;cursor:pointer}
 .cx-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--bg);-webkit-overflow-scrolling:touch;position:relative}
-.cx{width:1180px;padding:22px 20px 26px;position:relative;transform-origin:0 0;font:500 13.5px/1.4 "Inter Tight",sans-serif;color:var(--ink)}
+.cx{width:1300px;box-sizing:border-box;padding:24px 20px 28px;position:relative;transform-origin:0 0;font:500 13.5px/1.4 "Inter Tight",sans-serif;color:var(--ink)}
 .cx-svg{position:absolute;inset:0;pointer-events:none;color:var(--pri);overflow:visible}
 .cx-l{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .cx-row{display:flex;justify-content:center;position:relative;z-index:1}
-.cx-row+.cx-row{margin-top:10px}
-.cx-3{display:grid;grid-template-columns:150px 440px 1fr;gap:30px;align-items:center}
-.cx-3>.cx-n,.cx-3>.cx-p{text-align:center;justify-self:center}.cx-3>.cx-n ol{text-align:left}
-.cx-side{display:grid;gap:12px}.cx-sr{display:flex;align-items:center;gap:26px}.cx-sr .cx-n{flex:1;min-width:0}.cx-sr .cx-p{flex:none;max-width:130px}
+.cx-row+.cx-row{margin-top:18px}.cx-row.cx-gap{margin-top:40px}
+.cx-5{display:grid;grid-template-columns:310px 100px minmax(0,1fr) 100px 310px;gap:0 22px;align-items:center}
+.cx-5>.cx-n{max-width:none;width:100%;box-sizing:border-box}.cx-5>.cx-p,.cx-sr>.cx-p{justify-self:center}
+.cx-side{display:grid;gap:16px;grid-column:4/6}.cx-sr{display:grid;grid-template-columns:100px minmax(0,1fr);gap:22px;align-items:center}
 .cx-n{border:2px solid var(--pri);border-radius:14px;padding:9px 12px;background:var(--bg);max-width:440px;display:flex;flex-direction:column;gap:3px}
-.cx-n span,.cx-n small{display:block}.cx-n ol,.cx-n ul{margin:4px 0 0;padding-left:18px}.cx-n li{margin:2px 0}
+.cx-n>b:first-child{font-size:1.06em}
+.cx-n>span,.cx-n small{display:block}.cx-n ol,.cx-n ul{margin:3px 0 0;padding-left:18px;text-align:left}.cx-n li{margin:2px 0}
+.fm-l3 li::marker{font-weight:700;color:var(--pri)}.cx-n .ind{opacity:.88}
+.fm-l3 em,.cx-n .ind em,.fm-chip{font:600 11px/1.3 "Inter Tight",sans-serif;font-style:normal;white-space:nowrap;padding:1px 6px;border-radius:99px;border:1px dashed currentColor;opacity:.85}
+.fm-nd{opacity:.85;font-size:12px;border-top:1px dashed color-mix(in srgb,currentColor 35%,transparent);padding-top:3px;margin-top:2px}
 .cx-main{font-size:15px;text-align:center;min-width:360px;box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 18%,transparent)}
-.cx-p{font-style:italic;font-size:12.5px;line-height:1.25;color:var(--ink);background:var(--bg);border:1.5px dashed color-mix(in srgb,var(--pri) 55%,transparent);border-radius:99px;padding:3px 10px;max-width:300px;text-align:center;white-space:normal}
-.cx-tri{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start;margin-top:22px!important}
-.cx-col{display:flex;flex-direction:column;align-items:center;gap:10px}
-.cx-col>.cx-n{width:100%;max-width:none;text-align:center}
-.cx-kids{width:100%;display:flex;flex-direction:column;gap:8px;padding-left:36px}
-.cx-kw{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.cx-kw .cx-p{margin-left:0}.cx-k{max-width:none;width:100%;font-size:13px}
+.cx .fm-def{text-align:center}.cx-wide{max-width:780px}
+.cx-p{font-style:italic;font-size:12.5px;line-height:1.25;color:var(--ink);background:var(--bg);border:1.5px dashed color-mix(in srgb,var(--pri) 55%,transparent);border-radius:16px;padding:3px 10px;max-width:300px;text-align:center;white-space:normal}
+.cx-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}.cx-row.cx-tri{margin-top:28px}
+.cx-col{display:flex;flex-direction:column;align-items:center;gap:16px}
+.cx-col>.cx-n{width:100%;max-width:none;box-sizing:border-box}.cx-col>.cx-h{text-align:center;font-size:15px}
+.cx-kids{width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:9px;padding-left:36px}
+.cx-kw{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.cx-k{max-width:none;width:100%;box-sizing:border-box;font-size:13px}
 .cx-dx{border-color:var(--acc)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
 :is(.cx,.cxl) .fm-pac{background:light-dark(#fff3b0,#4a4214);border-color:light-dark(#c9a800,#c9a800)}
 :is(.cx,.cxl) .fm-def{background:light-dark(#dff3d0,#1f3a1a);border-color:#6aa84f}
@@ -416,15 +429,17 @@ th{font-size:13px;color:var(--mute)}
 :is(.cx,.cxl) .fm-per{background:light-dark(#efe4cc,#3a3121);border-color:light-dark(#b59a63,#8a744a)}
 :is(.cx,.cxl) .fm-ant{background:light-dark(#f3d6e3,#3d1f2d);border-color:#b0517c}
 :is(.cx,.cxl) .fm-cp{background:light-dark(#eaf5c2,#2a3313);border-color:#8aa828}
-:is(.cx,.cxl) .fm-cui{background:light-dark(#fff6c7,#403a14);border-color:#c9a800;max-width:440px}
-:is(.cx,.cxl) .fm-fa{background:light-dark(#f1e6ff,#2b1f3d);border-color:#8a5cc7;text-align:left!important}:is(.cx,.cxl) .fm-fa li small{display:block;font-size:12.5px}
+:is(.cx,.cxl) .fm-per2{border-color:light-dark(#b59a63,#8a744a)}:is(.cx,.cxl) .fm-ant2{border-color:#b0517c}:is(.cx,.cxl) .fm-cp2{border-color:#8aa828}
+:is(.cx,.cxl) .fm-obj{background:light-dark(#e3f6e9,#16301f);border-color:#2e9a57;box-shadow:0 0 0 3px color-mix(in srgb,#2e9a57 20%,transparent)}
+:is(.cx,.cxl) .fm-cui{background:light-dark(#fff6c7,#403a14);border-color:#c9a800}
+:is(.cx,.cxl) .fm-fa{background:light-dark(#f1e6ff,#2b1f3d);border-color:#8a5cc7}:is(.cx,.cxl) .fm-fa li small{display:block;font-size:12.5px}
 :is(.cx,.cxl) .fm-ev{background:light-dark(#e3f6e9,#16301f);border-color:#2e9a57}
-:is(.cx,.cxl) .fm-red{background:light-dark(#e8eefc,#1a2238);border-color:#4f6fd1;text-align:left}
+:is(.cx,.cxl) .fm-red{background:light-dark(#e8eefc,#1a2238);border-color:#4f6fd1}
 :is(.cx,.cxl) .fm-eh{display:block;font-size:12px;opacity:.85;margin-top:1px}
-.cx-tri2{margin-top:10px!important}.cx-tri2 .cx-col>.cx-n{text-align:left}
 :is(.cx,.cxl) .fm-q,:is(.cx,.cxl) .fm-con{background:light-dark(#d4f4f6,#123a3d);border-color:#21a5b1}
-:is(.cx,.cxl) .fm-fb{background:light-dark(#e3f5d6,#1f3a1a);border-style:dashed;border-color:#6aa84f;font-size:12.5px}
-:is(.cx,.cxl) .fm-ref{background:light-dark(#f1ead7,#33301f);border-color:light-dark(#b59a63,#8a744a);font-size:12.5px;max-width:760px;overflow-wrap:anywhere}
+:is(.cx,.cxl) .fm-ref{background:light-dark(#f1ead7,#33301f);border-color:light-dark(#b59a63,#8a744a);font-size:12.5px;overflow-wrap:anywhere}
+.pae .n26{font:500 13px/1.4 "Inter Tight",sans-serif;color:var(--mute);margin:2px 0 6px}
+/*fin-mapa-css*/
 .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .cb{background:var(--soft);border-radius:16px;padding:16px}
 .cb h3{font-size:16px;margin-bottom:10px}
@@ -680,7 +695,7 @@ window.TEMAS=[];window.EXTRA={};window.addExtra=function(id,x){window.EXTRA[id]=
 <script src="data/fmt-a.js"></script>
 <script src="data/fmt-b.js"></script>
 <script src="data/fmt-c.js"></script>
-<script src="data/astorquiza.js"></script><script src="data/acvh.js"></script><script src="data/caso17.js"></script><script src="data/ejemplo-trad.js"></script><script src="data/oral.js"></script><script src="data/oral2.js"></script><script src="data/audio.js"></script><script src="data/audiof.js"></script><script src="data/oyente.js"></script><script src="data/dosis.js"></script><script src="data/fichas.js"></script>
+<script src="data/astorquiza.js"></script><script src="data/acvh.js"></script><script src="data/caso17.js"></script><script src="data/ejemplo-trad.js"></script><script src="data/oral.js"></script><script src="data/oral2.js"></script><script src="data/audio.js"></script><script src="data/audiof.js"></script><script src="data/oyente.js"></script><script src="data/dosis.js"></script><script src="data/nanda26.js"></script><script src="data/mapas-rev.js"></script><script src="data/mapas-rev2.js"></script><script src="data/mapas-rev3.js"></script><script src="data/fichas.js"></script>
 <script>
 new MutationObserver(function(){for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
 {
@@ -839,143 +854,187 @@ function autF(t,a){
   if(/^rendimiento y asistencia escolar$/i.test(v))v='WeeFIM, rendimiento y asistencia escolar';
   if(/situación laboral/.test(v))v=v.replace('y situación laboral','y Lawton (actividades instrumentales)');
   const src=[];
-  if(/Barthel/.test(v))src.push('Mahoney y Barthel (1965)');if(/EFAM|EMPA/.test(v))src.push('MINSAL, EMPA/EMPAM');if(/Pfeiffer/.test(v))src.push('Pfeiffer (1975)');if(/Downton/.test(v))src.push('Downton (1993)');if(/Zarit/.test(v))src.push('Zarit et al. (1980)');if(/EEDP/.test(v))src.push('Rodríguez et al. (1976), norma MINSAL de supervisión de salud infantil');if(/TEPSI/.test(v))src.push('Haeussler y Marchant (1985)');if(/WeeFIM/.test(v))src.push('Msall et al. (1994)');if(/Glasgow/.test(v))src.push('Teasdale y Jennett (1974)');if(/Lawton/.test(v))src.push('Lawton y Brody (1969)');if(/riesgo cardiovascular/.test(v))src.push('MINSAL, Orientación técnica PSCV');
+  if(/Barthel/.test(v))src.push('Mahoney y Barthel (1965)');if(/EFAM|EMPA/.test(v))src.push('MINSAL, EMPA/EMPAM');if(/Pfeiffer/.test(v))src.push('Pfeiffer (1975)');if(/Downton/.test(v))src.push('Downton (1993)');if(/Zarit/.test(v))src.push('Zarit et al. (1980)');if(/EEDP/.test(v))src.push('Rodríguez et al. (1976), norma MINSAL de supervisión de salud infantil');if(/TEPSI/.test(v))src.push('Haeussler y Marchant (1985)');if(/WeeFIM/.test(v))src.push('Msall et al. (1994)');if(/Glasgow/.test(v))src.push('Teasdale y Jennett (1974)');if(/Lawton/.test(v))src.push('Lawton y Brody (1969)');if(/Yesavage/.test(v))src.push('Yesavage et al. (1983)');if(/riesgo cardiovascular/.test(v))src.push('MINSAL, Orientación técnica PSCV');
   return[capf(v),src.join('; ')||'MINSAL'];
 }
 function intersec(t){
   const id=t.id,ped=t.area!=='Adulto';
-  if(/politrauma|quemados|p-tec|p-quemaduras/.test(id))return 'Carabineros y Fiscalía si hay lesiones de causa externa, mutualidad (Ley 16.744) si es laboral'+(ped?', colegio o jardín y OPD si hay sospecha de vulneración':'')+', municipalidad (DIDECO)';
+  if(/politrauma|quemados|p-tec|p-quemaduras/.test(id))return 'Carabineros y Fiscalía si hay lesiones de causa externa, mutualidad (Ley 16.744) si es laboral'+(ped?', colegio o jardín y Oficina Local de la Niñez si hay sospecha de vulneración':'')+', municipalidad (DIDECO)';
   if(/p-shu|p-meningitis|p-diarrea/.test(id))return 'SEREMI de Salud (notificación y estudio de contactos), jardín o colegio, municipalidad y Chile Crece Más';
-  if(ped)return 'Jardín (JUNJI) o colegio (JUNAEB), Chile Crece Más, municipalidad y OPD si hay vulneración de derechos';
+  if(ped)return 'Jardín (JUNJI) o colegio (JUNAEB), Chile Crece Más, municipalidad y Oficina Local de la Niñez si hay vulneración de derechos';
   if(id==='acvh-pe')return 'Chile Crece Más (RN e hijo mayor), empleador o municipalidad (DIDECO) para permiso posnatal y licencias, Registro Social de Hogares y Chile Cuida si queda con dependencia';
   if(/tvp/.test(id))return 'Chile Crece Más, sala cuna o empleador (fuero y permiso posnatal), municipalidad (DIDECO)';
-  if(/hta|dlp|obesidad|dm|pie/.test(id))return 'Elige Vivir Sano, empleador (Ley 21.371 de controles preventivos) o junta de vecinos, clubes de adulto mayor y ferias saludables';
+  if(/hta|dlp|obesidad|dm|pie/.test(id))return 'Elige Vivir Sano, empleador (permiso para exámenes preventivos, art. 66 bis del Código del Trabajo) o junta de vecinos, clubes de adulto mayor y ferias saludables';
   if(/cirrosis/.test(id))return 'SENDA, Chile Cuida, Registro Social de Hogares y grupos de autoayuda';
   if(/gastrico|colon/.test(id))return 'Ley 21.258 (Ley Nacional del Cáncer), fundaciones de pacientes, Registro Social de Hogares y municipalidad';
   return 'Registro Social de Hogares, municipalidad (DIDECO), Chile Cuida si hay dependencia, junta de vecinos y club de adulto mayor';
 }
-function fmtHTML(t){
-  const f=(window.FMT||{})[t.id],m=window.MAPAS[t.id];if(!f||!m)return mapaHTML(t);
-  const x=window.MAPX[t.id]||{},y=(window.MAPX2||{})[t.id]||{},R=window.REFS[t.id]||[];
-  const K='m'+(++fmtHTML.n||(fmtHTML.n=1))+'-',E=[];let k=0;
-  const pes=d=>d.replace(/ R\/C /,' <b class="fm-k">R/C</b> ').replace(/ M\/P /,' <b class="fm-k">M/P</b> ');
-  const ges=/^No es GES|^Sin GES/.test(t.ges)?t.ges:t.ges.split(' · ').filter(z=>/GES/.test(z)).slice(0,2).join(' y ');
+/* Mapa ENF 903: fuente en tools/mapa_ui.js (integrar con tools/integra_mapa.py) */
+const fmL3=a=>`<ol class="fm-l3">${a.map(v=>{const q=v[0]==='?',s=(q?v.slice(1):v).replace(/^([^:«]{3,24}):/,'<b>$1:</b>');return `<li${q?' class="ind"':''}>${s}${q?' <em>por indagar</em>':''}</li>`}).join('')}</ol>`;
+const ANTP=['enfermedades crónicas y hospitalizaciones previas','cirugías, transfusiones y problemas con la anestesia','fármacos, dosis, y remedios sin receta o naturales','tabaco, alcohol, alimentación y sueño','alergia a fármacos, alimentos o látex: preguntar antes de administrar'];
+const fmAnt=(v,i,ped)=>/^(No refiere|No descrit|Ningun|Sin enfermedades)/i.test(v)?`<span class="ind">El caso no lo dice: ${i===3&&ped?'alimentación, sueño y humo en la casa':ANTP[i]} <em>por indagar</em></span>`:`<span>${v}</span>`;
+/* fármacos del mapa: [ficha, mecanismo, administración] */
+function fmFx(t){
+  const f=(window.FMT||{})[t.id]||{},y=(window.MAPX2||{})[t.id]||{};
+  if(f.fx)return f.fx.map(([id,n,m,adm])=>{const o=byId(id),z=o.fa.find(q=>q.n===n);return[z,m,adm||(window.ADM||{})[id+'|'+n]||(window.ADM||{})[n]||fs1(z.c)]});
+  let p=(y.fa||[]).map(a=>[t.fa.find(z=>z.n===a[0]),a]).filter(z=>z[0]);if(!p.length)p=t.fa.slice(0,2).map(z=>[z,[z.n,fs1(z.a)]]);
+  return p.map(([z,a])=>[z,a[1],(window.ADM||{})[t.id+'|'+z.n]||a[2]||(t.area==='Adulto'&&(window.ADM||{})[z.n])||fs1(z.c)]);
+}
+const fmHor=(t,f,v,i)=>f.hor&&f.hor[i]||ejh(t,v);
+const fmAut=(t,f,y)=>{const o=autF(t,y.aut);if(!f.aut)return[o[0],o[1],''];const a=autF(t,f.aut);return a[1]==='MINSAL'?[f.aut,o[1],o[0]]:[f.aut,a[1],'']};
+const fmUL=a=>`<ul class="fm-l3">${a.map(v=>`<li>${v}</li>`).join('')}</ul>`;
+const fmCSV=s=>fmUL(s.split(/;\s+/).map(v=>(/^pH/.test(v)?v:capf(v)).replace(/^([^:]+):/,'<b>$1:</b>')));
+function fmtBuild(t,S){
+  const f=window.FMT[t.id],m=window.MAPAS[t.id],x=window.MAPX[t.id]||{},y=(window.MAPX2||{})[t.id]||{},R=window.REFS[t.id]||[];
+  const K='m'+(++fmtBuild.n||(fmtBuild.n=1))+'-',E=[];let k=0;
   const NI={},PI={};
   const N=(cls,html)=>{const id=K+(k++);NI[id]=[cls,html];return[id,`<div class="cx-n ${cls}" id="${id}">${html}</div>`]};
-  const P=(txt)=>{const id=K+(k++);PI[id]=txt;return[id,`<div class="cx-p" id="${id}">${txt}</div>`]};
-  const link=(a,b,c,type)=>{E.push([a,b.id||b,'l',type]);E.push([b.id||b,c,'a',type])};
-  /* nodos principales */
+  const P=txt=>{const id=K+(k++);PI[id]=txt;return[id,`<div class="cx-p" id="${id}">${txt}</div>`]};
+  const go=(a,p,b,ty)=>E.push([a[0],p[0],'l',ty],[p[0],b[0],'a',ty]);
+  const pes=d=>d.replace(/ R\/C /,' <b class="fm-k">R/C</b> ').replace(/ M\/P /,' <b class="fm-k">M/P</b> ');
+  const row=(h,c)=>`<div class="cx-row${c?' '+c:''}">${h}</div>`;
+  const n3=(f.n3||f.nec3),nec=i=>n3[i-1].replace(/^\d\.\s*/,'').split(' (')[0];
+  const nd=dx=>{const z=window.NANDA26&&NANDA26(dx);return z?`<small class="fm-nd">${z.txt}</small>`:''};
+  /* 1 · Usuario, definición y necesidad */
   const nPac=N('fm-pac cx-main',`<b>${f.pac}</b><span>Dg médico prioritario: <b>${f.dg}</b></span>`);
-  const p1=P('cuyo diagnóstico médico se define como');
-  const nDef=N('fm-def',m.def);
-  const pE=P('y se presenta en Chile con');
-  const nEpi=N('fm-epi',`<b>Epidemiología y GES</b><span>${x.epi||''}</span>${ges?`<span>${ges}</span>`:''}<small>Fuente: DS N°29/2025 y MINSAL</small>`);
-  const secF=(t.sec.find(z=>z[0]==='Fisiopatología')||[])[1],secN=(t.sec.find(z=>/^Fisiología/.test(z[0]))||[])[1];
-  const pFis=P('alterando en su fisiopatología');
-  const nFis=N('fm-epi',`<b>Fisiología y fisiopatología</b><span><b>Normal:</b> ${y.fis?capf(y.fis):sent(secN,180)}</span><span><b>Alteración:</b> ${sent(secF,260)}</span><small>Fuente: ${R[0]?R[0].c:'guía clínica vigente'}</small>`);
+  const p1=P('cuyo diagnóstico médico se define como'),nDef=N('fm-def cx-mid',`<b>Definición breve</b><span>${f.def||m.def}</span>`);
+  go(nPac,p1,nDef,'v');
+  let nFis,pFis,nEpi,pE;
+  if(!S){
+    const secF=(t.sec.find(z=>z[0]==='Fisiopatología')||[])[1],secN=(t.sec.find(z=>/^Fisiología/.test(z[0]))||[])[1];
+    pFis=P('altera en su fisiopatología');nFis=N('fm-epi',`<b>Fisiología y fisiopatología</b><span><b>Normal:</b> ${f.fis?f.fis[0]:sent(secN,180)}.</span><span><b>Alteración:</b> ${f.fis?f.fis[1]+'.':sent(secF,260)}</span><small>Fuente: ${R[0]?R[0].c:'guía clínica vigente'}</small>`);
+    pE=P('y se presenta en Chile con');const ep=f.epi||[x.epi||'',''];
+    nEpi=N('fm-epi',`<b>Epidemiología y GES</b><span>${ep[0]}.</span><small>Fuente: ${ep[1]||(R[0]?R[0].c:'guía clínica vigente')}</small><span>${f.gesc||t.ges}.</span><small>Fuente: DS N°29/2025 (GES) y Superintendencia de Salud</small>`);
+    go(nDef,pFis,nFis,'h');go(nDef,pE,nEpi,'h');
+  }
   const p2=P('lo que altera el estado de necesidad de');
   const nNec=N('fm-nec cx-main',`<b>Estado de necesidad priorizado · Inés Astorquiza</b>${f.ast?`<span><b>${f.ast[0]}</b> · dimensión ${f.ast[1]} · estado <b>${f.ast[2]}</b></span><small>Mecanismo de ${f.ast[3]}</small>`:`<span>${f.nec}</span>`}`);
-  const p3=P('que se valora en las líneas transversales de la anamnesis de enfermería');
-  /* tres ramas con sus hijos */
-  const branch=(lk,cls,title,kids)=>{const pp=P(lk),nn=N(cls+' cx-h',`<b>${title}</b>`);
-    const kk=[];const ks=kids.map(([l,ttl,body,extra])=>{const a=P(l),b=N('cx-k '+(extra||''),`<b>${ttl}</b><span>${body}</span>`);kk.push([a[0],b[0]]);E.push([nn[0],a[0],'l','t']);E.push([a[0],b[0],'a','s']);return `<div class="cx-kw">${a[1]}${b[1]}</div>`});
-    E.push([p3[0],pp[0],'l','v']);E.push([pp[0],nn[0],'a','v']);
-    const cid=K+(k++);return{id:nn[0],pp:pp[0],kk,col:cid,html:`<div class="cx-col" id="${cid}">${pp[1]}${nn[1]}<div class="cx-kids">${ks.join('')}</div></div>`}};
-  const bP=branch('considerando a la','fm-per','Persona',[['cuyos factores culturales son','Factores culturales',f.per[0]],['con factores de riesgo como','Factores de riesgo',f.per[1]],['protegida por','Factores protectores',f.per[2]],['condicionada por','Determinantes sociales de la salud',f.per[3]]]);
-  const bA=branch('revisando sus','fm-ant','Antecedentes',[['registrando como','Mórbidos',f.ant[0]],['además de','Quirúrgicos',f.ant[1]],['en tratamiento con','Farmacológicos',f.ant[2]],['considerando sus','Hábitos',f.ant[3]],['y verificando','Alergias',f.ant[4]]]);
-  const exs=(y.ex||x.ex||[]).map(e=>e[0]+': '+e[1]).join('; ');
-  const bC=branch('para definir los','fm-cp','Cuidados de enfermería priorizados',[['aplicando instrumentos como','Instrumentos de valoración',(y.ins?capf(y.ins)+'; ':'')+'valoración por estados de necesidad (Astorquiza)'],['a partir de la','Interpretación del CSV y exámenes',f.csv+(exs&&!(y.ex||x.ex||[]).every(e=>f.csv.includes(e[0].split(' ')[0]+' '+(e[0].split(' ')[1]||'')))?'<br>'+exs:'')],['que lleva a la','Priorización de 3 estados de necesidad',(f.n3||f.nec3).join('<br>')],['para formular el','Diagnóstico real (PES)',pes(f.dxr),'cx-dx'],['y anticipar el','Diagnóstico de riesgo',pes(f.dxk),'cx-dx'],['con el fin de lograr el','Objetivo',f.obj],['mediante las','Intervenciones inmediatas',f.inm.join('<br>')+'<br><small>Ejecuta: enfermera(o) · dentro de los primeros 30 min</small>']]);
-  const p4=P('que orientan los');
-  const nCui=N('fm-cui',`<b>Cuidados de enfermería orientados al cuadro actual (5)</b><ol>${f.cui.map(v=>{const[e,h]=ejh(t,v);return `<li>${v}<small class="fm-eh">Ejecuta: ${e} · Horario: ${h}</small></li>`}).join('')}</ol>`);
-  const picks=(y.fa||[]).map(a=>[t.fa.find(z=>z.n===a[0]),a]).filter(z=>z[0]);
-  if(!picks.length)t.fa.slice(0,2).forEach(z=>picks.push([z,[z.n,fs1(z.a)]]));
-  const admF=(z,a)=>a[2]||(window.ADM||{})[t.id+'|'+z.n]||(t.area==='Adulto'&&(window.ADM||{})[z.n])||fs1(z.c);
-  const pFa=P('apoyados en la farmacoterapia con');
-  const nFa=N('fm-fa',`<b>Fármacos del caso</b><ol>${picks.map(([z,a])=>`<li><b>${z.n}</b> · ${z.f}<small><b>Mecanismo:</b> ${capf(a[1])}</small><small><b>Preparación, dilución y administración:</b> ${capf(strip(admF(z,a)))}</small><small><b>RAM principal:</b> ${capf(fs1(z.r))}</small></li>`).join('')}</ol><small>Fuente: ficha técnica ISP y ${R[0]?R[0].c:'guía clínica'}</small>`);
-  const mp=(f.dxr.split(' M/P ')[1]||'').trim();
-  const pEv=P('cuyo logro se evalúa con');
-  const nEv=N('fm-ev',`<b>Ejecución y evaluación</b><span>Se ejecuta y registra cada cuidado en la hoja de enfermería con hora y responsable.</span><span><b>Al cumplir el plazo:</b> ${f.obj}.</span><span><b>Indicadores:</b> evolución de ${/^.[a-záéíóúñ]/.test(mp)?mp.charAt(0).toLowerCase()+mp.slice(1):mp}.</span><small>Logrado, parcialmente logrado o no logrado; si no se logra, se revalora y se ajusta el plan.</small>`);
-  const [autI,autS]=autF(t,y.aut);
-  const eduL=[...String(t.edu).matchAll(/<li>(.*?)<\/li>/g)].map(m=>strip(m[1]));
-  const alarm=eduL.find(v=>/alarma/i.test(v))||eduL[eduL.length-1]||'';
-  const intra=eduL.filter(v=>v!==alarm).slice(0,2).map(v=>sent(v,120)).join(' ');
-  const pCo=P('proyectando la continuidad del cuidado mediante');
-  const sub=(lk,ttl,body)=>{const a=P(lk),b=N('fm-red cx-k',`<b>${ttl}</b>${body}`);E.push([pCo[0],a[0],'l','v']);E.push([a[0],b[0],'a','v']);const cid=K+(k++);return{a:a[0],b:b[0],col:cid,html:`<div class="cx-col" id="${cid}">${a[1]}${b[1]}</div>`}};
-  const s1=sub('midiendo la','Autovalencia',`<span>${autI}</span><small>Fuente: ${autS}</small>`);
-  const s2=sub('reforzando la','Educación intra y extrahospitalaria',`<span><b>${APS.includes(t.id)?'En el control':'Durante la hospitalización o atención'}:</b> ${intra}</span><span><b>Al alta y en el hogar:</b> ${sent(alarm,170)}</span>`);
-  const s3=sub('y articulando la','Red, intersector y seguimiento',`<span><b>Actores institucionales:</b> ${y.red||'CESFAM y especialidad'}</span><span><b>Intersector y comunidad:</b> ${intersec(t)}</span><span><b>Seguimiento:</b> ${y.seg||'control al alta'}</span>`);
+  go(nDef,p2,nNec,'v');
+  const p3=P('que se valora en las líneas transversales de la anamnesis de enfermería');E.push([nNec[0],p3[0],'l','v']);
+  /* 2 · Tres ramas de la anamnesis */
+  const branch=(lk,cls,title,kids)=>{const pp=P(lk),nn=N(cls+' cx-h',`<b>${title}</b>`),kk=[];
+    const ks=kids.map(([l,ttl,body])=>{const a=P(l),b=N('cx-k '+cls+'2',`<b>${ttl}</b>${body}`);kk.push([a[0],b[0]]);E.push([nn[0],a[0],'l','t'],[a[0],b[0],'a','s']);return `<div class="cx-kw">${a[1]}${b[1]}</div>`});
+    E.push([p3[0],pp[0],'l','v'],[pp[0],nn[0],'a','v']);const cid=K+(k++);
+    return{id:nn[0],pp:pp[0],kk,col:cid,html:`<div class="cx-col" id="${cid}">${pp[1]}${nn[1]}<div class="cx-kids">${ks.join('')}</div></div>`}};
+  const sp=v=>`<span>${v}</span>`,an=i=>fmAnt(f.ant[i],i,t.area!=='Adulto'),p3f=f.per3||[0,1,2,3].map(i=>[f.per[i]]);
+  const bP=branch('considerando a la','fm-per','Persona',[['cuyos factores culturales son','Factores culturales (3)',fmL3(p3f[0])],['con factores de riesgo como','Factores de riesgo (3)',fmL3(p3f[1])],['protegida por','Factores protectores (3)',fmL3(p3f[2])],['condicionada por','Determinantes sociales de la salud (3)',fmL3(p3f[3])]]);
+  const bA=branch('revisando sus','fm-ant','Antecedentes',[['registrando como','Mórbidos',an(0)],['además de','Quirúrgicos',an(1)],['en tratamiento con','Farmacológicos',an(2)],...(S?[]:[['considerando sus','Hábitos',an(3)]]),['y verificando','Alergias',an(4)]]);
+  const bC=branch('para definir los','fm-cp','Cuidados de enfermería priorizados',[...(S?[]:[['aplicando instrumentos como','Instrumentos de valoración',sp((y.ins?capf(y.ins)+'; ':'')+'valoración por estados de necesidad (Astorquiza)')]]),['a partir de la','Interpretación del CSV y exámenes',fmCSV(f.csv)],['que lleva a la','Priorización de 3 estados de necesidad',`<ol class="fm-l3">${n3.map(v=>`<li>${v.replace(/^\d\.\s*/,'').replace(/^([^(]+) \(/,'<b>$1</b> (')}</li>`).join('')}</ol>`],['y a decidir las','Intervenciones inmediatas (3)',`<ol class="fm-l3">${f.inm.map(v=>`<li>${v}</li>`).join('')}</ol><small>Ejecuta: enfermera(o) · dentro de los primeros 30 min</small>`]]);
+  /* 3 · Diagnósticos y objetivo */
+  let p4,dx=null,pC;
+  if(!S){
+    p4=P('información que fundamenta');
+    const lev=(lk,cls,html)=>{const a=P(lk),b=N(cls,html);E.push([p4[0],a[0],'l','v'],[a[0],b[0],'a','v']);const cid=K+(k++);return{a:a[0],b:b[0],col:cid,html:`<div class="cx-col" id="${cid}">${a[1]}${b[1]}</div>`}};
+    const dn=f.dn||[1,1];
+    dx=[lev('el problema actual, formulado como','cx-dx cx-k',`<b>Diagnóstico real (PES)</b><span>${pes(f.dxr)}</span><small class="fm-nd">Responde a la necesidad ${dn[0]} · ${nec(dn[0])}${f.nn?'. '+f.nn:''}</small>${nd(f.dxr)}`),
+        lev('la meta del cuidado, que es','fm-obj cx-k',`<b>Objetivo</b><span>${f.obj}</span><small class="fm-nd">Dirigido a la persona, medible y con plazo</small>`),
+        lev('y el problema potencial, formulado como','cx-dx cx-k',`<b>Diagnóstico de riesgo (PE)</b><span>${pes(f.dxk)}</span><small class="fm-nd">Responde a la necesidad ${dn[1]} · ${nec(dn[1])}</small>${nd(f.dxk)}`)];
+    [bP,bA,bC].forEach(b=>E.push([b.col,p4[0],'l','c']));
+    pC=P('que orientan los');dx.forEach(b=>E.push([b.col,pC[0],'l','c']));
+  }else{pC=P('que orientan los');[bP,bA,bC].forEach(b=>E.push([b.col,pC[0],'l','c']))}
+  /* 4 · Cuidados, fármacos y preguntas oficiales */
+  const nCui=N('fm-cui cx-mid',`<b>Cuidados de enfermería orientados al cuadro actual (5)</b><ol>${f.cui.map((v,i)=>{if(S)return `<li>${v}</li>`;const[e,h]=fmHor(t,f,v,i);return `<li>${v}<small class="fm-eh"><b>Ejecuta:</b> ${e} · <b>Horario:</b> ${h}</small></li>`}).join('')}</ol>`);
+  E.push([pC[0],nCui[0],'a','v']);
+  let pFa,nFa;
+  if(!S){
+    pFa=P('apoyados en la farmacoterapia con');
+    nFa=N('fm-fa',`<b>Fármacos del caso</b><ol>${fmFx(t).map(([z,mec,adm])=>`<li><b>${z.n}</b> · ${z.f}<small><b>Mecanismo:</b> ${capf(mec)}</small><small><b>Preparación y administración:</b> ${capf(strip(adm))}</small><small><b>RAM principal:</b> ${capf(fs1(z.r))}</small></li>`).join('')}</ol>${f.fn?`<small class="fm-nd">${f.fn}</small>`:''}<small>Fuente: ficha técnica ISP y ${R[0]?R[0].c:'guía clínica'}</small>`);
+    go(nCui,pFa,nFa,'h');
+  }
   const pQ1=P('delegando al TENS que informe'),nQ1=N('fm-q',`<b>¿Qué debe informar a la enfermera?</b><span>${f.inf}</span>`);
   const pQ2=P('y reevaluando'),nQ2=N('fm-q',`<b>¿Qué signo vital revaluaría y por qué?</b><span>${f.rev}</span>`);
-  const p5=P('lo que permite concluir');
-  const nCon=N('fm-con',`<b>Conclusión del caso (2 fundamentos)</b><span>${f.con}</span>`);
+  go(nCui,pQ1,nQ1,'h');go(nCui,pQ2,nQ2,'h');
+  /* 5 · Evaluación y continuidad */
+  let pEv,nEv,pCo,cont=null;const p5=P('lo que permite concluir');
+  if(!S){
+    const ev=f.ev||[(t.pae[0]||{}).ev||'','revalorar y ajustar'];
+    pEv=P('cuyo logro se evalúa con');
+    nEv=N('fm-ev cx-wide',`<b>Ejecución y evaluación</b><span><b>Ejecución:</b> cada cuidado se registra en la hoja de enfermería con hora y responsable.</span><span><b>Se evalúa con:</b> ${ev[0]}.</span><span><b>Ajuste del plan:</b> ${ev[1]}.</span><small>Resultado: logrado, parcialmente logrado o no logrado.</small>`);
+    go(nCui,pEv,nEv,'v');
+    const [autI,autS,autX]=fmAut(t,f,y),eduL=[...String(t.edu).matchAll(/<li>(.*?)<\/li>/g)].map(q=>strip(q[1]));
+    const alarm=eduL.find(v=>/alarma/i.test(v))||eduL[eduL.length-1]||'',intra=eduL.filter(v=>v!==alarm).slice(0,2).map(v=>sent(v,120)).join(' ');
+    pCo=P('proyectando la continuidad del cuidado mediante');E.push([nEv[0],pCo[0],'l','v']);
+    const sub=(lk,ttl,body)=>{const a=P(lk),b=N('fm-red cx-k',`<b>${ttl}</b>${body}`);E.push([pCo[0],a[0],'l','v'],[a[0],b[0],'a','v']);const cid=K+(k++);return{a:a[0],b:b[0],col:cid,html:`<div class="cx-col" id="${cid}">${a[1]}${b[1]}</div>`}};
+    cont=[sub('midiendo la','Autovalencia y autonomía',`<span>${autI}.</span>${autX?`<span><b>Instrumento:</b> ${autX}</span>`:''}<small>Fuente: ${autS}</small>`),
+      sub('reforzando la','Educación intra y extrahospitalaria',`<span><b>${APS.includes(t.id)?'En el control':'Durante la hospitalización o atención'}:</b> ${f.edu?f.edu[0]+'.':intra}</span><span><b>Al alta y en el hogar:</b> ${f.edu?f.edu[1]+'.':sent(alarm,170)}</span>`),
+      sub('y articulando la','Red, intersector y seguimiento',`<span><b>Actores institucionales:</b> ${y.red||'CESFAM y especialidad'}</span><span><b>Intersector y comunidad:</b> ${f.ints||intersec(t)}</span><span><b>Seguimiento:</b> ${y.seg||'control al alta'}</span>`)];
+    cont.forEach(b=>E.push([b.col,p5[0],'l','c']));
+  }else E.push([nCui[0],p5[0],'l','v']);
+  /* 6 · Conclusión y referencias */
+  const cz=f.con.split(/\s*Fundamento \d:\s*/);
+  const nCon=N('fm-con cx-wide',`<b>Conclusión del caso (2 fundamentos)</b><span>${cz[0]}</span><ol class="fm-l3">${cz.slice(1).map(v=>`<li>${capf(v)}</li>`).join('')}</ol>`);
   const p6=P('sustentado en');
-  const nRef=N('fm-ref',`<b>Referencias (2 de enfermería y 1 médica, APA 7)</b><ol><li>Herdman, T. H., Kamitsuru, S., & Takáo Lopes, C. (Eds.). (2024). <i>Diagnósticos enfermeros: Definiciones y clasificación 2024-2026</i> (13.ª ed.). Elsevier.</li><li>Wagner, C. M., Butcher, H. K., & Clarke, M. F. (Eds.). (2024). <i>Clasificación de Intervenciones de Enfermería (NIC)</i> (8.ª ed.). Elsevier.</li><li>${R[0]?R[0].a:'Guía clínica vigente del tema.'}</li></ol>`);
-  /* conexiones */
-  E.push([nPac[0],p1[0],'l','v'],[p1[0],nDef[0],'a','v'],[nDef[0],pFis[0],'l','h'],[pFis[0],nFis[0],'a','h'],[nDef[0],pE[0],'l','h'],[pE[0],nEpi[0],'a','h'],[nDef[0],p2[0],'l','v'],[p2[0],nNec[0],'a','v'],[nNec[0],p3[0],'l','v']);
-  [bP,bA,bC].forEach(b=>E.push([b.col,p4[0],'l','c']));
-  [s1,s2,s3].forEach(b=>E.push([b.col,p5[0],'l','c']));
-  E.push([p4[0],nCui[0],'a','v'],[nCui[0],pQ1[0],'l','h'],[pQ1[0],nQ1[0],'a','h'],[nCui[0],pQ2[0],'l','h'],[pQ2[0],nQ2[0],'a','h'],[nCui[0],pFa[0],'l','v'],[pFa[0],nFa[0],'a','v'],[nFa[0],pEv[0],'l','v'],[pEv[0],nEv[0],'a','v'],[nEv[0],pCo[0],'l','v'],[p5[0],nCon[0],'a','v'],[nCon[0],p6[0],'l','v'],[p6[0],nRef[0],'a','v']);
-  const sideCol=(...pairs)=>`<div class="cx-side">${pairs.map(([a,b])=>`<div class="cx-sr">${a[1]}${b[1]}</div>`).join('')}</div>`;
-  const ln=id=>{const[c,h]=NI[id];return `<div class="cl-n cx-n ${c.replace(/cx-(main|h|k)\b/g,'')}${/cx-main/.test(c)?' cl-main':''}">${h}</div>`};
-  const lp=id=>`<div class="cl-p">${PI[id]}</div>`;
-  const st=(pp,nn)=>`<div class="cl-s">${lp(pp)}${ln(nn)}</div>`;
-  const side=(...pr)=>`<div class="cl-side">${pr.map(([a,b])=>st(a[0],b[0])).join('')}</div>`;
+  const nRef=N('fm-ref cx-wide',`<b>Referencias (2 de enfermería y 1 médica, APA 7)</b><ol><li>Herdman, T. H., Kamitsuru, S., & Takáo Lopes, C. (Eds.). (2024). <i>Diagnósticos enfermeros: Definiciones y clasificación 2024-2026</i> (13.ª ed.). Elsevier.</li><li>Wagner, C. M., Butcher, H. K., & Clarke, M. F. (Eds.). (2024). <i>Clasificación de Intervenciones de Enfermería (NIC)</i> (8.ª ed.). Elsevier.</li><li>${R[0]?R[0].a:'Guía clínica vigente del tema.'}</li></ol>`);
+  E.push([p5[0],nCon[0],'a','v']);go(nCon,p6,nRef,'v');
+  /* dibujo */
+  const sr=(...pr)=>`<div class="cx-side">${pr.map(([a,b])=>`<div class="cx-sr">${a[1]}${b[1]}</div>`).join('')}</div>`;
+  const tri=(a,c)=>row(a.map(b=>b.html).join(''),'cx-tri'+(c?' '+c:''));
+  const cx=`<div class="cx-wrap s-${S?'e':'c'}"><div class="cx" data-e='${JSON.stringify(E)}'><svg class="cx-svg" aria-hidden="true"></svg>
+   ${row(nPac[1])}${row(p1[1])}
+   ${S?row(nDef[1]):row(nFis[1]+pFis[1]+nDef[1]+pE[1]+nEpi[1],'cx-5')}
+   ${row(p2[1])}${row(nNec[1])}${row(p3[1])}
+   ${tri([bP,bA,bC])}
+   ${S?'':row(p4[1],'cx-gap')+tri(dx,'cx-tri2')}
+   ${row(pC[1],'cx-gap')}
+   ${S?row('<div></div><div></div>'+nCui[1]+sr([pQ1,nQ1],[pQ2,nQ2]),'cx-5 cx-5b'):row(nFa[1]+pFa[1]+nCui[1]+sr([pQ1,nQ1],[pQ2,nQ2]),'cx-5 cx-5b')}
+   ${S?'':row(pEv[1])+row(nEv[1])+row(pCo[1])+tri(cont,'cx-tri2')}
+   ${row(p5[1],S?'':'cx-gap')}${row(nCon[1])}${row(p6[1])}${row(nRef[1])}
+  </div></div>`;
+  /* lectura paso a paso */
+  const ln=id=>{const[c,h]=NI[id];return `<div class="cl-n cx-n ${c.replace(/cx-(main|h|k|mid|wide)\b/g,'')}${/cx-main/.test(c)?' cl-main':''}">${h}</div>`},lp=id=>`<div class="cl-p">${PI[id]}</div>`;
+  const st=(a,b)=>`<div class="cl-s">${lp(a)}${ln(b)}</div>`,side=(...pr)=>`<div class="cl-side">${pr.map(([a,b])=>st(a[0],b[0])).join('')}</div>`;
   const br=b=>`<details class="cl-br" open><summary>${lp(b.pp)}${ln(b.id)}</summary><div class="cl-kids">${b.kk.map(([a,c])=>st(a,c)).join('')}</div></details>`;
-  const outline=`<div class="cxl">${ln(nPac[0])}${st(p1[0],nDef[0])}${side([pFis,nFis],[pE,nEpi])}${st(p2[0],nNec[0])}${lp(p3[0])}<div class="cl-tri">${[bP,bA,bC].map(br).join('')}</div>${st(p4[0],nCui[0])}${side([pQ1,nQ1],[pQ2,nQ2])}${st(pFa[0],nFa[0])}${st(pEv[0],nEv[0])}${lp(pCo[0])}<div class="cl-tri">${[s1,s2,s3].map(z=>`<div class="cl-br">${st(z.a,z.b)}</div>`).join('')}</div>${st(p5[0],nCon[0])}${st(p6[0],nRef[0])}</div>`;
-  return `<div class="cxv" data-v="${mapView()}"><details class="cxv-case"><summary>Ver caso clínico</summary>${t.caso.txt}</details><div class="cxv-t" role="tablist"><button type="button" data-v="l">Lectura paso a paso</button><button type="button" data-v="m">Mapa dibujado</button><button type="button" data-v="f">Pantalla completa</button><button type="button" data-v="x" class="cxv-x">✕ Cerrar</button></div>${outline}<div class="cx-bar"><button type="button" data-z="-">−</button><button type="button" data-z="fit">Ver completo</button><button type="button" data-z="1">Leer al 100 %</button><button type="button" data-z="+">+</button></div>
-  <div class="cx-wrap"><div class="cx" data-e='${JSON.stringify(E)}'>
-   <svg class="cx-svg" aria-hidden="true"></svg>
-   <div class="cx-row cx-3"><div></div>${nPac[1]}<div></div></div><div class="cx-row cx-3"><div></div>${p1[1]}<div></div></div>
-   <div class="cx-row cx-3"><div></div>${nDef[1]}${sideCol([pFis,nFis],[pE,nEpi])}</div>
-   <div class="cx-row cx-3"><div></div>${p2[1]}<div></div></div><div class="cx-row cx-3"><div></div>${nNec[1]}<div></div></div><div class="cx-row cx-3"><div></div>${p3[1]}<div></div></div>
-   <div class="cx-row cx-tri">${bP.html}${bA.html}${bC.html}</div>
-   <div class="cx-row cx-3"><div></div>${p4[1]}<div></div></div>
-   <div class="cx-row cx-3"><div></div>${nCui[1]}${sideCol([pQ1,nQ1],[pQ2,nQ2])}</div>
-   <div class="cx-row cx-3"><div></div>${pFa[1]}<div></div></div><div class="cx-row cx-3"><div></div>${nFa[1]}<div></div></div>
-   <div class="cx-row cx-3"><div></div>${pEv[1]}<div></div></div><div class="cx-row cx-3"><div></div>${nEv[1]}<div></div></div>
-   <div class="cx-row cx-3"><div></div>${pCo[1]}<div></div></div>
-   <div class="cx-row cx-tri cx-tri2">${s1.html}${s2.html}${s3.html}</div>
-   <div class="cx-row cx-3"><div></div>${p5[1]}<div></div></div>
-   <div class="cx-row cx-3"><div></div>${nCon[1]}<div></div></div>
-   <div class="cx-row cx-3"><div></div>${p6[1]}<div></div></div><div class="cx-row">${nRef[1]}</div>
-  </div></div></div>
-  <p class="cm-hint">En el teléfono, «Lectura paso a paso» muestra el mismo mapa de arriba hacia abajo: cada flecha ↓ lleva su palabra de enlace y las ramas se abren o cierran tocándolas. «Mapa dibujado» muestra la jerarquía completa como la entregarás; usa «Pantalla completa» y gira el teléfono para verlo grande. Mapa jerarquizado en formato ENF 903: se lee de arriba hacia abajo siguiendo las flechas, y cada flecha pasa por su palabra de enlace (en cursiva) formando una frase con el concepto anterior y el siguiente; ningún enlace se repite. Los conceptos principales van destacados. Para cumplir el 100 % de la pauta 1, el mapa suma al formato ENF 903 la fisiopatología con su fuente, los instrumentos de valoración, el ejecutor y el horario de cada cuidado, los fármacos con familia, mecanismo, preparación y RAM, la evaluación del objetivo, la autovalencia con su instrumento, la educación intra y extrahospitalaria, y la red con intersector y seguimiento. Los horarios son referenciales: ajústalos a la rutina del servicio. En el teléfono usa «Ver completo» para ver toda la jerarquía y «Leer al 100 %» o «+» para leer y desplazarte. La valoración sigue a Inés Astorquiza: satisfecho, insatisfecho (requerimientos insuficientes), alterado (daño del mecanismo de producción) o modificado (etapa especial). Si tu escuela usa otra edición de NANDA, revisa el nombre de las etiquetas.</p>`;
+  const tr=a=>`<div class="cl-tri">${a.map(z=>`<div class="cl-br">${st(z.a,z.b)}</div>`).join('')}</div>`;
+  const out=`<div class="cxl s-${S?'e':'c'}">${ln(nPac[0])}${st(p1[0],nDef[0])}${S?'':side([pFis,nFis],[pE,nEpi])}${st(p2[0],nNec[0])}${lp(p3[0])}<div class="cl-tri">${[bP,bA,bC].map(br).join('')}</div>${S?'':lp(p4[0])+tr(dx)}${st(pC[0],nCui[0])}${S?side([pQ1,nQ1],[pQ2,nQ2]):side([pFa,nFa],[pQ1,nQ1],[pQ2,nQ2])}${S?'':st(pEv[0],nEv[0])+lp(pCo[0])+tr(cont)}${st(p5[0],nCon[0])}${st(p6[0],nRef[0])}</div>`;
+  return{cx,out};
 }
+function fmtHTML(t){
+  const f=(window.FMT||{})[t.id],m=window.MAPAS[t.id];if(!f||!m)return mapaHTML(t);
+  const c=fmtBuild(t,false),e=fmtBuild(t,true),b=(k,v,x,o)=>`<button type="button" data-${k}="${v}"${o||''}>${x}</button>`;
+  return `<div class="cxv" data-v="${mapView()}" data-s="${mapScope()}"><details class="cxv-case"><summary>Ver caso clínico</summary>${t.caso.txt}</details>
+  <div class="cxv-sg">${b('s','c','Completo <small>cumple las 3 pautas</small>')}${b('s','e','Solo formato ENF 903 <small>el que dibujas</small>')}</div>
+  <div class="cxv-t">${b('v','l','Lectura paso a paso')}${b('v','m','Mapa dibujado')}${b('v','f','Pantalla completa')}${b('h','1','Practicar: tapar')}${b('v','x','✕ Cerrar',' class="cxv-x"')}</div>
+  <p class="cxv-hp">Modo práctica: di en voz alta lo que va en cada cuadro y tócalo para comprobar.</p>
+  ${c.out}${e.out}<div class="cx-bar">${b('z','-','−')}${b('z','fit','Ver completo')}${b('z','1','Leer al 100 %')}${b('z','+','+')}</div>${c.cx}${e.cx}</div>
+  ${typeof ENMARCO!=='undefined'&&!ENMARCO?`<p class="cxv-pdf"><a class="esb" href="mapas.pdf" target="_blank" rel="noopener">${ico('dl')} PDF con los 42 mapas, para imprimir</a></p>`:''}
+  <p class="cm-hint">Se lee de arriba hacia abajo: cada flecha pasa por su palabra de enlace (en cursiva) y forma una frase con los dos conceptos; ningún enlace se repite. <b>«Solo formato ENF 903»</b> trae exactamente lo que pide la escuela y es el que conviene practicar a mano; <b>«Completo»</b> le suma lo que exige la pauta 1: fisiopatología, epidemiología y GES con su fuente, instrumentos, diagnósticos PES, objetivo, ejecutor y horario, fármacos, evaluación, autovalencia, educación y red. Lo marcado <em class="fm-chip">por indagar</em> no aparece en el caso: es lo que debes preguntar en la anamnesis, no lo des por hecho ante la comisión. Los horarios son referenciales. Cada diagnóstico trae su nombre en NANDA-I 2024-2026, la edición citada en las referencias: confirma con tu docente cuál usa la comisión.</p>`;
+}
+function cxPath(type,A,B){
+  if(type==='h'){const iz=B.l+B.w<=A.l+2,x1=iz?A.l:A.l+A.w,x2=iz?B.l+B.w:B.l,y1=A.t+A.h/2,y2=B.t+B.h/2,mx=(x1+x2)/2;return Math.abs(y1-y2)<2?`M${x1} ${y1}H${x2}`:`M${x1} ${y1}H${mx}V${y2}H${x2}`}
+  if(type==='t'){const sx=A.l+16;return `M${sx} ${A.t+A.h}V${B.t+B.h/2}H${B.l}`}
+  if(type==='s')return `M${A.l+18} ${A.t+A.h}V${B.t}`;
+  const x1=A.l+A.w/2,y1=A.t+A.h,x2=B.l+B.w/2,y2=B.t,my=type==='c'?y2-16:(y1+y2)/2;
+  return Math.abs(x1-x2)<2?`M${x1} ${y1}V${y2}`:`M${x1} ${y1}V${my}H${x2}V${y2}`}
 function drawCX(cx){
   const svg=cx.querySelector('.cx-svg');if(!svg||!cx.offsetWidth)return;
-  const E=JSON.parse(cx.dataset.e),o=cx.getBoundingClientRect(),z=parseFloat(cx.dataset.z||1);
-  const r=id=>{const e=document.getElementById(id);if(!e)return null;const b=e.getBoundingClientRect();return{l:(b.left-o.left)/z,t:(b.top-o.top)/z,w:b.width/z,h:b.height/z}};
-  const W=cx.offsetWidth,H=cx.offsetHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
-  let d='',da='';
-  E.forEach(([a,b,kind,type])=>{const A=r(a),B=r(b);if(!A||!B)return;let p;
-    if(type==='h'){const x1=A.l+A.w,y1=A.t+A.h/2,x2=B.l,y2=B.t+B.h/2,mx=(x1+x2)/2;
-      if(B.l<x1){p=`M${x1} ${y1}H${x1+10}V${y2}`}else p=`M${x1} ${y1}H${mx}V${y2}H${x2}`}
-    else if(type==='t'){const sx=A.l+16,y2=B.t+B.h/2;p=`M${sx} ${A.t+A.h}V${y2}H${B.l}`}
-    else if(type==='s'){const sx=A.l+18;p=`M${sx} ${A.t+A.h}V${B.t}`}
-    else{const x1=A.l+A.w/2,y1=A.t+A.h,x2=B.l+B.w/2,y2=B.t,my=type==='c'?y2-14:(y1+y2)/2;
-      p=Math.abs(x1-x2)<2?`M${x1} ${y1}V${y2}`:`M${x1} ${y1}V${my}H${x2}V${y2}`}
-    if(kind==='a')da+=p;else d+=p});
-  svg.innerHTML=`<defs><marker id="ah${cx.dataset.k||''}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><path d="${d}" class="cx-l"/>`+E.filter(e=>e[2]==='a').map(([a,b,k2,type])=>{const A=r(a),B=r(b);if(!A||!B)return'';let p;
-      if(type==='h'){p=`M${A.l+A.w} ${A.t+A.h/2}H${B.l}`}else if(type==='s'){p=`M${A.l+18} ${A.t+A.h}V${B.t}`}else{const x1=A.l+A.w/2,y1=A.t+A.h,x2=B.l+B.w/2,y2=B.t,my=(y1+y2)/2;p=Math.abs(x1-x2)<2?`M${x1} ${y1}V${y2}`:`M${x1} ${y1}V${my}H${x2}V${y2}`}
-      return `<path d="${p}" class="cx-l" marker-end="url(#ah${cx.dataset.k||''})"/>`}).join('');
+  const E=JSON.parse(cx.dataset.e),o=cx.getBoundingClientRect(),z=parseFloat(cx.dataset.z||1),M={};
+  const r=id=>{if(M[id])return M[id];const e=document.getElementById(id);if(!e)return null;const b=e.getBoundingClientRect();return M[id]={l:(b.left-o.left)/z,t:(b.top-o.top)/z,w:b.width/z,h:b.height/z}};
+  const W=cx.offsetWidth,H=cx.offsetHeight,mk='ah'+(cx.dataset.k||'');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
+  let d='',h='';
+  E.forEach(([a,b,kind,type])=>{const A=r(a),B=r(b);if(!A||!B)return;const p=cxPath(type,A,B);if(kind==='a')h+=`<path d="${p}" class="cx-l" marker-end="url(#${mk})"/>`;else d+=p});
+  svg.innerHTML=`<defs><marker id="${mk}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><path d="${d}" class="cx-l"/>${h}`;
 }
 function zoomCX(cx,mode){
-  const wrap=cx.parentElement,base=1180;let z=parseFloat(cx.dataset.z||1);
+  const wrap=cx.parentElement,base=cx.offsetWidth;if(!base)return;let z=parseFloat(cx.dataset.z||1);
   const fit=Math.min(1,(wrap.clientWidth-2)/base);
   if(mode==='fit')z=fit;else if(mode==='1')z=1;else if(mode==='+')z=Math.min(1.6,z+0.15);else if(mode==='-')z=Math.max(fit,z-0.15);
   cx.dataset.z=z;cx.style.transform=`scale(${z})`;wrap.style.height=(cx.offsetHeight*z+4)+'px';
 }
 function mapView(){try{const v=localStorage.getItem('et-mapv');if(v==='l'||v==='m')return v}catch(e){}return innerWidth<900?'l':'m'}
-document.addEventListener('click',e=>{const b=e.target.closest('.cxv-t button');if(!b)return;const v=b.closest('.cxv');
-  if(b.dataset.v==='f'){v.dataset.v='m';v.classList.add('cxv-full');document.body.style.overflow='hidden';requestAnimationFrame(()=>{const cx=v.querySelector('.cx');cx.dataset.z='';initCX()});return}
-  if(v.classList.contains('cxv-full')){v.classList.remove('cxv-full');document.body.style.overflow='';if(b.dataset.v==='x'){requestAnimationFrame(()=>{v.querySelector('.cx').dataset.z='';initCX()});return}}
-  v.dataset.v=b.dataset.v;try{localStorage.setItem('et-mapv',b.dataset.v)}catch(e){}
-  document.querySelectorAll('.cxv').forEach(o=>{if(!o.classList.contains('cxv-full'))o.dataset.v=b.dataset.v});
-  requestAnimationFrame(()=>{document.querySelectorAll('.cxv[data-v=m] .cx').forEach(cx=>cx.dataset.z='');initCX()})});
+function mapScope(){try{if(localStorage.getItem('et-maps')==='e')return 'e'}catch(e){}return 'c'}
+const cxVis=v=>v.querySelector('.cx-wrap.s-'+v.dataset.s+' .cx');
+document.addEventListener('click',e=>{
+  const n=e.target.closest('.cxv.tapa .cx-n');if(n&&!n.classList.contains('fm-pac')){e.preventDefault();n.classList.toggle('vis');return}
+  const b=e.target.closest('.cxv-t button,.cxv-sg button');if(!b)return;const v=b.closest('.cxv'),re=()=>requestAnimationFrame(()=>{const c=cxVis(v);c.dataset.z='';initCX()});
+  if(b.dataset.h){const on=v.classList.toggle('tapa');b.textContent=on?'Mostrar todo':'Practicar: tapar';b.setAttribute('aria-pressed',on);v.querySelectorAll('.vis').forEach(q=>q.classList.remove('vis'));return}
+  if(b.dataset.s){v.dataset.s=b.dataset.s;try{localStorage.setItem('et-maps',b.dataset.s)}catch(e){}re();return}
+  if(b.dataset.v==='f'){v.dataset.v='m';v.classList.add('cxv-full');document.body.style.overflow='hidden';re();return}
+  if(v.classList.contains('cxv-full')){v.classList.remove('cxv-full');document.body.style.overflow='';if(b.dataset.v==='x'){re();return}}
+  v.dataset.v=b.dataset.v;try{localStorage.setItem('et-mapv',b.dataset.v)}catch(e){}re()});
 function initCX(){document.querySelectorAll('.cx').forEach((cx,i)=>{cx.dataset.k=i;
-  if(!cx.dataset.init){cx.dataset.init=1;const bar=cx.parentElement.previousElementSibling;
-    bar&&bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b)zoomCX(cx,b.dataset.z)});
-    if(window.ResizeObserver)new ResizeObserver(()=>{drawCX(cx);zoomCX(cx,'keep')}).observe(cx);}
+  if(!cx.dataset.init){cx.dataset.init=1;const V=cx.closest('.cxv');
+    if(V&&!V.dataset.bar){V.dataset.bar=1;V.querySelector('.cx-bar').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zoomCX(cxVis(V),b.dataset.z)})}
+    if(window.ResizeObserver)new ResizeObserver(()=>{if(cx.offsetWidth){drawCX(cx);zoomCX(cx,'keep')}}).observe(cx);}
   if(!cx.parentElement.clientWidth)return;
   if(!cx.dataset.z)zoomCX(cx,cx.parentElement.clientWidth<900?'fit':'1');else zoomCX(cx,'keep');
   drawCX(cx)})}
@@ -1004,7 +1063,7 @@ function reader(id){
   ${t.sec.map((s,k)=>`<section class="ch" id="c-s${k}"><h2>${s[0]}</h2><div class="prose">${s[1]}</div></section>`+(k===fi&&t.flujo.length?`<section class="ch" id="c-flu"><h2>Esquema de la fisiopatología</h2><div class="flow">${t.flujo.map((f,j)=>`<div data-n="${j+1}">${f}</div>`).join('')}</div></section>`:'')).join('')}
   <section class="ch" id="c-fa"><h2>Fármacos</h2>${escFT(t.id)}${t.fa.map((f,i)=>`<div class="drug">${escF(t.id,i)}<h3>${f.n}</h3><div class="f">${f.f}</div>${dosisHTML(t.id,f)}<dl><dt>Acción</dt><dd>${f.a}</dd><dt>RAM</dt><dd>${f.r}</dd>${avisaHTML(t.id,f)}<dt>Administración y cuidados</dt><dd>${f.c}</dd></dl>${fxLink(f,t)}</div>`).join('')}</section>
   <section class="ch" id="c-val"><h2>Valoración e instrumentos</h2><div class="prose">${t.val}</div></section>
-  <section class="ch" id="c-pae"><h2>Diagnósticos de enfermería y plan</h2>${t.pae.map((p,k)=>`<div class="pae"><div class="no">Prioridad ${k+1}</div><div class="dx">${p.dx}</div><h4>Objetivo</h4><p>${p.obj}</p><h4>Intervenciones</h4><div class="it">${p.int.map(x=>`<div>${x[0]}<span>${x[2]}</span><em>${x[1]}</em></div>`).join('')}</div><h4>Evaluación</h4><p>${p.ev}</p></div>`).join('')}</section>
+  <section class="ch" id="c-pae"><h2>Diagnósticos de enfermería y plan</h2>${t.pae.map((p,k)=>`<div class="pae"><div class="no">Prioridad ${k+1}</div><div class="dx">${p.dx}</div>${window.NANDA26&&NANDA26(p.dx)?`<p class="n26">${NANDA26(p.dx).txt}</p>`:''}<h4>Objetivo</h4><p>${p.obj}</p><h4>Intervenciones</h4><div class="it">${p.int.map(x=>`<div>${x[0]}<span>${x[2]}</span><em>${x[1]}</em></div>`).join('')}</div><h4>Evaluación</h4><p>${p.ev}</p></div>`).join('')}</section>
   <section class="ch" id="c-ctx"><h2>Contexto personal, familiar y comunitario</h2><div class="prose">${t.ctx}</div></section>
   <section class="ch" id="c-edu"><h2>Comunicación y educación</h2><div class="prose">${t.edu}</div></section>
   <section class="ch" id="c-red"><h2>Red, gestión y seguimiento</h2><div class="prose">${t.red}</div></section>
@@ -1110,19 +1169,17 @@ function tradKey(t){
   if(!f)return null;
   const li=a=>`<ul>${a.filter(Boolean).map(v=>`<li>${v}</li>`).join('')}</ul>`;
   const secF=(t.sec.find(z=>z[0]==='Fisiopatología')||[])[1],secN=(t.sec.find(z=>/^Fisiología/.test(z[0]))||[])[1];
-  const picks=(y.fa||[]).map(a=>[t.fa.find(z=>z.n===a[0]),a]).filter(z=>z[0]);if(!picks.length)t.fa.slice(0,2).forEach(z=>picks.push([z,[z.n,fs1(z.a)]]));
-  const admF=(z,a)=>a[2]||(window.ADM||{})[t.id+'|'+z.n]||(t.area==='Adulto'&&(window.ADM||{})[z.n])||fs1(z.c);
-  const [autI,autS]=autF(t,y.aut);
+  const picks=fmFx(t),[autI,autS,autX]=fmAut(t,f,y);
   const eduL=[...String(t.edu).matchAll(/<li>(.*?)<\/li>/g)].map(q=>strip(q[1]));
   const mp=(f.dxr.split(' M/P ')[1]||'').trim();
   const src=R.length?'Fuentes: '+R.map(r=>r.c).join('; ')+'.':'';
   return [
    li(['Me presento con nombre y rol («Buenos días, soy la enfermera…»), con uniforme completo y credencial, y saludo a la comisión.','Llamo al usuario por su nombre ('+f.pac+') y nombro el caso con lenguaje técnico: <b>'+f.dg+'</b>.','Hablo claro y ordenado, sin muletillas, mirando a la comisión; uso lenguaje técnico con ella y lenguaje simple cuando me dirijo al usuario o su familia.','Sigo un orden explícito (fundamentos → valoración → diagnósticos → plan → contexto → red) y cierro con una síntesis.']),
-   li(['<b>Definición:</b> '+strip(m.def||''),'<b>Fisiología normal:</b> '+(y.fis?capf(y.fis):sent(secN,200)),'<b>Fisiopatología:</b> '+sent(secF,320),'<b>Epidemiología y GES:</b> '+strip(x.epi||'')+' · '+t.ges,'<b>Signos vitales y exámenes interpretados:</b> '+f.csv,...picks.map(([z,a])=>`<b>${z.n}</b> (${z.f}): ${capf(a[1])}. Administración: ${capf(strip(admF(z,a)))}. RAM: ${capf(fs1(z.r))}.`),src]),
-   li(['<b>Modelo:</b> Inés Astorquiza, estados de necesidad.'+(f.ast?' Prioritaria: '+f.ast[0]+' (dimensión '+f.ast[1]+'), estado '+f.ast[2]+'; '+f.ast[3]+'.':''),'<b>Necesidades priorizadas:</b> '+(f.n3||f.nec3).join(' · '),'<b>Diagnóstico real (PES):</b> '+f.dxr,'<b>Diagnóstico de riesgo (PE):</b> '+f.dxk,'<b>Objetivo con plazo:</b> '+f.obj,'<b>Intervenciones inmediatas:</b> '+f.inm.join('; ')+' (enfermera, primeros 30 min).','<b>Cuidados con ejecutor y horario:</b><ol>'+f.cui.map(v=>{const[e,h]=ejh(t,v);return `<li>${v} — ${e}; ${h}</li>`}).join('')+'</ol>','<b>Delegación y reevaluación:</b> '+f.inf+'. '+f.rev+'.','<b>Evaluación:</b> al cumplir el plazo, revisar la evolución de '+mp+'; logrado, parcialmente logrado o no logrado, y si no se logra, revalorar y ajustar.']),
-   li(['<b>Factores culturales:</b> '+f.per[0],'<b>Factores de riesgo:</b> '+f.per[1],'<b>Factores protectores:</b> '+f.per[2],'<b>Determinantes sociales:</b> '+f.per[3],'<b>Hábitos y antecedentes relevantes:</b> '+f.ant[3]+'; mórbidos: '+f.ant[0]+'; fármacos: '+f.ant[2],'<b>Autovalencia:</b> '+autI+' (fuente: '+autS+').',strip(t.caso.p[3][1])]),
-   li([...eduL.slice(0,5),'<b>Cómo lo comunico:</b> lenguaje simple, a usuario y cuidador, verificando con devolución («cuénteme cómo lo hará en casa») y entregando material escrito.','<b>Protección:</b> '+strip(t.caso.p[4][1])]),
-   li(['<b>Actores institucionales:</b> '+(y.red||'CESFAM y especialidad'),'<b>Intersector y comunidad:</b> '+intersec(t),'<b>Seguimiento:</b> '+(y.seg||'control al alta'),'<b>Garantías:</b> '+t.ges,strip(t.caso.p[5][1])])
+   li(['<b>Definición:</b> '+strip(f.def||m.def||''),'<b>Fisiología normal:</b> '+(f.fis?f.fis[0]+'.':sent(secN,200)),'<b>Fisiopatología:</b> '+(f.fis?f.fis[1]+'.':sent(secF,320)),'<b>Epidemiología y GES:</b> '+(f.epi?f.epi[0]+(f.epi[1]?' ('+f.epi[1]+')':''):strip(x.epi||''))+'. '+(f.gesc||t.ges),'<b>Signos vitales y exámenes interpretados:</b> '+f.csv,...picks.map(([z,mec,adm])=>`<b>${z.n}</b> (${z.f}): ${capf(mec)}. Administración: ${capf(strip(adm))}. RAM: ${capf(fs1(z.r))}.`),src]),
+   li(['<b>Modelo:</b> Inés Astorquiza, estados de necesidad.'+(f.ast?' Prioritaria: '+f.ast[0]+' (dimensión '+f.ast[1]+'), estado '+f.ast[2]+'; '+f.ast[3]+'.':''),'<b>Necesidades priorizadas:</b> '+(f.n3||f.nec3).join(' · '),'<b>Diagnóstico real (PES):</b> '+f.dxr,'<b>Diagnóstico de riesgo (PE):</b> '+f.dxk,'<b>Objetivo con plazo:</b> '+f.obj,'<b>Intervenciones inmediatas:</b> '+f.inm.join('; ')+' (enfermera, primeros 30 min).','<b>Cuidados con ejecutor y horario:</b><ol>'+f.cui.map((v,i)=>{const[e,h]=fmHor(t,f,v,i);return `<li>${v} — ${e}; ${h}</li>`}).join('')+'</ol>','<b>Delegación y reevaluación:</b> '+f.inf+'. '+f.rev+'.','<b>Evaluación:</b> '+(f.ev?f.ev[0]+'. Ajuste del plan: '+f.ev[1].replace(/^./,z=>z.toLowerCase()):'al cumplir el plazo, revisar la evolución de '+mp)+'. Resultado: logrado, parcialmente logrado o no logrado.']),
+   li(['<b>Factores culturales:</b> '+f.per[0],'<b>Factores de riesgo:</b> '+f.per[1],'<b>Factores protectores:</b> '+f.per[2],'<b>Determinantes sociales:</b> '+f.per[3],'<b>Hábitos y antecedentes relevantes:</b> '+f.ant[3]+'; mórbidos: '+f.ant[0]+'; fármacos: '+f.ant[2],'<b>Autovalencia:</b> '+autI+'.'+(autX?' Instrumento: '+autX:'')+' (fuente: '+autS+').',strip(t.caso.p[3][1])]),
+   li([...(f.edu?['<b>En la atención:</b> '+f.edu[0]+'.','<b>Al alta y en el hogar:</b> '+f.edu[1]+'.']:eduL.slice(0,5)),'<b>Cómo lo comunico:</b> lenguaje simple, a usuario y cuidador, verificando con devolución («cuénteme cómo lo hará en casa») y entregando material escrito.','<b>Protección:</b> '+strip(t.caso.p[4][1])]),
+   li(['<b>Actores institucionales:</b> '+(y.red||'CESFAM y especialidad'),'<b>Intersector y comunidad:</b> '+(f.ints||intersec(t)),'<b>Seguimiento:</b> '+(y.seg||'control al alta'),'<b>Garantías:</b> '+(f.gesc||t.ges),strip(t.caso.p[5][1])])
   ];
 }
 function ejOpen(){

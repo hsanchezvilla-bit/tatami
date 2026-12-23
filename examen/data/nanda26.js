@@ -1,0 +1,63 @@
+/* Equivalencia de etiquetas: ediciones anteriores -> NANDA-I 2024-2026 (13.ª ed.).
+   Contrastada con los anexos de NNNConsult/Elsevier (2025) y la lista de los 277 diagnósticos.
+   t: '=' sin cambio · '>' cambió de nombre · 'x' retirada, se indica la más cercana */
+(function(){
+const L=[
+['Riesgo de perfusión tisular cerebral ineficaz','=','','00201'],
+['Riesgo de disminución de la perfusión tisular cardíaca','x','Riesgo de deterioro de la función cardiovascular','00311'],
+['Perfusión tisular periférica ineficaz','=','','00204'],
+['Gestión ineficaz de la salud','>','Autogestión de la salud ineficaz','00276'],
+['Estilo de vida sedentario','>','Conductas sedentarias excesivas','00355'],
+['Conocimientos deficientes','>','Conocimientos de salud inadecuados','00435'],
+['Obesidad','x','Autogestión del sobrepeso ineficaz','00398'],
+['Riesgo de baja autoestima situacional','>','Riesgo de autoestima situacional inadecuada','00482'],
+['Trastorno de la imagen corporal','>','Imagen corporal alterada','00497'],
+['Riesgo de nivel de glucemia inestable','>','Riesgo de autogestión del patrón de glucemia ineficaz','00489'],
+['Riesgo de deterioro de la integridad cutánea','=','','00047'],
+['Deterioro de la integridad cutánea','=','','00046'],
+['Deterioro de la integridad tisular','=','','00044'],
+['Riesgo de déficit de volumen de líquidos','>','Riesgo de volumen de líquidos inadecuado','00420'],
+['Déficit de volumen de líquidos','>','Volumen de líquidos inadecuado','00421'],
+['Exceso de volumen de líquidos','>','Volumen de líquidos excesivo','00026'],
+['Riesgo de volumen de líquidos excesivo','=','','00370'],
+['Riesgo de desequilibrio electrolítico','>','Riesgo de deterioro del equilibrio hidroelectrolítico','00491'],
+['Riesgo de disminución del gasto cardíaco','=','','00240'],
+['Disminución del gasto cardíaco','x','Riesgo de disminución del gasto cardíaco','00240'],
+['Riesgo de sangrado','>','Riesgo de sangrado excesivo','00374'],
+['Riesgo de caídas','>','Riesgo de caídas del adulto','00303'],
+['Deterioro de la comunicación verbal','=','','00051'],
+['Deterioro de la deglución','=','','00103'],
+['Deterioro de la movilidad física','=','','00085'],
+['Disminución de la capacidad adaptativa intracraneal','x','Riesgo de perfusión tisular cerebral ineficaz','00201'],
+['Riesgo de trombosis','=','','00291'],
+['Riesgo de aspiración','=','','00039'],
+['Deterioro del intercambio de gases','=','','00030'],
+['Patrón respiratorio ineficaz','=','','00032'],
+['Limpieza ineficaz de las vías aéreas','=','','00031'],
+['Riesgo de intolerancia a la actividad','>','Riesgo de disminución de la tolerancia a la actividad','00299'],
+['Intolerancia a la actividad','>','Disminución de la tolerancia a la actividad','00298'],
+['Riesgo de shock','=','','00205'],
+['Riesgo de confusión aguda','=','','00173'],
+['Confusión aguda','=','','00128'],
+['Desequilibrio nutricional: ingesta inferior a las necesidades','>','Ingesta nutricional inadecuada','00343'],
+['Riesgo de ingesta nutricional inadecuada','=','','00409'],
+['Retención urinaria','x','Deterioro de la eliminación urinaria','00016'],
+['Trastorno del patrón del sueño','>','Patrón de sueño ineficaz','00337'],
+['Riesgo de infección','=','','00004'],
+['Riesgo de hipotermia','>','Riesgo de disminución de la temperatura corporal','00473'],
+['Hipertermia','=','','00007'],
+['Riesgo de lesión por presión','>','Riesgo de lesión por presión en el adulto','00304'],
+['Riesgo de asfixia','>','Riesgo de asfixia accidental','00463'],
+['Riesgo de lesión','>','Riesgo de lesión física','00336'],
+['Afrontamiento familiar comprometido','>','Afrontamiento familiar desadaptativo','00373'],
+['Dolor agudo','=','','00132'],
+['Dolor crónico','=','','00133'],
+['Duelo anticipado','x','Riesgo de duelo desadaptativo','00302'],
+['Ansiedad','>','Ansiedad excesiva','00400'],
+['Temor','>','Temor excesivo','00390'],
+['Interrupción de la lactancia materna','>','Amamantamiento exclusivo alterado','00347']];
+window.NANDA26=function(dx){
+  const s=String(dx).replace(/<[^>]+>/g,'').trim(),z=L.find(r=>s.startsWith(r[0]));if(!z)return null;
+  return{t:z[1],n:z[2]||z[0],c:z[3],txt:z[1]==='='?`NANDA-I 2024-2026: mismo nombre (${z[3]})`:z[1]==='>'?`NANDA-I 2024-2026: ${z[2]} (${z[3]})`:`Retirada en NANDA-I 2024-2026; la más cercana: ${z[2]} (${z[3]})`};
+};
+})();
