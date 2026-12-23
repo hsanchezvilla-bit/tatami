@@ -139,10 +139,11 @@ hbp:['AUA','GRA','ARN'],renal:['CKD','UKK','BOS'],politrauma:['ATL','ROS','N232'
 'p-convfebril':['FER','CRS','N217'],'p-meningitis':['MEN','MEP','N240'],'p-tec':['N232','FIG','ESP'],
 'p-quemaduras':['PLM','ABA','MIL'],'p-dm1':['IS4','ISP','A14']};
 const NOTA={
+'p-tec':'Epidemiología chilena: Möller Opazo, M., Moreno Moreno, I., Guesalaga Ulloa, V., Barros Cruz, A., Muñoz Vergara, D., & Lacassie Hasbún, M. (2025). Tendencias de la tasa de mortalidad por traumatismo encéfalo craneano en Chile desde 2002 a 2023. <i>Revista Confluencia, 8</i>. https://doi.org/10.52611/confluencia.2025.1308',
 biliar:'SAGES 2024 aplica porque su panel también aborda colecistectomía laparoscópica; si la comisión pide guía de colecistitis específica, Tokio 2018 sigue siendo el estándar diagnóstico (declárala como excepción, >5 años).',
 'p-shu':'Si te piden fuente nacional, agrega la ficha ACHIPIA 2024 de STEC; los datos epidemiológicos chilenos de SHU tienen más de 15 años y conviene decirlo.',
 'p-quemaduras':'Normativa nacional complementaria: Guía MINSAL Gran Quemado 2016 (vigente, >5 años). Menciónala como norma, no como evidencia.',
-quemados:'Normativa nacional complementaria: Guía MINSAL Gran Quemado 2016 (vigente, >5 años) y GES N° 55. Menciónala como norma, no como evidencia.',
+quemados:'La cifra de 2007 (MINSAL e INE) está citada en <i>Revista Médica Clínica Las Condes, 37</i>(3), 375–383 (2026). Normativa nacional complementaria: Guía MINSAL Gran Quemado 2016 (vigente, >5 años) y GES N° 55. Menciónala como norma, no como evidencia.',
 'p-diarrea':'La referencia PALS 2025 respalda el manejo del shock hipovolémico si el caso se deshidrata gravemente.',
 arritmias:'La guía AHA/ASA 2026 de ACV respalda la explicación del riesgo embólico de la FA.',
 dlp:'Recuerda que la GES de HTA/DM/DLP es el PSCV; la normativa chilena se cita aparte como contexto, no como una de las 3 referencias de evidencia.'};

@@ -271,7 +271,7 @@ x:{csv:'EVA 8: dolor severo; extremidad acortada y en rotación externa, con Rx:
 rev:'El dolor, quinto signo vital, con EVA o PAINAD: mal tratado mantiene el delirium. Se suma el CAM cada turno, porque el delirium fluctúa'}},
 
 quemados:{d:'Gran quemado: lesión que pone en riesgo la vida por su extensión, su profundidad o el compromiso de la vía aérea',
-e:['Las quemaduras son causa importante de hospitalización y secuelas; no hay una tasa nacional reciente','MINSAL, guía GES N°55'],
+e:['Mortalidad de 4,5 por 100.000 habitantes en 2007, con 569 muertes y 6.435 egresos; no encontramos una cifra nacional más nueva','MINSAL e INE (2007)'],
 g:'GES N°55: estabilización en 8 h y tratamiento en 72 h en un centro con capacidad resolutiva',
 c:['Se calefacciona con estufa a parafina','?Costumbres: dormir con la estufa encendida','?Creencias: remedios caseros sobre la quemadura'],
 r:['Personal: 36 % quemado e inhalación de humo','Familiar: todos quedaron damnificados','?Social: vivienda sin detector de humo'],
@@ -392,7 +392,7 @@ ev:['T° a las 2 h; Glasgow, fontanela y pupilas cada 1 h','Si baja el Glasgow o
 x:{rev:'La FC y la PA: bradicardia con hipertensión sugiere hipertensión intracraneana; taquicardia con PA baja, shock. Se suma el nivel de conciencia'}},
 
 'p-tec':{d:'Lesión del cerebro por una fuerza externa; es moderado cuando el Glasgow está entre 9 y 12',
-e:['El trauma es causa importante de muerte y discapacidad infantil; no hay una tasa nacional reciente','MINSAL, guía GES N°49'],
+e:['1.345 muertes por TEC en Chile en 2023; la tasa más baja fue entre los 5 y 9 años','Möller et al. (2025), Rev. Confluencia'],
 g:'GES N°49: confirmación en 12 h y tratamiento en 24 h',
 c:['?Costumbres: juegos cerca de ventanas','?Creencias: culpa y castigo en la familia','?Crianza: quiénes lo supervisan'],
 r:['Personal: caída de un segundo piso y vómitos','Familiar: madre con culpa','?Social: otros riesgos en la casa'],
