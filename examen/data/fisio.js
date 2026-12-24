@@ -338,16 +338,18 @@ const PG={hta:[.02,.1,.25,.55,9],dlp:[.02,.06,.16,.45,.85],obesidad:[.02,.1,.45,
 const nf=(v,d)=>(v+1e-9).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:true});
 const cifra=(z,g)=>{if(z.r)return'×'+Math.round(1/Math.pow(L(1,.5,tr(g,.12,1)),4));if(z.l)return z.l[mn(z.l.length-1,Math.floor(cl(g)*z.l.length))];const u=z.e==='tarde'?tr(g,.68,1):z.e==='pronto'?tr(g,.02,.45):z.e==='fc'?tr(g,.05,.75):tr(g,.12,1),v=[].concat(z.a).map((a,i)=>nf(L(a,[].concat(z.b)[i],u),z.d));return v.join('/')+(z.u?' '+z.u:'')};
 /* motor: un solo reloj, dibuja solo lo que se ve en pantalla */
-const viv=new Set();let raf=0,ant=0;const qt=()=>window.quietoOn?quietoOn():matchMedia('(prefers-reduced-motion:reduce)').matches;
+const viv=new Set();let raf=0,ant=0,ult=0;const qt=()=>window.quietoOn?quietoOn():matchMedia('(prefers-reduced-motion:reduce)').matches;
 function pinta(v){const k=v.cv,dpr=mn(2.5,devicePixelRatio||1),w=k.clientWidth;if(!w)return;const pw=Math.round(w*dpr),ph=Math.round(w*H/W*dpr);if(k.width!==pw||k.height!==ph){k.width=pw;k.height=ph}c=k.getContext('2d');mudo=v.mudo;c.setTransform(pw/W,0,0,pw/W,0,0);c.globalAlpha=1;v.s.g=v.g;E[X[v.id][0]](v.g,v.s,X[v.id][1]);
   if(v.hud){const t=X[v.id][2].map(z=>cifra(z,v.g));t.forEach((x,i)=>{if(v.hud[i]&&v.hud[i].textContent!==x)v.hud[i].textContent=x})}if(v.cb)v.cb(v.g)}
-function reloj(t){raf=0;const dt=mn(.05,(t-ant)/1000||.016);ant=t;let hay=0;for(const v of viv){if(!v.cv.isConnected){viv.delete(v);v.ob&&v.ob.disconnect();continue}if(!v.ve)continue;hay=1;
-    if(v.d>0){v.e+=dt;const u=cl(v.e/v.d);v.g=L(v.g0,v.g1,v.lin?u:u*u*(3-2*u));if(u>=1){v.d=0;const f=v.fin;v.fin=null;f&&f()}}
+function reloj(t){raf=0;t=performance.now();const dr=mn(.6,(t-ant)/1000||.016),dt=mn(.12,dr);ult=t;ant=t;let hay=0;for(const v of viv){if(!v.cv.isConnected){viv.delete(v);v.ob&&v.ob.disconnect();continue}if(!v.ve)continue;hay=1;
+    if(v.d>0){v.e+=dr;const u=cl(v.e/v.d);v.g=L(v.g0,v.g1,v.lin?u:u*u*(3-2*u));if(u>=1){v.d=0;const f=v.fin;v.fin=null;f&&f()}}
     if(!v.q||v.d>0||v.suc){v.s.dt=v.q?0:dt;v.s.t+=v.q?0:dt;v.suc=0;pinta(v)}if(v.q&&!v.d&&!v.suc&&!v.esp)continue;
-    if(v.esp>0){v.esp-=dt;if(v.esp<=0){const f=v.aut;v.aut=null;f&&f()}}}
+    if(v.esp>0){v.esp-=dr;if(v.esp<=0){const f=v.aut;v.aut=null;f&&f()}}}
   if(hay&&!document.hidden)raf=requestAnimationFrame(reloj)}
 const anda=()=>{if(!raf){ant=performance.now();raf=requestAnimationFrame(reloj)}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)anda()});
+/* si el visor no entrega cuadros, sigue igual con un temporizador */
+setInterval(()=>{if(document.hidden||!viv.size||qt())return;const t=performance.now();if(t-ult>260){let v=0;for(const x of viv)if(x.ve&&x.cv.isConnected)v=1;if(v){cancelAnimationFrame(raf);reloj(t)}}},90);
 /* ---------- corazón del electro: contracción y conducción siguen al trazado ---------- */
 const est=new WeakMap();
 function electro(cv,d,T){const dpr=mn(2.5,devicePixelRatio||1),w=cv.clientWidth;if(!w)return;const pw=Math.round(w*dpr),ph=Math.round(w*H/W*dpr);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}c=cv.getContext('2d');mudo=false;c.setTransform(pw/W,0,0,pw/W,0,0);c.globalAlpha=1;
@@ -384,7 +386,7 @@ function electro(cv,d,T){const dpr=mn(2.5,devicePixelRatio||1),w=cv.clientWidth;
 }
 window.FISIO={electro,tiene:id=>!!X[id],pasos:id=>PG[id],escena:id=>X[id][0]+(X[id][1].k||''),cifras:id=>X[id][2].map(z=>z.n),
  /* o.g inicio · o.mudo sin rótulos · o.cb(g) en cada cuadro · o.hud elementos para las cifras */
- monta(cv,id,o={}){const v={cv,id,g:o.g||0,s:{t:h(id.length)*3+2,dt:0},mudo:!!o.mudo,cb:o.cb,hud:o.hud,ve:0,d:0,q:qt(),suc:1,esp:0};viv.add(v);
+ monta(cv,id,o={}){const v={cv,id,g:o.g||0,s:{t:h(id.length)*3+2,dt:0},mudo:!!o.mudo,cb:o.cb,hud:o.hud,ve:1,d:0,q:qt(),suc:1,esp:0};viv.add(v);
   /* deja la escena andando antes de mostrarla, para que no parta vacía */
   if(window.IntersectionObserver){v.ob=new IntersectionObserver(z=>{v.ve=z[z.length-1].isIntersecting;if(v.ve){v.suc=1;anda()}},{rootMargin:'80px'});v.ob.observe(cv)}else{v.ve=1}anda();
   return{get g(){return v.g},ir(g1,d=3,lin,fin){v.esp=0;v.aut=null;if(v.q)d=Math.min(d,.01);v.g0=v.g;v.g1=g1;v.e=0;v.d=mx(.01,d);v.lin=lin;v.fin=fin;v.suc=1;anda()},en(seg,f){if(v.q)return;v.esp=seg;v.aut=f;anda()},pon(g){v.d=0;v.esp=0;v.g=g;v.suc=1;anda()},mudo(b){v.mudo=b;v.suc=1;anda()},fin(){viv.delete(v);v.ob&&v.ob.disconnect()}}}};
