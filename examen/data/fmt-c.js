@@ -164,7 +164,7 @@ nec3:['1. Evitar peligros: dolor y shock','2. Higiene y protección de la piel: 
 inm:['Analgesia con opioide según indicación','Iniciar Parkland y mantención','Cubrir y evitar hipotermia'],
 dxr:'Dolor agudo R/C lesión térmica M/P FLACC 8 y llanto intenso',
 dxk:'Riesgo de déficit de volumen de líquidos R/C aumento de la permeabilidad capilar por quemadura extensa',
-obj:'Josefa presentará FLACC ≤3 en reposo y durante las curaciones',
+obj:'Josefa presentará FLACC ≤3 en 1 hora y lo mantendrá durante las curaciones',
 cui:['Administrar morfina 0,05-0,1 mg/kg EV titulada (opioide; depresión respiratoria)','Administrar Ringer lactato por Parkland: 840 mL/24 h, la mitad en 8 h desde la quemadura (cristaloide; sobrecarga)','Agregar mantención con glucosa (1.200 mL/día) y diuresis meta 14 mL/h','Curación con técnica aséptica y analgesia previa','Educación a los padres y derivación a COANIQUEM'],
 inf:'Que se informe diuresis <14 mL/h, FC >160, hipotermia o somnolencia',
 rev:'La diuresis horaria: guía la reposición de volumen',

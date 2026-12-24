@@ -265,5 +265,8 @@ function monta(root,o){const id=root.dataset.mx,D=F[id];if(!D||root.dataset.ok)r
   root.addEventListener('click',ev=>{const b=ev.target.closest('[data-mxi]');if(b){ev.stopPropagation();pon(+b.dataset.mxi);o.toque&&o.toque();return}if(ev.target.closest('[data-mxs]')||(ev.target===cv&&D.so)){ev.stopPropagation();oir()}});
   if(v.toca){const m=ev=>{const r=cv.getBoundingClientRect();v.toca(ev.clientX-r.left,r.width);if(v.q)requestAnimationFrame(()=>f(0))};let ap=0;cv.addEventListener('pointerdown',ev=>{ap=1;m(ev)});cv.addEventListener('pointermove',ev=>{if(ap||ev.pointerType==='mouse')m(ev)});['pointerup','pointercancel','pointerleave'].forEach(n=>cv.addEventListener(n,()=>ap=0));cv.style.touchAction='pan-y'}
   tex();if(v.q)requestAnimationFrame(()=>{f(3);if(document.fonts)document.fonts.ready.then(()=>f(0))});else{f(.016);o.vive(root,f)}return v}
-window.MONI={F,html,monta,tiene:id=>!!F[id]};
+/* monitor suelto, para casos que cambian: se le entregan los signos vitales y él los dibuja */
+function libre(cv,o){const D={l:o.l,rw:0,s:o.s||4,e:[{p:o.p||{}}]},v={D,i:0,q:o.q,qe:[],mu:true};monitor(v);cv.style.height=v.H+'px';let W=0,x;
+  return{v,pon(p){D.e[0].p=p},lat(f){v.S.lat=f},pinta(d){const w=cv.clientWidth;if(!w)return;if(w!==W){W=w;const r=mn(3,window.devicePixelRatio||1);cv.width=Math.round(w*r);cv.height=Math.round(v.H*r);x=cv.getContext('2d');x.setTransform(r,0,0,r,0,0)}c=x;mudo=true;c.globalAlpha=1;c.fillStyle=FO;c.fillRect(0,0,W,v.H);v.pinta(d,W)}}}
+window.MONI={F,html,monta,libre,tiene:id=>!!F[id]};
 })();
