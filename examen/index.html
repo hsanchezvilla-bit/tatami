@@ -316,6 +316,10 @@ body.foco .view,body.foco .tabs{visibility:hidden}body.foco .view *,body.foco .v
 .mxe{display:flex;flex-wrap:wrap;gap:6px}.mxe button{flex:1 1 auto;min-height:44px;padding:6px 12px;border-radius:13px;background:#1a3148;color:#c9dcee;font-size:14.5px;font-weight:700;line-height:1.15}.mxe button[aria-pressed=true]{background:#ffd166;color:#14162b}.mxe button:active{transform:scale(.97)}
 .mn .mxc{margin:0;padding:0 6px;font-size:16px;line-height:1.4;color:#e9f3ff;min-height:67px}.mn .mxn{margin:0;padding:0 6px 4px;font-size:14px;line-height:1.35;color:#a9c0d6}
 .mnc{max-width:560px}.mng .mxh,.mng .mxe,.mng .mxc,.mng .mxn{display:none}.mng{margin-bottom:12px;padding:8px}.mng .mx.ver .mxh{display:flex}
+/* dónde queda guardado el progreso */
+.nbd{margin-top:12px;border-radius:16px;background:var(--soft)}.nbd summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:15.5px;font-weight:700}.nbd summary::-webkit-details-marker{display:none}.nbd summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--mute);border-width:0 2.500px 2.500px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s;flex:none}.nbd[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.nbp{width:12px;height:12px;border-radius:50%;flex:none;background:#1f9d5c}.n-abre .nbp,.n-guarda .nbp{background:#d99a1c;animation:titila 1s ease-in-out infinite}.n-sin .nbp{background:#d99a1c}.n-marco .nbp{background:#d5432b}
+.nbd[open]{padding-bottom:6px}.nbd p{margin:0 16px 12px;font-size:15.5px;line-height:1.45;max-width:62ch}.nbb,.nbx{display:flex;flex-wrap:wrap;gap:8px;margin:0 16px 12px}.nbx[hidden]{display:none}.nbb button,.nbx button,.nba{flex:1 1 140px;min-height:48px;border-radius:14px;background:var(--pri);color:var(--bg);font-weight:700;font-size:15.5px;padding:8px 14px}.nba{display:grid;place-items:center;text-decoration:none}.nbx textarea{flex:1 1 100%;font:15px/1.4 ui-monospace,Menlo,monospace;font-size:16px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical}.nbm{font-weight:700}.nbm:empty{display:none}
 /*fin-turno-css*/
 </style>
 <div class="mini" id="mini" role="region" aria-label="Reproductor" hidden></div>
@@ -1066,7 +1070,8 @@ const T=window.TEMAS,G=window.G,$=id=>document.getElementById(id);
 T.forEach(t=>{const x=window.EXTRA[t.id]||{};t.flujo=x.flujo||[];t.com=x.com||[]});
 window.SECX.forEach(([id,after,sec])=>{const t=T.find(x=>x.id===id);if(!t)return;let i=t.sec.findIndex(s=>s[0]===after);if(i<0)i=t.sec.length-1;let j=i+1;while(j<t.sec.length&&t.sec[j].extra)j++;sec.extra=1;t.sec.splice(j,0,sec)});
 window.QX.forEach(([id,q])=>{const t=T.find(x=>x.id===id);if(t)t.quiz.push(q)});
-const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* lo guardado va al navegador; si el visor no lo permite queda en memoria. ls.cambio avisa a la nube */
+const MEM={},ls={get(k,d){try{const v=k in MEM?MEM[k]:localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){const j=JSON.stringify(v);if(j===undefined)return;let a=MEM[k];try{if(a===undefined)a=localStorage.getItem(k);localStorage.setItem(k,j);delete MEM[k]}catch(e){MEM[k]=j}if(a!==j&&!ls.calla&&ls.cambio)ls.cambio(k)}};
 let read=ls.get('et-read',{}),wrong=ls.get('et-wrong',{}),fs=ls.get('et-fs',18),area=ls.get('et-area',null);
 const AREAS=['Adulto','Pediatría'];if(!AREAS.includes(area))area='Adulto';let modo=ls.get('et-modo','trad');if(!G.modos[modo])modo='trad';
 const ETAPAS=()=>modo==='ts'?G.etapasTS:G.etapas;
@@ -1383,17 +1388,17 @@ function zoomCX(cx,mode){
   if(mode==='fit')z=fit;else if(mode==='1')z=1;else if(mode==='+')z=Math.min(1.6,z+0.15);else if(mode==='-')z=Math.max(fit,z-0.15);
   cx.dataset.z=z;cx.style.transform=`scale(${z})`;wrap.style.height=(cx.offsetHeight*z+4)+'px';
 }
-function mapView(){try{const v=localStorage.getItem('et-mapv');if(v==='l'||v==='m')return v}catch(e){}return innerWidth<900?'l':'m'}
-function mapScope(){try{if(localStorage.getItem('et-maps')==='e')return 'e'}catch(e){}return 'c'}
+function mapView(){const v=ls.get('et-mapv',null);return v==='l'||v==='m'?v:innerWidth<900?'l':'m'}
+function mapScope(){return ls.get('et-maps',null)==='e'?'e':'c'}
 const cxVis=v=>v.querySelector('.cx-wrap.s-'+v.dataset.s+' .cx');
 document.addEventListener('click',e=>{
   const n=e.target.closest('.cxv.tapa .cx-n');if(n&&!n.classList.contains('fm-pac')){e.preventDefault();n.classList.toggle('vis');return}
   const b=e.target.closest('.cxv-t button,.cxv-sg button');if(!b)return;const v=b.closest('.cxv'),re=()=>requestAnimationFrame(()=>{const c=cxVis(v);c.dataset.z='';initCX()});
   if(b.dataset.h){const on=v.classList.toggle('tapa');b.textContent=on?'Mostrar todo':'Practicar: tapar';b.setAttribute('aria-pressed',on);v.querySelectorAll('.vis').forEach(q=>q.classList.remove('vis'));return}
-  if(b.dataset.s){v.dataset.s=b.dataset.s;try{localStorage.setItem('et-maps',b.dataset.s)}catch(e){}re();return}
+  if(b.dataset.s){v.dataset.s=b.dataset.s;ls.set('et-maps',b.dataset.s);re();return}
   if(b.dataset.v==='f'){v.dataset.v='m';v.classList.add('cxv-full');document.body.style.overflow='hidden';re();return}
   if(v.classList.contains('cxv-full')){v.classList.remove('cxv-full');document.body.style.overflow='';if(b.dataset.v==='x'){re();return}}
-  v.dataset.v=b.dataset.v;try{localStorage.setItem('et-mapv',b.dataset.v)}catch(e){}re()});
+  v.dataset.v=b.dataset.v;ls.set('et-mapv',b.dataset.v);re()});
 function initCX(){document.querySelectorAll('.cx').forEach((cx,i)=>{cx.dataset.k=i;
   if(!cx.dataset.init){cx.dataset.init=1;const V=cx.closest('.cxv');
     if(V&&!V.dataset.bar){V.dataset.bar=1;V.querySelector('.cx-bar').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.z==='play')armaCX(cxVis(V));else zoomCX(cxVis(V),b.dataset.z)}})}
@@ -2317,16 +2322,17 @@ function eligeP(evita){
 const JUEGOS=[['fis','Mira por dentro','La falla, en movimiento','#b7e3ff'],['mon','¿De quién es?','La gráfica propia de cada cuadro','#a5e6c6'],['voz','¿Quién habla?','Reconócelo por lo que dice','#ffc0a8'],['azul','Código azul','Un paro, paso a paso','#a9c8ff'],['aus','Ausculta','Pulmón, corazón y tos','#a8eec1'],['mem','Memorama','Paciente y su pista','#e3b9f2'],['si','¿Lo hago o no?','Errores que cuestan caro','#ffd166'],['nor','Normal o alterado','Valores de cada caso','#9ad5ff'],['sig','¿Dónde lo buscas?','Signos en el cuerpo','#f7b9c9'],['cad','Arma la cadena','Fisiopatología paso a paso','#a8eec1'],['pes','Arma el PES','Problema, R/C y M/P','#ffb98f'],['ecg','¿Qué ritmo es?','Monitor en movimiento','#8fe3dc'],['jer','Carga la jeringa','Dosis a mL','#c9c4ff'],['got','Ajusta el goteo','Gotas por minuto','#b8e08a'],['int','El intruso','Un signo no calza','#ffa9a0'],['par','Fármaco y familia','Une las parejas','#e6cfa0'],['ges','¿Qué GES es?','Número del problema','#b7cdf5'],['alt','Alternativas','Preguntas del temario','#e3b9f2']];
 function hoy(){
   const fd=FD();if(fd){hoyFinde(fd);return}
-  const L=inArea(),S=ls.get('et-sala',{});if(!hoyT||hoyT.area!==area||(S[hoyT.id]&&S[hoyT.id].last===nDia()&&S[hoyT.id].due>nDia()))hoyT=eligeP();
+  const L=inArea(),S=ls.get('et-sala',{});const cu=nbCur();if(cu&&!hoyT&&cu.t.area===area)hoyT=cu.t;if(!hoyT||hoyT.area!==area||(S[hoyT.id]&&S[hoyT.id].last===nDia()&&S[hoyT.id].due>nDia()))hoyT=eligeP();
   const t=hoyT,e=estP(t.id),pend=L.filter(x=>estP(x.id)==='vuelve').length,nue=L.filter(x=>!S[x.id]).length,f=faltan();
   const D=new Set(ls.get('et-days',[])),d0=new Date(),dw=(d0.getDay()+6)%7,sem='LMMJVSD'.split('').map((l,i)=>{const d=new Date(d0);d.setDate(d0.getDate()-dw+i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return[l,D.has(k),i===dw]}),ns=sem.filter(x=>x[1]).length;
   const cta=c=>L.filter(x=>estP(x.id)===c).length,porDia=f>0&&nue?Math.ceil(nue/Math.max(1,f-2)):0;
   $('v-hoy').innerHTML=`<header class="hy"><div class="ecn">${escena(t)}<div class="hytop">${pend?`<span class="tpl">${pend} ${pend===1?'control':'controles'} hoy</span>`:'<span></span>'}<div class="hyd">${mzBoton()}<button class="tpl" data-hoy="son">${ico(SONT[sonK()][0],20)} ${SONT[sonK()][1]}</button></div></div>${hablaBtn(t)}</div>
   <div class="hyb"><span class="tag${e==='vuelve'?' c':''}">${e==='nuevo'?'Paciente nuevo':e==='vuelve'?'Le toca control':ESTN[e]}</span><h1>${nomP(t)} te espera</h1><p>${corto(t)} · ${edadP(t)}</p>
-  <button class="go" data-hoy="go">${ico('play',24)}<span>Empezar turno <small>· unos 5 min</small></span></button>
+  <button class="go" data-hoy="go">${ico('play',24)}<span>${cu&&cu.t===t?`Seguir turno <small>· vas en ${cu.c.i+1} de ${cu.c.p.length}</small>`:'Empezar turno <small>· unos 5 min</small>'}</span></button>
   <div class="hy2"><button data-hoy="raf">${ico('rayo',22)}<span>Me cuesta partir: 90 segundos</span></button><button data-hoy="otro">${ico('dice',22)}<span>Otro paciente</span></button></div></div></header>
   <div class="wrap">${avisoMov()}<div class="sem" aria-label="Días con estudio esta semana">${sem.map(([l,on,h])=>`<div class="${on?'on ':''}${h?'hoy':''}"><i>${on?ico('ok',20):''}</i>${l}</div>`).join('')}</div>
   <div class="semt"><span>${ns?`<b>${ns} ${ns===1?'día':'días'}</b> con estudio esta semana`:'Marca hoy con un turno'}</span><button data-hoy="ex">${f==null?'Poner fecha':f>0?`Faltan ${f} ${f===1?'día':'días'}`:f===0?'Tu examen es hoy':'Cambiar fecha de examen'}</button><input type="date" id="hEx" value="${ls.get('et-exam','')}" aria-label="Fecha de examen" hidden></div>
+  ${nbHTML()}
   <button class="avz" data-fd="av"><span>${ico('rel',30)}</span><span><b>${f!=null&&f>=0&&f<=8?`Faltan ${f} ${f===1?'día':'días'}: arma tu plan intensivo`:'¿Te avisaron? Arma tu fin de semana'}</b><small>Aviso el viernes, examen el lunes: pones la hora y sale el plan por bloques.</small></span>${ico('sig1',22)}</button>
   ${nue?`<p class="mute" style="margin:12px 0 0;font-size:15.5px">${porDia?`Para conocerlos a todos antes del examen: ${porDia} ${porDia===1?'paciente nuevo':'pacientes nuevos'} por día.`:`Mientras no avisen, adelanta: con 2 pacientes nuevos al día los conoces a todos el ${(d=>d.getDate()+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()])(new Date(Date.now()+Math.ceil(nue/2-1)*864e5))}, y ese fin de semana solo repasas.`}</p>`:''}
   <section class="hsec"><div class="hh"><h2>Tu sala</h2><div class="swl">${AREAS.map(a=>`<button data-ar="${a}" class="${a===area?'on':''}">${a}</button>`).join('')}</div></div>
@@ -2359,7 +2365,7 @@ function tnVol(){const b=$('tnV'),x=SONT[sonK()];b.innerHTML=ico(x[0],22);b.setA
 function tnBarra(){tnVol();$('tnS').innerHTML=tn.p.map((_,k)=>`<i class="${k<tn.i?'on':''}"></i>`).join('')}
 function tnPon(b,f=''){if(!ov)calla();globoF();TB().innerHTML=`<div class="tnc">${b}</div>`;TB().scrollTop=0;TF().innerHTML=f?`<div>${f}</div>`:''}
 function tnPaso(){
-  const p=tn.p[tn.i];tnBarra();const hi=p&&p.k==='hist';$('tn').className='tn'+(hi?' thi':'');$('tn').style.background=hi?PERS[p.t.id].f:'';
+  nbTurno();const p=tn.p[tn.i];tnBarra();const hi=p&&p.k==='hist';$('tn').className='tn'+(hi?' thi':'');$('tn').style.background=hi?PERS[p.t.id].f:'';
   if(!p){tn.fin();return}
   if(hi)histo(p);else JG[p.k](p);
 }
@@ -2460,7 +2466,7 @@ function colaDe(t){
   const V=gira(['nor','sig','cad','int','par','ges','ecg','jer','aus'].filter(k=>puede(k,t))).slice(0,3),b=gira(['si','pes'])[0];usa([...V,b]);return shuffle([alt(0),mk(b,t),...V.map(k=>mk(k,t))]);
 }
 let nTur=0;
-function turno(id){const t=byId(id);if(!t){location.hash='hoy';return}if(t.area!==area){area=t.area;ls.set('et-area',area)}hoyT=t;tnAbre({p:colaDe(t),t,fin(){cierreT(t)}})}
+function turno(id){const t=byId(id);if(!t){location.hash='hoy';return}if(t.area!==area){area=t.area;ls.set('et-area',area)}hoyT=t;tnAbre(Object.assign({p:null},nbSigue(id)||{p:colaDe(t)},{t,cola:1,fin(){ls.set('et-cur',null);cierreT(t)}}))}
 function cierreT(t){
   const pct=tn.tot?tn.ok/tn.tot:0,l0=lugar(ls.get('et-sala',{})[t.id]),antes=estP(t.id),r=guardaP(t.id,pct),e=estP(t.id),ok=pct>=.7,sig=(hoyT=null,eligeP(t.id)),gr=sube(),sor=++nTur%2===0?sorSig():null;
   const N={si:'qué se hace y qué no',nor:'valores normales',sig:'signos en el cuerpo',cad:'fisiopatología',pes:'el PES',alt:'alternativas',ges:'el GES',int:'signos propios del cuadro',par:'familias de fármacos',ecg:'ritmos',jer:'cálculo de dosis',aus:'auscultación'},F=[...new Set(tn.fallos)].map(k=>N[k]);
@@ -2590,7 +2596,7 @@ function hoyFinde(f){
     return c+`<div class="fbl"><b class="num">${hhmm(b.i)}</b><span>${resumenB(b)}<small>${[...new Set(b.x.map(y=>y.id?SIGLA[y.id]||corto(byId(y.id)):'Caso al azar'))].join(', ')}</small></span></div>`}).join('');
   const falta=pl.quedaV?`No alcanzas a conocer ${pl.quedaV} de los ${pl.tot} con este horario. Parte igual por los rojos: el plan ya los puso primero.`:pl.quedaO?`Alcanzas a conocerlos a todos. Ante la comisión quedan fuera ${pl.quedaO}, los que mejor sabes.`:'Alcanzas a conocerlos a todos y a rendir cada uno ante la comisión.';
   $('v-hoy').innerHTML=`<header class="hy"><div class="ecn">${escena(t)}<div class="hytop"><span class="tpl">${ico('rel',20)} Faltan ${cuenta(ex-now)}</span><div class="hyd">${mzBoton()}<button class="tpl" data-hoy="son" aria-label="Sonido: ${SONT[sonK()][1].toLowerCase()}. Tocar para cambiar">${ico(SONT[sonK()][0],20)}</button></div></div>${hablaBtn(t)}</div><div class="hyb">${tarj}</div></header>
-  <div class="wrap"><section class="hsec"><h2>Cómo vas</h2><div class="fbs">${bar(kn,'Los conoces','#e3a008')}${bar(kf,'Firmes, con un control aprobado','#3d6fe0')}${bar(ko,'Rendidos ante la comisión','var(--ok)')}</div><p class="mute" style="margin:10px 0 0;font-size:15.5px">${R.length||kn<P.length?falta:''}</p></section>
+  <div class="wrap">${nbHTML()}<section class="hsec"><h2>Cómo vas</h2><div class="fbs">${bar(kn,'Los conoces','#e3a008')}${bar(kf,'Firmes, con un control aprobado','#3d6fe0')}${bar(ko,'Rendidos ante la comisión','var(--ok)')}</div><p class="mute" style="margin:10px 0 0;font-size:15.5px">${R.length||kn<P.length?falta:''}</p></section>
   <section class="hsec"><h2>Lo que viene</h2><p class="mute" style="margin:4px 0 0;font-size:15px">Se recalcula solo según la hora y lo que avances. Si te atrasas, no tienes que ordenar nada.</p><div class="fpl">${li||'<p>No quedan bloques antes del examen.</p>'}</div></section>
   <section class="hsec"><div class="hh"><h2>Tu sala</h2>${f.ar==='Todo'?`<div class="swl">${AREAS.map(a=>`<button data-ar="${a}" class="${a===area?'on':''}">${a}</button>`).join('')}</div>`:''}</div><div class="sala" style="margin-top:14px">${inArea().map(caraSala).join('')}</div></section>
   ${gradoHTML()}
@@ -2955,15 +2961,67 @@ addEventListener('resize',calzaM);
 const prende=r=>{calzaM();r.querySelectorAll('.mov:not([data-ok])').forEach(m=>{m.dataset.ok=1;barre(m)});if(window.MONI)r.querySelectorAll('.mx:not([data-ok])').forEach(m=>MONI.monta(m,mxO))};
 let lejT=0;for(const id of['tnB','v-hoy','v-tema'])new MutationObserver(()=>{if(soploA&&!document.querySelector('.mxs[aria-pressed=true]')){try{soploA.stop()}catch(e){}soploA=null}prende($(id));if(id==='v-hoy'){clearTimeout(lejT);lejT=setTimeout(lejos,900)}}).observe($(id),{childList:true,subtree:true});
 /* ---------- fin Todo se mueve ---------- */
+/* ---------- Nube: el progreso no depende del navegador ---------- */
+/* En Claude se guarda en la cuenta de quien abre la app (documento privado data/users/<id>/progreso). Fuera de Claude queda en el dispositivo. El código de respaldo sirve para pasarlo de uno a otro. */
+const nbNo=k=>k==='et-ts'||k==='et-aud3',nbKs=()=>{const K=new Set(Object.keys(MEM));try{for(let i=0;i<localStorage.length;i++)K.add(localStorage.key(i))}catch(e){}return[...K].filter(k=>/^et-/.test(k)&&!nbNo(k))};
+const nb={e:ENMARCO?'abre':'local',ref:null,listo:false,oc:false,su:false,rem:'',t:0,int:0,virgen:!nbKs().some(k=>/^et-(sala|days|tq|read|oral|wrong|box|finde)$/.test(k))};
+const nbTs=()=>ls.get('et-ts',{})||{};
+const nbUne=(a,b,f)=>{const o=Object.assign({},a);for(const k in b)o[k]=k in o?f(o[k],b[k]):b[k];return o};
+/* al juntar dos copias nunca se pierde un paciente, un día ni una nota */
+const NBM={'et-sala':(v,n)=>nbUne(v,n,(a,b)=>(b.v||0)>(a.v||0)||(b.v||0)===(a.v||0)&&(b.tT||0)>=(a.tT||0)?b:a),'et-days':(v,n)=>[...new Set([...v,...n])].sort(),'et-tq':(v,n)=>nbUne(v,n,(a,b)=>b[1]>=a[1]?b:a),'et-oral':(v,n)=>nbUne(v,n,(a,b)=>Object.assign({},(b.n||0)>=(a.n||0)?b:a,{best:Math.max(a.best||0,b.best||0)})),'et-qst':(v,n)=>n.tot>=v.tot?n:v,'et-bon':Math.max,'et-niv':Math.max,'et-read':(v,n)=>Object.assign({},v,n),'et-box':(v,n)=>Object.assign({},v,n),'et-tri':(v,n)=>Object.assign({},v,n)};
+function nbFoto(){const T=nbTs(),k={};for(const x of nbKs().sort()){const v=ls.get(x,null);if(v==null&&x!=='et-cur')continue;k[x]={t:T[x]||1,j:JSON.stringify(v)}}return{v:1,k}}
+/* junta lo que llega con lo que hay; devuelve true si aquí cambió algo */
+function nbJunta(d){if(!d||!d.k)return false;const T=nbTs();let ch=false;ls.calla=true;try{for(const x in d.k){if(!/^et-[a-z0-9]+$/.test(x)||nbNo(x))continue;const r=d.k[x];let rv;try{rv=JSON.parse(r.j)}catch(e){continue}const lv=ls.get(x,null),lj=JSON.stringify(lv),rt=+r.t||1,lt=T[x]||(lv==null?0:1);let nv;
+  if(lv==null&&x!=='et-cur')nv=rv;else if(rv==null&&x!=='et-cur')nv=lv;else if(NBM[x]){try{nv=lt>rt?NBM[x](rv,lv):NBM[x](lv,rv)}catch(e){nv=lt>rt?lv:rv}}else nv=lt>rt?lv:rv;
+  if(JSON.stringify(nv)!==lj){ls.set(x,nv);ch=true}T[x]=Math.max(lt,rt)}ls.set('et-ts',T)}finally{ls.calla=false}return ch}
+/* lo que la app tenía leído en variables se vuelve a leer */
+function nbRelee(){read=ls.get('et-read',{});wrong=ls.get('et-wrong',{});box=ls.get('et-box',{});fs=ls.get('et-fs',18);document.documentElement.style.setProperty('--fs',fs+'px');const a=ls.get('et-area',null);if(AREAS.includes(a))area=a;const m=ls.get('et-modo','trad');if(G.modos[m])modo=m;pv=ls.get('et-vel',1);fxV=ls.get('et-fxv','pat');ovSecs=ls.get('et-osecs',90);movAplica();window.temaAplica&&temaAplica();
+  if(tn||ov)return;const y=scrollY;if($('v-hoy').classList.contains('on')){hoyT=null;hoy();scrollTo(0,y)}else if($('v-estudiar').classList.contains('on')){home();scrollTo(0,y)}}
+const nbN=()=>Object.keys(ls.get('et-sala',{})).length;
+const NBT={abre:['Buscando tu progreso…','En unos segundos aparece lo que tenías guardado.'],nube:['Guardado en tu cuenta de Claude','Se guarda solo, cada vez que avanzas. Aparece en cualquier teléfono o computador donde abras Claude con tu cuenta.'],guarda:['Guardando…','Se guarda solo, cada vez que avanzas.'],sin:['Sin conexión: se guarda al volver','Tu avance está en este teléfono y pasa a tu cuenta cuando vuelva la señal. No cierres la app hasta que diga «Guardado».'],local:['Guardado en este dispositivo','Queda en este navegador. Para no perderlo, agrega la app a la pantalla de inicio y no borres los datos del sitio.'],marco:['No se guarda en tu cuenta','Dentro de Claude solo la cuenta dueña de esta app guarda el progreso. Lo tuyo puede borrarse al cerrar: abre la app completa, que sí lo conserva, o copia un respaldo.']};
+const nbHTML=()=>{const e=nb.e,x=NBT[e];return`<details class="nbd n-${e}"${nb.ab?' open':''}><summary><i class="nbp"></i><span>${x[0]}</span></summary><p>${x[1]}</p>${e==='marco'?`<p><a class="nba" href="${EXT}" target="_blank" rel="noopener">Abrir la app completa</a></p>`:''}<p>¿Usas también la tablet? El respaldo es un código: cópialo aquí y pégalo allá. Al pegarlo se junta con lo que haya, no borra nada.</p><div class="nbb"><button data-nb="cop">Copiar respaldo</button><button data-nb="peg">Pegar respaldo</button></div><div class="nbx" hidden><textarea id="nbTx" rows="3" aria-label="Código de respaldo" placeholder="Pega aquí el código" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button data-nb="usa">Recuperar</button></div><p class="nbm" role="status"></p></details>`};
+function nbPinta(e){if(e)nb.e=e;const d=document.querySelector('#v-hoy .nbd');if(!d)return;d.className='nbd n-'+nb.e;const x=NBT[nb.e];d.querySelector('summary span').textContent=x[0];d.querySelector('p').textContent=x[1]}
+/* una escritura a la vez, y solo si cambió algo */
+async function nbSube(){clearTimeout(nb.t);nb.t=0;if(!nb.ref||!nb.listo)return;if(nb.oc){nb.su=true;return}const f=nbFoto(),j=JSON.stringify(f.k);if(j===nb.rem){nbPinta('nube');return}nb.oc=true;nbPinta('guarda');
+  try{await nb.ref.set(f);nb.rem=j;nb.int=0;nbPinta('nube')}catch(er){const c=er&&er.code;if(c==='invalid_argument'||c==='not_granted'||c==='capability_disabled'||c==='capability_removed'||c==='revoked'){nb.ref=null;nbPinta('marco')}else{nbPinta('sin');if(nb.int++<8)nb.t=setTimeout(nbSube,Math.min(60000,2500*2**nb.int)+Math.random()*1500)}}
+  nb.oc=false;if(nb.su){nb.su=false;nbSube()}}
+ls.cambio=k=>{if(nbNo(k))return;const T=nbTs();T[k]=nb.virgen&&!nb.listo&&ENMARCO?2:Date.now();ls.calla=true;ls.set('et-ts',T);ls.calla=false;if(!nb.ref||nb.t&&k==='et-pos')return;clearTimeout(nb.t);nb.t=setTimeout(nbSube,k==='et-pos'?30000:700)};
+async function nbAbre(){if(!ENMARCO){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}return}
+  if(!window.claude||!claude.use){nbPinta('marco');return}
+  const lim=setTimeout(()=>{if(!nb.listo&&nb.e==='abre')nbPinta('sin')},10000);
+  let db=null,us=null,id=null;try{[db,us]=await Promise.all([claude.use('db'),claude.use('user')]);id=us&&await us.id()}catch(e){}
+  if(!db||!id){clearTimeout(lim);nbPinta('marco');return}
+  const ref=db.doc('data/users/'+id+'/progreso');
+  const oye=()=>ref.onSnapshot(s=>{if(s.metadata.hasPendingWrites)return;const de=s.metadata.fromCache;if(de&&!s.exists)return;const d=s.exists?s.data():null;if(d&&nbJunta(d))nbRelee();if(de)return;clearTimeout(lim);if(d&&!nb.oc)nb.rem=JSON.stringify(Object.keys(d.k||{}).sort().reduce((o,x)=>(o[x]={t:d.k[x].t,j:d.k[x].j},o),{}));
+    if(!nb.listo){nb.listo=true;nb.ref=ref;nb.virgen=false}if(nb.ref)nbSube()},e=>{clearTimeout(lim);if(e&&e.code==='unavailable'){nbPinta('sin');setTimeout(oye,15000)}else{nb.ref=null;nbPinta('marco')}});
+  oye()}
+/* al salir de la app se guarda de inmediato lo que esté pendiente */
+const nbYa=()=>{if(nb.t&&nb.ref)nbSube()};document.addEventListener('visibilitychange',()=>{if(document.hidden)nbYa()});addEventListener('pagehide',nbYa);addEventListener('online',()=>{nb.int=0;if(nb.ref&&nb.listo)nbSube()});
+/* respaldo en un código de texto */
+const nbB=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)},nbU=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const nbZ=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new S('deflate-raw'))).arrayBuffer());
+async function nbCod(){const u=new TextEncoder().encode(JSON.stringify(nbFoto()));if(window.CompressionStream)try{return'ET2.'+nbB(await nbZ(u,CompressionStream))}catch(e){}return'ET1.'+nbB(u)}
+async function nbLee(t){t=String(t).replace(/\s+/g,'');const m=t.match(/ET([12])\.([A-Za-z0-9+/=]+)/);if(!m)throw 0;let u=nbU(m[2]);if(m[1]==='2')u=await nbZ(u,DecompressionStream);const d=JSON.parse(new TextDecoder().decode(u));if(!d||!d.k||typeof d.k!=='object')throw 0;return d}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-nb]');if(!b)return;const D=b.closest('.nbd'),X=D.querySelector('.nbx'),M=D.querySelector('.nbm'),k=b.dataset.nb;vib(8);nb.ab=1;
+  if(k==='cop'){const pz=nbCod();let c='';try{if(window.ClipboardItem&&navigator.clipboard.write)await navigator.clipboard.write([new ClipboardItem({'text/plain':pz.then(x=>new Blob([x],{type:'text/plain'}))})]);else await navigator.clipboard.writeText(await pz);M.textContent='Copiado. Abre la app en el otro equipo, toca «Pegar respaldo» y pégalo ahí.'}catch(er){c=await pz;X.hidden=false;const i=$('nbTx');i.value=c;i.focus();i.select();M.textContent='Mantén apretado el código para copiarlo.'}return}
+  if(k==='peg'){X.hidden=!X.hidden;if(!X.hidden){$('nbTx').value='';$('nbTx').focus()}M.textContent='';return}
+  if(k==='usa'){try{const d=await nbLee($('nbTx').value),a=nbN();nbJunta(d);if(nb.ref)nbSube();nbRelee();const m=document.querySelector('.nbd .nbm'),n=nbN();if(m)m.textContent=`Listo: ${n} ${n===1?'paciente':'pacientes'} en tu sala${n>a?`, ${n-a} ${n-a===1?'recuperado':'recuperados'}`:''}.`;son('si')}catch(er){M.textContent='Ese código no sirve. Cópialo completo, desde «ET» hasta el final.';son('no')}}});
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('nbd'))nb.ab=e.target.open},true);
+/* turno a medias: se retoma en el mismo paso */
+const nbCur=()=>{const c=ls.get('et-cur',null),t=c&&byId(c.id);return t&&Array.isArray(c.p)&&c.i>0&&c.i<c.p.length&&Date.now()-c.h<3*864e5&&c.p.every(x=>x[0]==='hist'||JG[x[0]])?{c,t}:null};
+function nbTurno(){if(!tn||!tn.cola||!tn.t||tn.i>=tn.p.length)return;if(!tn.i&&!ls.get('et-cur',null))return;ls.set('et-cur',{id:tn.t.id,i:tn.i,ok:tn.ok,tot:tn.tot,fa:tn.fallos,h:Date.now(),p:tn.p.map(x=>[x.k,x.q??null,x.n??null,x.j?JERINGA.indexOf(x.j):null])})}
+const nbSigue=id=>{const r=nbCur();if(!r||r.c.id!==id)return null;const{c,t}=r;return{p:c.p.map(([k,q,n,j])=>Object.assign({k,t},q!=null&&{q},n!=null&&{n},j!=null&&JERINGA[j]&&{j:JERINGA[j]})),i:c.i,ok:c.ok||0,tot:c.tot||0,fallos:c.fa||[]}};
+setTimeout(nbAbre,0);
+/* ---------- fin Nube ---------- */
 /* ---------- fin Turno ---------- */
 renderGuia();addEventListener('hashchange',route);route();
 (function(){const TH=[['auto','◐ Automático'],['light','☀︎ Claro'],['dark','☾ Oscuro']];
- const get=()=>{try{return JSON.parse(localStorage.getItem('et-theme')||'"auto"')}catch(e){return 'auto'}};
+ const get=()=>ls.get('et-theme','auto');
  const apply=v=>{const r=document.documentElement;if(v==='auto'){delete r.dataset.ettheme;r.style.removeProperty('color-scheme');document.body.style.removeProperty('color-scheme')}else{r.dataset.ettheme=v;r.style.setProperty('color-scheme',v,'important');document.body.style.setProperty('color-scheme',v,'important')}const b=document.getElementById('thBtn');if(b)b.textContent=(TH.find(t=>t[0]===v)||TH[0])[1];
   const dk=v==='dark'||(v==='auto'&&(document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches));document.querySelector('meta[name=theme-color]').content=dk?'#0e1024':'#232a7a';
   requestAnimationFrame(()=>window.initCX&&initCX())};
- apply(get());
- document.getElementById('thBtn').addEventListener('click',()=>{const i=TH.findIndex(t=>t[0]===get());const v=TH[(i+1)%3][0];try{localStorage.setItem('et-theme',JSON.stringify(v))}catch(e){}apply(v);navigator.vibrate&&navigator.vibrate(8)});
+ apply(get());window.temaAplica=()=>apply(get());
+ document.getElementById('thBtn').addEventListener('click',()=>{const i=TH.findIndex(t=>t[0]===get());const v=TH[(i+1)%3][0];ls.set('et-theme',v);apply(v);navigator.vibrate&&navigator.vibrate(8)});
 })();
 
 }
