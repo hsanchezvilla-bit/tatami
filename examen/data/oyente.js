@@ -24,7 +24,9 @@ function lev(a,b,mx){const n=b.length;let p=Array.from({length:n+1},(_,i)=>i);fo
 function near(pat,txt){const m=pat.length;let p=new Int16Array(m+1);for(let i=0;i<=m;i++)p[i]=i;let best=m;for(let j=1;j<=txt.length;j++){let prev=p[0];p[0]=0;for(let i=1;i<=m;i++){const c=p[i];p[i]=Math.min(p[i]+1,p[i-1]+1,prev+(pat[i-1]!==txt[j-1]));prev=c}if(p[m]<best)best=p[m]}return best}
 function prep(said){const c=canon(said),w=c.split(' ').filter(Boolean);return{c,w,set:new Set(w),f:w.map(fon),run:w.filter(x=>!/^\d/.test(x)).map(fon).join('')}}
 const LONG={sraa:['sistemareninaangiotensinaaldosterona','reninaangiotensina'],presionarterial:['presionarterial'],electrocardiograma:['electrocardiograma'],hipertension:['hipertensionarterial','hipertension'],infarto:['infartoagudo','infarto'],sca:['sindromecoronarioagudo'],acv:['accidentecerebrovascular','aceveembolico'],tvp:['trombosisvenosaprofunda'],tep:['tromboembolismopulmonar','emboliapulmonar'],vmni:['ventilacionmecanicanoinvasiva','ventilacionnoinvasiva'],pic:['presionintracraneana'],vfg:['filtracionglomerular'],hba1c:['hemoglobinaglicosilada'],cad:['cetoacidosis'],fa:['fibrilacionauricular'],fv:['fibrilacionventricular'],tv:['taquicardiaventricular'],vrs:['virusrespiratoriosincicial','virussincicial'],rcp:['reanimacioncardiopulmonar'],imc:['indicedemasacorporal'],scq:['superficiecorporalquemada'],aspirina:['acidoacetilsalicilico'],dolortoracico:['dolortoracico'],regimencero:['regimencero'],pscv:['programacardiovascular'],eeg:['electroencefalograma'],hpylori:['helicobacterpylori']};for(const k in LONG)LONG[k]=LONG[k].map(fon);
+const opu=k=>/^hipo[a-z]{4}/.test(k)?k.replace(/^hipo/,'hiper'):/^hiper[a-z]{4}/.test(k)?k.replace(/^hiper/,'hipo'):null;
 function word(k,P){
+  const op=opu(k);if(op){const a=fon(k),b=fon(op),n=a.length;if(P.f.some(x=>Math.abs(x.length-n)<=2&&lev(a,x,2)<=2&&lev(a,x,3)<lev(b,x,3)))return true;const d=near(a,P.run);return d<=Math.floor(n*.2)&&d<near(b,P.run)}
   if(LONG[k]&&(P.set.has(k)||LONG[k].some(l=>near(l,P.run)<=Math.floor(l.length*.22))))return true;
   if(/^\d/.test(k))return P.set.has(k)||P.set.has(k.replace(/\.0+$/,''));
   if(P.set.has(k))return true;const f=fon(k),n=f.length;
@@ -44,5 +46,33 @@ function dicho(concept,P){
     if(N.length&&nh<Math.ceil(N.length/2))return false;
     return lh>=(L.length<=2?Math.max(1,Math.ceil(L.length*.5)):Math.ceil(L.length*.6))&&(L.length!==2||lh===2||L.some(x=>word(x,P)&&x.length>=7&&!GEN.has(x)))};
   return test(full)||(alts.length>1&&alts.some(a=>a.split(' ').some(x=>x.length>4&&!STOP.has(x))&&test(a)))}
-window.OYENTE={canon,prep,dicho,fon};if(typeof module!=='undefined')module.exports=window.OYENTE;
+/* ---- la idea, aunque use otras palabras ---- */
+const TK=[['ALTA',/^(alt[oa]s?|elevad[oa]s?|aumentad[oa]s?|suben?|subir|subio|aumentan?|aumentar|aumento|elevan?|elevar|elevacion|alza)$/],['BAJA',/^(baj[oa]s?|bajan|bajar|baje|disminuid[oa]s?|disminuyen?|disminuir|disminucion|reducid[oa]s?|reducen?|reducir|cae|caida|descien?de|menos|poc[oa]s?)$/],['NO',/^(no|nadie|nunca|sin|evitar|evite|evito|evitando|jamas|ni|tampoco|prohibid[oa])$/],['DEJAR',/^(dejar|dejar[ae]|deja|dejo|deje|suspender|suspenda|suspende|suspendo|cortar|abandonar|interrumpir)$/],['MON',/^(monitor|monitor[a-z]+)$/],['CTRL',/^(medir[a-z]*|medicion|mediciones|mid[oae]n?|control[a-z]*|vigil[a-z]*|revis[a-z]*|evalu[a-z]*|valorar[a-z]*|valor[oe]|valoracion|cheque[a-z]*|observ[a-z]*|registr[a-z]*|cuantific[a-z]*|ver|veo|vea|fijarse|fijarme|mirar|miro|mire)$/],['INY',/^(inyect[a-z]*|inyeccion[a-z]*|pinch[a-z]*)$/],['PESO',/^(pesar[a-z]*|pese|pesen|peso|pesa)$/],['CAMB',/^(cambi[a-z]*|rotar[a-z]*|rot[aeo]|rotacion|rotando)$/],['SENT',/^(sentar[a-z]*|sentad[oa]s?|siento|sentad)$/],['MUER',/^(muert[oa]s?|mueren?|murio|murieron|morir|necrosis|necrotic[oa])$/],['SALV',/^(salv[a-z]*|rescat[a-z]*|recuperable|recuperar)$/],['AFIR',/^(afirm[a-z]*|sujet[a-z]*|agarr[a-z]*|inmoviliz[a-z]*|restringir[a-z]*)$/],['HINC',/^(hinch[a-z]*|edema|edemas)$/],['PRES',/^(presion|presiones|presionarterial|pam)$/],['SECA',/^(secar[a-z]*|sec[ao]|sequ?en?|seque[a-z]*)$/],['DAR',/^(dar[a-z]{0,4}|doy|demos|administr[a-z]*|pon(er[a-z]*|go|e|ga|emos)|coloc[a-z]*|instal[a-z]*|hac(er[a-z]*|e|en)|hag[oa]|inici[a-z]*|empiez[oa]|empezar)$/]];
+const tk=w=>{for(const[k,r]of TK)if(r.test(w))return k;return w};
+const ST2=new Set('de del la el los las y o u e a en con para por al su sus un una unos unas que se le les lo es son esta estar este ha hay muy mas todo toda todos todas cada bien puede pueden poder puedo sobre mayor mayores menor menores entre desde hasta como cuando porque tiene tener ser si'.split(' ')),TIEMPO=new Set('dia dias hora horas minutos minuto semanas meses anos ano porciento ciento mg ml dl'.split(' '));
+let EQ=null;const nk=x=>plain(x).replace(/[^a-z0-9]+/g,' ').trim();
+function eqs(){if(EQ)return EQ;EQ={};for(const l of String(window.EQUIV||'').split('\n')){const i=l.indexOf(' = ');if(i<0)continue;const A=l.slice(i+3).split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const m=x[0]==='~',c=canon(m?x.slice(1):x).split(' ').filter(Boolean),num=c.some(w=>/^\d/.test(w));let t=[...new Set(c.filter(w=>!ST2.has(w)&&!(num&&TIEMPO.has(w))).map(tk))];const u=t.filter(w=>w!=='DAR');if(u.length>1||(u.length&&u[0].length>4))t=u;if(!t.length)t=c.map(tk);return{m,t}});l.slice(0,i).split(' | ').forEach(k=>{const q=nk(k);EQ[q]=(EQ[q]||[]).concat(A)})}return EQ}
+/* en qué lugares del texto aparece la palabra; -1 = suena en el corrido, sin lugar fijo */
+const raiz=w=>w.replace(/(arse|arme|arlos?|arlas?|arles?|ando|ados?|adas?|aron|amos|aban?|aran?|are|ase|erse|erlos?|erlas?|erles?|iendo|idos?|idas?|ieron|irse|irlos?|irlas?|irles?|ar|er|ir|an|en|as|es|io|ia|o|a|e)$/,''),VERBO=/^[a-z]{2,}(ar|er|ir)(se|lo|la|le|los|las|les|me)?$/;
+function donde(k,P){const T=P.t||(P.t=P.w.map(tk)),o=[];if(/^[A-Z]/.test(k)){T.forEach((x,i)=>(x===k||(k==='CTRL'&&x==='MON'))&&o.push(i));return o}
+  if(/^\d/.test(k)){P.w.forEach((x,i)=>x===k&&o.push(i));return o}
+  const op=opu(k),f=fon(k),n=f.length,mx=n>=9?2:n>=6?1:0,pr=Math.max(4,Math.ceil(n*.66));
+  const rz=VERBO.test(k)&&raiz(k).length>2?raiz(k):null;P.w.forEach((w,i)=>{const x=P.f[i];if(w===k||x===f||(rz&&raiz(w)===rz)){o.push(i);return}if(k.length<=3)return;if(op){if(lev(f,x,3)<=2&&lev(f,x,3)<lev(fon(op),x,3))o.push(i);return}
+    if(n>=5&&x.length>=4&&x.slice(0,pr)===f.slice(0,pr)&&Math.abs(x.length-n)<=5)o.push(i);else if(mx&&Math.abs(x.length-n)<=mx&&lev(f,x,mx)<=mx)o.push(i)});
+  if(!o.length&&n>=8&&word(k,P))o.push(-1);return o}
+function junta(t,P){const L=t.map(k=>donde(k,P)),nec=t.length<=3?t.length:Math.ceil(t.length*.75);if(L.filter(x=>x.length).length<nec)return false;const W=t.length+6,co=L.filter(x=>x[0]===-1).length,al=[...new Set(L.flat())].filter(x=>x>=0);if(!al.length)return co>=nec;return al.some(a=>co+L.filter(x=>x[0]!==-1&&x.some(i=>i>=a&&i<=a+W)).length>=nec)}
+const NIEGA=/(^| )(no|nadie|nunca|sin|evitar|evite|evito|evitando|jamas|ni|tampoco|prohibid[oa])( |$)/;
+/* 1 = dijo la idea · 0,5 = se acercó · 0 = no apareció */
+function idea(concept,P){if(typeof P==='string')P=prep(P);if(!P.w.length)return 0;const c=plain(concept);
+  if(/^no (es|tiene) ges|^no tiene ges/.test(c))return/(^| )(no|sin|tampoco|fuera)( [a-z0-9]+){0,5} (ges|garantizad[oa])( |$)/.test(P.c)?1:0;
+  const nega=/^(no|sin|evitar) /.test(c),A=eqs()[nk(concept)]||[],T=P.t||(P.t=P.w.map(tk));
+  /* «no sujetar» exige la negación justo antes; «K alto» exige que haya dicho alto */
+  const cw=canon(concept).split(' ').filter(w=>w&&!ST2.has(w)).map(tk),dir=cw.length>1&&!cw.some(w=>/^\d/.test(w))&&cw.some(w=>w==='ALTA'||w==='BAJA');
+  const neg=()=>cw.filter(w=>w!=='NO').some(w=>donde(w,P).some(i=>i<0||T.slice(Math.max(0,i-5),i).includes('NO')||(/suspender/.test(c)&&/(seguir|mantener|continuar|siempre)/.test(P.c))));
+  if(dir?junta(cw,P):(!nega||neg())&&dicho(concept,P))return 1;
+  let v=0;for(const a of A){if(a.m&&v)continue;if(junta(a.t,P)){if(!a.m)return 1;v=.5}}
+  if(v||nega)return v;
+  const k=canon(concept).split(' ').filter(x=>x&&!STOP.has(x)),N=k.filter(x=>/^\d/.test(x)),L=k.filter(x=>!/^\d/.test(x)&&x.length>3&&!GEN.has(x));if(!L.length||/^ges /.test(c))return 0;
+  const h=L.filter(x=>donde(x,P).length);if(N.length)return h.length===L.length?.5:0;return L.length>1&&h.length/L.length>=.4&&h.some(x=>x.length>=6)?.5:0}
+window.OYENTE={canon,prep,dicho,fon,idea};if(typeof module!=='undefined')module.exports=window.OYENTE;
 })();
