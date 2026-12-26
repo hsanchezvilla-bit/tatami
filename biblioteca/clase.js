@@ -85,7 +85,7 @@ const esp=ms=>new Promise(r=>setTimeout(r,ms));
 const GL={'!':'¡Ojo con esto!','x':'Error frecuente','+':'Esto cambió','@':'Mira este caso','>':'Un dato más','%':'Para no olvidar'};
 const HAY=()=>VOZ.hay(),MU=()=>SON.on()&&SON.hayMus(),est1=z=>!!(z==='voz'?PF.voz&&HAY():z==='mus'?MU():PF[z]);
 /* ---------- piezas ---------- */
-const lamina=(t,ult)=>{const p={},sum=(x,w)=>{for(const[k,n]of Object.entries(VIVA.puntos(x)))p[k]=(p[k]||0)+n*w};sum(t.tx,1);sum(t.ti,.9);sum(A.l.t,.25);for(const k in p)p[k]*=Math.pow(.6,ult.filter(u=>u===k).length);const m=Object.entries(p).sort((a,b)=>b[1]-a[1])[0];return m&&m[1]>.6?m[0]:null};
+const lamina=(t,ult)=>{const p={},sum=(x,w)=>{for(const[k,n]of Object.entries(VIVA.puntos(x)))p[k]=(p[k]||0)+n*w};sum(t.tx,1);sum(t.ti,.9);sum(A.l.t,.25);if(/temperatura|term[oó]metr/i.test(t.tx+t.ti)){const k=A.frio?'refri':'fiebre';p[k]=(p[k]||0)+1.800}for(const k in p)p[k]*=Math.pow(.6,ult.filter(u=>u===k).length);const m=Object.entries(p).sort((a,b)=>b[1]-a[1])[0];return m&&m[1]>.6?m[0]:null};
 const TX=g=>g.k==='pre'?g.q.q+' '+g.q.o.filter(o=>o[1]).map(o=>o[0]).join(' '):g.k==='une'?g.par.flat().join(' '):g.k==='ord'?g.it.join(' '):g.k==='mem'?g.c.f+' '+g.c.b.flat().join(' '):g.frs.map(f=>f.cel?f.cel.join(' '):(f.a||'')+' '+(f.t||'')).join(' ');
 const elige=()=>{const ult=[];for(const g of A.G){let k=lamina({tx:TX(g),ti:[g.bt,g.sub,g.h].join(' ')},ult);if(!k&&A.bases.length)k=[...A.bases].sort((a,b)=>ult.lastIndexOf(a)-ult.lastIndexOf(b))[0];g.lam=k||null;ult.push(k||'');if(ult.length>4)ult.shift()}};
 const dib=k=>k&&VIVA.hay(k)?VIVA.dib(k):ESC[A.id]||ESC.otro;
@@ -118,7 +118,7 @@ const botones=()=>{const q=$('.cl');if(!q)return;q.querySelector('[data-z=voz]')
 /* ---------- marcha ---------- */
 function abre(id,l,sig){para();const d=D[id],vis=q=>S().q[id+':'+q.id];const qs=d.q.filter(q=>q.l===l.id),nq=[...qs.filter(q=>!vis(q)),...qs.filter(q=>vis(q)).sort((a,b)=>vis(a)[0]-vis(b)[0])].slice(0,3),cs=mez(d.c.filter(c=>c.l===l.id));
   A={id,l,sig,G:GUION.guion(l,nq,cs),i:-1,tk:++TK,ok:0,no:0,cb:0,x0:xp(),resto:qs.length-nq.length};
-  const p=VIVA.puntos(l.t+' '+l.t+' '+l.s.t+' '+A.G.map(TX).join(' '));A.bases=Object.entries(p).sort((a,b)=>b[1]-a[1]).slice(0,4).map(e=>e[0]);elige();
+  const p=VIVA.puntos(l.t+' '+l.t+' '+l.s.t+' '+A.G.map(TX).join(' '));A.bases=Object.entries(p).sort((a,b)=>b[1]-a[1]).slice(0,4).map(e=>e[0]);A.frio=(p.refri||0)>3;elige();
   const act=A.G.filter(g=>g.act).length,car=A.G.reduce((a,g)=>a+TX(g).length,0),min=Math.max(1,Math.round((car/14+act*18)/60)),vu=PF.pos&&PF.pos.k===id+':'+l.id&&PF.pos.i>1&&PF.pos.i<A.G.length?PF.pos.i:0;
   const secs=[];A.G.forEach((g,i)=>{if(!secs.length||secs[secs.length-1].s!==g.sec)secs.push({s:g.sec,a:i,n:0});secs[secs.length-1].n++});A.secs=secs;
   V.innerHTML=`<div class="cl" role="region" aria-label="Clase: ${esc(l.t)}"><div class="ch0"><a href="#c-${id}" aria-label="Salir de la clase">${ic(I.x,2.6,24)}</a><div class="sg0" aria-hidden="true">${secs.map(s=>`<i style="flex:${s.n}"><b></b></i>`).join('')}</div><button data-z="voz" aria-label="Voz que lee"></button><button data-z="mus" aria-label="Música">${ic(IC.mus,2.2,23)}</button><button data-z="txt" aria-label="Ver como texto">${ic(IC.txt,2.4,23)}</button></div>
@@ -144,7 +144,7 @@ async function va(i,dir=1){if(!A)return;const tk=A.tk=++TK;VOZ.calla();if(i<0)re
   const co=$('#cco');co.innerHTML=`<div class="pan ${dir<0?'piz':'pde'}">${cuerpo(g)}</div>`;co.scrollTop=0;
   if(g.act)return actua(g,tk);corre(g,tk)}
 const muestra=(n,mudo)=>{const e=$(`#cco .frg[data-n="${n}"]`);if(!e||e.classList.contains('vi'))return e;e.classList.add('vi');if(!mudo)SON.sube(n);const f=A.g.frs[n],d=dato(f.cel?f.cel.join(' · '):(f.t||''));if(d&&A.g.k!=='vol')pega(d);
-  const c=$('#cco'),r=e.getBoundingClientRect(),R=c.getBoundingClientRect();if(r.bottom>R.bottom-14)c.scrollBy({top:Math.min(r.bottom-R.bottom+26,r.top-R.top-14),behavior:calmo()?'auto':'smooth'});return e};
+  const c=$('#cco'),r=e.getBoundingClientRect(),R=c.getBoundingClientRect();if(A.g.k!=='vol'&&r.bottom>R.bottom-14)c.scrollBy({top:Math.min(r.bottom-R.bottom+26,r.top-R.top-14),behavior:calmo()?'auto':'smooth'});return e};
 const lista=()=>{if(!A)return;A.listo=true;const b=$('#csig');b?.classList.add('lis');flo(A.g.act?'feliz':'feliz')};
 async function corre(g,tk){const viva=()=>A&&A.tk===tk;await esp(calmo()?60:260);if(!viva())return;const vz=PF.voz&&HAY(),co=$('#cco');
   if(vz){const c0=A.G[A.i-1],t=co.querySelector('.ct .tz');if(t&&g.bt&&(!c0||c0.bt!==g.bt)){hab(true);await VOZ.habla(palabras(t),PF.vel);if(!viva())return}}
