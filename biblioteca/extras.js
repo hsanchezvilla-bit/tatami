@@ -1,13 +1,13 @@
 // Sonidos, mascota, confeti y avisos. Nada de esto guarda datos salvo la preferencia de sonido de este equipo.
 const SON=(()=>{
-let x=null,o=null,on=true;try{on=localStorage.getItem('bib-son')!=='0'}catch(e){}
+let x=null,o=null,on=true,gv=1;try{on=localStorage.getItem('bib-son')!=='0'}catch(e){}
 const ini=()=>{if(x)return x.state==='suspended'?x.resume().catch(()=>{}):0;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{x=new A();o=x.createGain();o.gain.value=.5;const k=x.createDynamicsCompressor();o.connect(k);k.connect(x.destination);x.resume?.().catch(()=>{})}catch(e){x=null}};
-for(const e of['pointerdown','keydown','touchend'])addEventListener(e,()=>{if(on)ini()},{passive:true,capture:true});
+for(const e of['pointerdown','keydown','touchend'])addEventListener(e,()=>{if(on){ini();if(qui&&!act&&mo)setTimeout(()=>{try{if(!act)aplica()}catch(e){}},90)}},{passive:true,capture:true});
 document.addEventListener('visibilitychange',()=>{if(x&&document.hidden)x.suspend().catch(()=>{});else if(x&&on)x.resume().catch(()=>{})});
 const ya=()=>on&&x&&x.state!=='closed';
-function t(f,a=0,d=.18,v=.3,w='sine',f2=0){const T=x.currentTime+a,g=x.createGain(),s=x.createOscillator();s.type=w;s.frequency.setValueAtTime(f,T);if(f2)s.frequency.exponentialRampToValueAtTime(f2,T+d);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+.008);g.gain.exponentialRampToValueAtTime(.0001,T+d);s.connect(g);g.connect(o);s.start(T);s.stop(T+d+.03)}
+function t(f,a=0,d=.18,v=.3,w='sine',f2=0){const T=x.currentTime+a,g=x.createGain(),s=x.createOscillator();s.type=w;s.frequency.setValueAtTime(f,T);if(f2)s.frequency.exponentialRampToValueAtTime(f2,T+d);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v*gv),T+.008);g.gain.exponentialRampToValueAtTime(.0001,T+d);s.connect(g);g.connect(o);s.start(T);s.stop(T+d+.03)}
 const m=(f,a=0,v=.32,d=.42)=>{t(f,a,d,v);t(f*4,a,d*.22,v*.28);t(f*2,a,d*.5,v*.12)}; // marimba
-let rb=null;function n(a,d,f,f2,v){if(!rb){rb=x.createBuffer(1,x.sampleRate*.5,x.sampleRate);const c=rb.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}const T=x.currentTime+a,s=x.createBufferSource(),b=x.createBiquadFilter(),g=x.createGain();s.buffer=rb;b.type='bandpass';b.Q.value=1.1;b.frequency.setValueAtTime(f,T);b.frequency.exponentialRampToValueAtTime(f2,T+d);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+d*.3);g.gain.exponentialRampToValueAtTime(.0001,T+d);s.connect(b);b.connect(g);g.connect(o);s.start(T);s.stop(T+d+.02)}
+let rb=null;function n(a,d,f,f2,v){if(!rb){rb=x.createBuffer(1,x.sampleRate*.5,x.sampleRate);const c=rb.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}const T=x.currentTime+a,s=x.createBufferSource(),b=x.createBiquadFilter(),g=x.createGain();s.buffer=rb;s.loop=true;b.type='bandpass';b.Q.value=1.1;b.frequency.setValueAtTime(f,T);b.frequency.exponentialRampToValueAtTime(f2,T+d);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v*gv),T+d*.3);g.gain.exponentialRampToValueAtTime(.0001,T+d);s.connect(b);b.connect(g);g.connect(o);s.start(T);s.stop(T+d+.02)}
 const P=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760,2093];
 const S={
 ok:c=>{const i=Math.min(c||0,8);m(P[i]);m(P[i+2],.085)},
@@ -22,8 +22,37 @@ nivel:()=>{[0,2,3,5,7,8].forEach((i,k)=>m(P[i],k*.085,.32,.5));[523.25,659.25,78
 medalla:()=>{[3,5,7].forEach((i,k)=>m(P[i],k*.1,.3,.55));for(let k=0;k<6;k++)t(2100+k*260,.34+k*.045,.12,.05)},
 fin:p=>{if(p>=.8){[[3,0],[3,.13],[3,.26],[5,.4],[7,.62],[8,.8]].forEach(([i,a])=>m(P[i],a,.32,.55));[523.25,659.25,783.99].forEach(f=>t(f,.8,1.2,.1,'triangle'))}else{m(P[2],0,.28);m(P[1],.16,.28);m(P[3],.34,.28,.7)}},
 bip:a=>t(a?1175:880,0,.09,a?.2:.12),
-sale:()=>{t(660,0,.16,.22,'triangle');t(440,.17,.5,.22,'triangle')}};
-const R={on:()=>on,pon:v=>{on=v;try{localStorage.setItem('bib-son',v?'1':'0')}catch(e){}if(v){ini();setTimeout(()=>R.pop(),60)}else if(x)x.suspend().catch(()=>{})}};
+sale:()=>{t(660,0,.16,.22,'triangle');t(440,.17,.5,.22,'triangle')},
+// clases: aparición, cortina, avisos y el sonido de cada lámina
+sube:i=>{const k=Math.min(i||0,8);m(P[k],0,.13,.22)},
+hoja2:()=>n(0,.2,900,2300,.1),
+cort:()=>{n(0,.5,260,2600,.24);[261.63,392,523.25].forEach((f,i)=>t(f,.2+i*.07,.7,.1,'triangle'))},
+ojo:()=>{[0,.17].forEach(a=>{t(740,a,.12,.18,'triangle');t(1110,a,.1,.05)})},
+sello:()=>{t(170,0,.16,.42,'sine',62);n(0,.1,1500,400,.24)},
+lat:()=>{for(let k=0;k<3;k++){t(118,k*.8,.13,.5,'sine',58);t(96,k*.8+.21,.15,.38,'sine',50)}},
+mon:()=>{for(let k=0;k<4;k++)t(932,k*.6,.09,.15)},
+aire:()=>{n(0,1.1,420,1300,.17);n(1.25,1.3,1200,380,.14)},
+gota:()=>{for(let k=0;k<4;k++)t(900+k%2*160,k*.42,.09,.2,'sine',1900)},
+siren:()=>{for(let k=0;k<3;k++){t(620,k*.62,.31,.1,'triangle',930);t(930,k*.62+.31,.31,.1,'triangle',620)}},
+ladra:()=>{[0,.26].forEach(a=>{t(430,a,.12,.26,'sawtooth',170);n(a,.1,900,500,.18)})},
+papel:()=>{[0,.13,.3].forEach((a,k)=>n(a,.12,3200-k*500,1800,.14))},
+tic:()=>{for(let k=0;k<4;k++)t(k%2?1350:1750,k*.36,.03,.16,'square')},
+desc:()=>{t(260,0,.75,.1,'sawtooth',1700);t(150,.82,.3,.5,'sine',42);n(.82,.16,2400,300,.4)},
+burb:()=>{for(let k=0;k<5;k++)t(280+(k*137)%260,k*.12,.08,.17,'sine',760+(k*91)%400)},
+vapor:()=>n(0,1.1,2600,5200,.13),
+ring:()=>{for(let k=0;k<2;k++)for(let j=0;j<6;j++)t(j%2?1046.5:1318.5,k*.75+j*.07,.07,.11,'triangle')}};
+/* música de fondo: MUS la compone; aquí se decide cuál suena, a qué volumen y cuándo parar */
+let mo=true,mg=null,me=null,mt=0,sg=0,st=0,act=null,qui=null,bajo=false,prisa=1;try{mo=localStorage.getItem('bib-mus')!=='0'}catch(e){}
+const VOL={casa:.72,clase:1,juego:.85};
+const nivelM=(s=.4)=>{if(mg){const v=act&&mo?VOL[act.es]*(bajo?.42:1):.0001;mg.gain.cancelScheduledValues(x.currentTime);mg.gain.setTargetAtTime(v,x.currentTime,s)}};
+function pulso(){if(!act||x.state!=='running')return;if(st<x.currentTime)st=x.currentTime+.06;while(st<x.currentTime+.7){me.toca(sg++,st,act.es,act.sem);st+=me.dur(act.es)/prisa}}
+function aplica(){if(!x)return;if(!qui||!mo||!on){if(act){act=null;nivelM(.18);const m=mt;mt=0;clearInterval(m)}return}
+  if(act&&act.k===qui.k){nivelM();return}
+  if(!mg){mg=x.createGain();mg.gain.value=.0001;mg.connect(o);me=MUS(x,mg)}
+  const nue=()=>{if(!qui||!mo)return;act={...qui};sg=0;prisa=1;st=x.currentTime+.08;nivelM(.5);clearInterval(mt);mt=setInterval(pulso,160);pulso()};
+  if(act){mg.gain.cancelScheduledValues(x.currentTime);mg.gain.setTargetAtTime(.0001,x.currentTime,.12);act=null;clearInterval(mt);mt=setTimeout(nue,420)}else nue()}
+const semi=t=>[...String(t)].reduce((a,c)=>(a*31+c.charCodeAt(0))%997,7);
+const R={on:()=>on,pon:v=>{on=v;try{localStorage.setItem('bib-son',v?'1':'0')}catch(e){}if(v){ini();x?.resume?.().catch(()=>{});setTimeout(()=>{R.pop();aplica()},60)}else if(x)x.suspend().catch(()=>{})},mus:(es,id)=>{qui=es?{es,sem:semi(id||'casa'),k:es+'|'+(id||'')}:null;try{aplica()}catch(e){}},baja:v=>{if(bajo!==!!v){bajo=!!v;try{nivelM()}catch(e){}}},prisa:v=>{prisa=v},hayMus:()=>mo,ponMus:v=>{mo=!!v;try{localStorage.setItem('bib-mus',mo?'1':'0')}catch(e){}ini();try{aplica()}catch(e){}},fx:(k,v=1)=>{if(ya()&&S[k]){gv=v;try{S[k]()}catch(e){}gv=1}}};
 for(const k in S)R[k]=a=>{if(ya())try{S[k](a)}catch(e){}};
 return R})();
 
