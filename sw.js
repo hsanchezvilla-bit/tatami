@@ -4,7 +4,7 @@ self.addEventListener("activate",e=>{e.waitUntil((async()=>{const k=await caches
 const put=(req,res)=>{if(res&&res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(req,cp))}return res};
 const timeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms))]);
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
-const same=u.origin===self.location.origin,font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);if(!same&&!font)return;if(same&&(u.pathname.includes("/examen/")||u.pathname.includes("/rayen/")))return;
+const same=u.origin===self.location.origin,font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);if(!same&&!font)return;if(same&&(u.pathname.includes("/examen/")||u.pathname.includes("/rayen/")||u.pathname.includes("/biblioteca/")))return;
 if(r.mode==="navigate"){e.respondWith((async()=>{const cached=()=>caches.match("index.html").then(x=>x||caches.match("./"));
 try{const pre=await e.preloadResponse;const net=pre||fetch(r.url,{cache:"no-store"});const res=await timeout(Promise.resolve(net),3500);if(res&&res.ok){put("index.html",res.clone());return res}return(await cached())||res}
 catch(_){return(await cached())||Response.error()}})());return}
