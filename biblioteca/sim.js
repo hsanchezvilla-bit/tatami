@@ -33,6 +33,11 @@ function sim(){const cs=casos(),r=S().rec,he=cs.filter(c=>r['s_'+c.id]>=100).len
 /* ---------- formulario ---------- */
 const idc=()=>/^s-([a-z]+\d*a?)$/.exec(ruta())?.[1];
 function caso(id){const c=casos().find(x=>x.id===id);if(c)return c;const m=/^([a-z]{3})0$/.exec(id);if(m&&(FORM[m[1]]||m[1]==='sad'))return{id,f:m[1],t:'En blanco',lib:1};return null}
+/* los formularios a medio llenar quedan guardados en este equipo */
+const KS='bib-sim';try{Object.assign(ST,JSON.parse(localStorage.getItem(KS)||'{}'))}catch(e){}
+let tks=0;const ponS=()=>{clearTimeout(tks);try{localStorage.setItem(KS,JSON.stringify(ST))}catch(e){}},luego=()=>{if(!/^#s-/.test(location.hash))return;clearTimeout(tks);tks=setTimeout(ponS,500)};
+for(const v of['input','change','click'])document.addEventListener(v,luego);addEventListener('pagehide',ponS);document.addEventListener('visibilitychange',()=>{if(document.hidden)ponS()});
+addEventListener('bib-borra',()=>{for(const k in ST)delete ST[k];ponS()});
 const est=id=>ST[id]||=({v:{},er:{},ps:0,nv:0,rv:0,pr:{}});
 const etq=(F,k)=>{const p=k.split('.')[0];for(const b of F.b)for(const f of b.f)if(f.k===p)return f;return{}};
 function campo(f,v,p,er){const id=p+f.k,x=v[f.k],h=f.h&&pist?`<p class="fh">${f.h}</p>`:'',e=er[f.k],A=`id="${id}" data-k="${f.k}" ${e?`aria-invalid="true" aria-describedby="${id}-e"`:''}`,lab=`<label for="${id}">${f.l}${f.r?'<i class="as" title="Obligatorio"> *</i>':''}</label>${f.nv?`<span class="nwo">${f.nv}</span>`:''}`,grp=`<span class="gl" id="${id}-l">${f.l}${f.r?'<i class="as"> *</i>':''}</span>`;let y='';

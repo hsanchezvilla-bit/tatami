@@ -13,28 +13,41 @@ const NDAN='Es parte de tu Diplomado en Anestesia y Recuperación (AST, 220 hora
 const NOTAG='Las preguntas son las de los cuestionarios del curso y la clave es la que la plataforma dio por correcta. En lo clínico manda siempre el protocolo de tu centro.';
 
 /* ---------- guardado ---------- */
-const KEY='asan-v1',today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)},nowm=()=>Math.floor(Date.now()/6e4);
-let S={r:{},q:{},c:{},days:{},act:{},xb:{},rec:{},med:{},mi:null,lv:0,last:null,lt:0,z:0,fs:18,run:null,dev:Math.random().toString(36).slice(2,8)};
-try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let DB=null,UID=null,NUBE='local',LISTO=false;const sucio=new Set(),volando=new Set();let tim=0;
-const save=cid=>{keep();if(cid)sucio.add(cid);sucio.add('meta');clearTimeout(tim);tim=setTimeout(subir,1400)};
-const parte=(o,cid)=>Object.fromEntries(Object.entries(o).filter(([k])=>k.startsWith(cid+':')).map(([k,v])=>[k.slice(cid.length+1),v]));
+const KEY='asan-v1',today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)},nowm=()=>Math.floor(Date.now()/60)/1e3;
+const CERO=()=>({r:{},q:{},c:{},p:{},days:{},act:{},xb:{},rec:{},med:{},last:null,lt:0,z:0});
+let S={...CERO(),mi:null,lv:0,fs:18,run:null,dev:Math.random().toString(36).slice(2,8)};
+const lee=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+Object.assign(S,lee()||{});S.p||={};
+const FD=['r','q','c','p']; // lecciones, preguntas, tarjetas y clases a medias; el último dato de cada ítem es su hora
+/* Tres copias: localStorage al instante, IndexedDB como respaldo y la cuenta de Claude cuando está. Al abrir se juntan. */
+let HOY=0,MALA=false,tid=0;
+const hora=()=>{HOY=Date.now()};
+const keep=()=>{let ok=0;try{localStorage.setItem(KEY,JSON.stringify(S));ok=1}catch(e){}clearTimeout(tid);tid=setTimeout(respalda,ok?900:0);if(ok){hora();MALA=false}else MALA=true};
+const abreDB=()=>new Promise((ok,no)=>{try{const q=indexedDB.open('biblioteca',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=q.onblocked=()=>no(q.error)}catch(e){no(e)}});
+let IDB=null;const idb=()=>IDB||=abreDB().then(d=>{d.onclose=()=>{IDB=null};return d}).catch(e=>{IDB=null;throw e});
+async function respalda(){clearTimeout(tid);await B0;try{const d=await idb(),t=d.transaction('kv','readwrite');t.objectStore('kv').put(JSON.stringify(S),KEY);t.oncomplete=()=>{hora();MALA=false}}catch(e){}}
+const leeIDB=()=>Promise.race([idb().then(d=>new Promise((ok,no)=>{const q=d.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>ok(q.result?JSON.parse(q.result):null);q.onerror=()=>no(0)})),new Promise(k=>setTimeout(()=>k(null),2500))]).catch(()=>null);
+const B0=leeIDB();
+let DB=null,UID=null,NUBE='local',LISTO=false,DOCS=null;const sucio=new Set(),volando=new Set();let tim=0,fallos=0,tcm=0;
+const pide=ms=>{clearTimeout(tim);tim=setTimeout(subir,ms)};
+const save=(cid,lento)=>{keep();if(cid)sucio.add(cid);if(!lento)sucio.add('meta');pide(lento?5000:1400);if(ruta()==='avance')estado()};
+const parte=(o,cid)=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>k.startsWith(cid+':')).map(([k,v])=>[k.slice(cid.length+1),v]));
+const metaDe=o=>({_id:'meta',days:o.days||{},act:o.act||{},xb:o.xb||{},rec:o.rec||{},med:o.med||{},last:o.last||null,lt:o.lt||0,z:o.z||0}),trozo=(o,id)=>id==='meta'?metaDe(o):{_id:id,...Object.fromEntries(FD.map(f=>[f,parte(o[f],id)]))};
+const cursos=o=>[...new Set(FD.flatMap(f=>Object.keys(o[f]||{})).map(k=>k.split(':')[0]))];
+const junta=o=>{if(!o)return false;let ch=unir('meta',metaDe(o));for(const id of cursos(o))ch=unir(id,trozo(o,id))||ch;return ch};
 async function subir(){
-  if(!DB||!LISTO)return;
-  for(const id of [...sucio]){
-    if(volando.has(id))continue;sucio.delete(id);volando.add(id);
-    const d=id==='meta'?{_id:id,days:S.days,act:S.act,xb:S.xb,rec:S.rec,med:S.med,last:S.last,lt:S.lt,z:S.z||0}:{_id:id,r:parte(S.r,id),q:parte(S.q,id),c:parte(S.c,id)};
-    try{await DB.doc(`data/users/${UID}/${id}`).set(JSON.parse(JSON.stringify(d)));NUBE='nube'}catch(e){sucio.add(id);NUBE='error'}
-    volando.delete(id);
-  }
-  if(sucio.size&&NUBE==='nube'){clearTimeout(tim);tim=setTimeout(subir,1500)}
-}
-const mejor=(k,v)=>S.rec[k]===undefined||(k==='par'?v<S.rec[k]:v>S.rec[k]);
+  clearTimeout(tim);if(!DB||!LISTO||!sucio.size)return;let mal=0;
+  await Promise.all([...sucio].map(async id=>{
+    if(volando.has(id))return;sucio.delete(id);volando.add(id);
+    try{await DB.doc(`data/users/${UID}/${id}`).set(JSON.parse(JSON.stringify(trozo(S,id))))}catch(e){sucio.add(id);mal=1}
+    volando.delete(id)}));
+  if(mal){NUBE='error';pide(Math.min(12e4,4e3*2**fallos++))}else{NUBE='nube';fallos=0;if(sucio.size)pide(1500);else hora()}
+  if(ruta()==='avance')estado()}
+const gana=(k,v,w)=>w===undefined||(k==='par'?v<w:v>w),mejor=(k,v)=>gana(k,v,S.rec[k]);
 function unir(id,d){ // gana el dato más reciente de cada ítem
   let ch=false;
   if(id==='meta'){
-    if((d.z||0)>(S.z||0)){S.z=d.z;for(const f of['r','q','c'])for(const k in S[f]){const v=S[f][k];if(v[v.length-1]<=S.z)delete S[f][k]}S.days={};S.act={};S.xb={};S.rec={};S.med={};S.mi=null;S.lv=0;S.last=null;S.run=null;ch=true}
+    if((d.z||0)>(S.z||0)){S.z=d.z;for(const f of FD)for(const k in S[f]){const v=S[f][k];if(v[v.length-1]<=S.z)delete S[f][k]}S.days={};S.act={};S.xb={};S.rec={};S.med={};S.mi=null;S.lv=0;S.last=null;S.run=null;ch=true}
     if((d.z||0)<(S.z||0))return ch;
     for(const[k,v]of Object.entries(d.days||{})){const o=S.days[k]=({...S.days[k]});for(const[a,b]of Object.entries(v))if((o[a]||0)<b){o[a]=b;ch=true}S.days[k]=o}
     for(const[k,v]of Object.entries(d.act||{}))if(!S.act[k]||S.act[k][1]<v[1]){S.act[k]=[...v];ch=true}
@@ -43,20 +56,33 @@ function unir(id,d){ // gana el dato más reciente de cada ítem
     for(const[k,v]of Object.entries(d.rec||{}))if(mejor(k,v)){S.rec[k]=v;ch=true}
     if(d.last&&(d.lt||0)>S.lt){S.last=[...d.last];S.lt=d.lt;ch=true}
     return ch}
-  for(const f of['r','q','c'])for(const[k,v]of Object.entries(d[f]||{})){const kk=id+':'+k,o=S[f][kk],t=v[v.length-1];if(t>(S.z||0)&&(!o||o[o.length-1]<t)){S[f][kk]=[...v];ch=true}}
+  for(const f of FD)for(const[k,v]of Object.entries(d[f]||{})){const kk=id+':'+k,o=S[f][kk],t=v[v.length-1];if(t>(S.z||0)&&(!o||o[o.length-1]<t)){S[f][kk]=[...v];ch=true}}
   return ch}
+function falta(id,d){ // ¿hay algo en este equipo que la cuenta todavía no tiene?
+  d||={};
+  if(id!=='meta')return FD.some(f=>Object.entries(parte(S[f],id)).some(([k,v])=>{const w=d[f]?.[k];return!w||w[w.length-1]<v[v.length-1]}));
+  if((S.z||0)!==(d.z||0))return(S.z||0)>(d.z||0);
+  return Object.entries(S.days).some(([k,v])=>Object.entries(v).some(([a,b])=>b>(d.days?.[k]?.[a]||0)))||Object.entries(S.act).some(([k,v])=>!d.act?.[k]||d.act[k][1]<v[1])||Object.entries(S.xb).some(([k,v])=>v>(d.xb?.[k]||0))||Object.keys(S.med).some(k=>!d.med?.[k])||Object.entries(S.rec).some(([k,v])=>gana(k,v,d.rec?.[k]))}
+const compara=()=>{if(!LISTO||!DOCS)return;let n=0;for(const id of['meta',...cursos(S)])if(!sucio.has(id)&&!volando.has(id)&&falta(id,DOCS[id])){sucio.add(id);n=1}if(n||sucio.size)subir()};
+let suelta0=null,reint=0;
+function escucha(){try{suelta0?.()}catch(e){}suelta0=DB.collection('data/users/'+UID).onSnapshot(s=>{
+    let ch=false;const x=Object.fromEntries(s.docs.map(d=>[d.data()?._id||d.id,d.data()]).filter(e=>e[1]));if(x.meta)ch=unir('meta',x.meta);for(const id in x)if(id!=='meta')ch=unir(id,x[id])||ch;
+    if(!s.metadata?.fromCache){DOCS=x;reint=0;const p=!LISTO;LISTO=true;NUBE=fallos?'error':'nube';clearTimeout(tcm);tcm=setTimeout(compara,p?0:4000);if(p&&!HOY)hora()}
+    if(ch){keep();refresca()}else if(ruta()==='avance')estado();
+  },()=>{NUBE='error';estado();setTimeout(escucha,Math.min(12e4,3e3*2**reint++))})}
 async function nube(){
   try{
     if(!window.claude?.use)return;
     const[db,us]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!us)return;
-    UID=await us.id();if(!UID)return;DB=db;
-    db.collection('data/users/'+UID).onSnapshot(s=>{
-      let ch=false;[...s.docs].sort((a,b)=>((b.data()?._id||b.id)==='meta')-((a.data()?._id||a.id)==='meta')).forEach(d=>{const x=d.data();if(x)ch=unir(x._id||d.id,x)||ch});
-      if(!s.metadata?.fromCache&&!LISTO){LISTO=true;NUBE='nube';const loc=new Set([...Object.keys(S.r),...Object.keys(S.q),...Object.keys(S.c)].map(k=>k.split(':')[0]));const ya=new Set(s.docs.map(d=>d.data()?._id||d.id));for(const k of loc)if(!ya.has(k))sucio.add(k);if(Object.keys(S.days).length&&!ya.has('meta'))sucio.add('meta');subir()}
-      if(ch){silen();keep();if($('#rn').hidden&&!/^#(l-|buscar)/.test(location.hash))pinta(true)}else if(ruta()==='avance')estado();
-    },()=>{NUBE='error'});
+    UID=await us.id();if(!UID)return;DB=db;escucha();
   }catch(e){}
 }
+/* nada queda a medias: al salir o cambiar de app se guarda altiro; al volver se revisa si otro equipo o pestaña avanzó */
+const refresca=()=>{silen();if($('#rn').hidden&&!/^#(l-|g-|s-|p-|buscar)/.test(location.hash))pinta(true)};
+const cierraTodo=()=>{junta(lee());keep();respalda();subir()};
+addEventListener('pagehide',cierraTodo);addEventListener('online',()=>{fallos=0;subir()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return cierraTodo();if(junta(lee()))refresca();fallos=0;compara()});
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{if(junta(JSON.parse(e.newValue)))refresca()}catch(x){}});
 
 /* ---------- datos ---------- */
 let IDX=[];const D={},cargas={};
@@ -66,12 +92,17 @@ function carga(id){return D[id]?Promise.resolve(D[id]):cargas[id]??=fetch(`data/
   for(const s of d.s)for(const l of s.l){l.s=s;l.c=id;d.lm[l.id]=l;if(!s.info)d.L.push(l)}
   for(const q of d.q)d.qm[q.id]=q;for(const c of d.c)d.cm[c.id]=c;return D[id]=d}).catch(e=>{delete cargas[id];throw e})}
 const INT=[0,1,3,7,16,35];
-const cuenta=()=>{const o={};for(const x of IDX)o[x.id]={r:0,q:0,mal:0,due:0};const h=today();
-  for(const[k,v]of Object.entries(S.r)){const c=o[k.split(':')[0]];if(c&&v[0])c.r++}
-  for(const[k,v]of Object.entries(S.q)){const c=o[k.split(':')[0]];if(!c)continue;c.q+=v[0]>=2?1:v[0]===1?.5:0;if(v[3]>0&&v[0]<2)c.mal++;else if(v[1]<=h)c.due++}
-  for(const[k,v]of Object.entries(S.c)){const c=o[k.split(':')[0]];if(c&&v[1]<=h)c.due++}
-  for(const x of IDX){const c=o[x.id];c.p=Math.round(100*Math.min(1,.4*Math.min(1,c.r/x.nl)+.6*Math.min(1,c.q/x.nq)));if(!c.p&&(c.r||c.q))c.p=1}
+/* Avance de un curso: 90 % son las lecciones y 10 % el jefe final. Las preguntas acertadas se muestran aparte y no lo bajan. */
+const cuenta=()=>{const o={},h=today();for(const x of IDX){x.sl||=new Set(x.L.split(' '));x.sq||=new Set(x.Q.split(' '));o[x.id]={r:0,a:0,m:0,mal:0,due:0,x}}
+  const de=(f,g)=>{for(const[k,v]of Object.entries(S[f])){const i=k.indexOf(':'),c=o[k.slice(0,i)];if(c)g(c,k.slice(i+1),v,k)}};
+  de('r',(c,k,v)=>{if(v[0]&&c.x.sl.has(k))c.r++});
+  de('p',(c,k,v,kk)=>{if(v[0]>0&&v[1]&&c.x.sl.has(k)&&!S.r[kk]?.[0])c.m+=Math.min(.9,v[0]/v[1])});
+  de('q',(c,k,v)=>{if(!c.x.sq.has(k))return;if(v[2]>0)c.a++;if(v[3]>0&&v[0]<2)c.mal++;else if(v[1]<=h)c.due++});
+  de('c',(c,k,v,kk)=>{const d=D[c.x.id];if(v[1]<=h&&(!d||d.cm[k]))c.due++});
+  for(const x of IDX){const c=o[x.id];c.j=S.rec['j_'+x.id]?1:0;c.z=90*(c.r+c.m)/x.nl+10*c.j;c.p=pct(c.z,c.r>=x.nl&&c.j)}
   return o};
+const pct=(z,fin)=>fin?100:z>0?Math.max(1,Math.min(99,Math.floor(z+1e-6))):0;
+const total=c=>{const t={r:0,nl:0,a:0,nq:0,j:0,z:0,ok:0};for(const x of IDX){const y=c[x.id];t.r+=y.r;t.nl+=x.nl;t.a+=y.a;t.nq+=x.nq;t.j+=y.j;t.z+=y.r+y.m;t.ok+=y.p>=100}t.p=pct(90*t.z/t.nl+10*t.j/IDX.length,t.ok===IDX.length);return t};
 function anota(k,cid,id,ok){
   const kk=cid+':'+id,h=today();
   if(k==='q'){const v=S.q[kk]||[-1,0,0,0,0];let b=v[0];b=ok?(b<0?2:Math.min(b+1,5)):0;S.q[kk]=[b,h+INT[b],v[2]+(ok?1:0),v[3]+(ok?0:1),nowm()]}
@@ -140,6 +171,7 @@ function premio(){if(!IDX.length)return;const o=datos(),nv=MED.filter(m=>!S.med[
 /* ---------- piezas ---------- */
 const osc=p=>(p>=100?0:.6-.0056*p).toFixed(2);
 const sc=(id,p)=>`<span class="sc" style="--os:${osc(p)}">${ESC[id]||ESC.otro}</span>`;
+const DES=(c,x)=>`<p class="des nu">${c.p>=100?'<span><b>Curso completado</b></span>':''}<span><b>${c.r}</b> de ${x.nl} lecciones</span><span>${c.j?'<b>Jefe vencido</b>':'Falta el jefe final'}</span></p>`;
 const bar=p=>`<span class="bar"><i style="width:${p}%"></i></span>`;
 let ts=0;const toast=t=>{$('.ts')?.remove();const d=document.createElement('div');d.className='ts';d.setAttribute('role','status');d.textContent=t;document.body.append(d);clearTimeout(ts);ts=setTimeout(()=>d.remove(),2600)};
 const BX={'>':['k3','inf'],'!':['k1','avi'],'@':['','cas'],'+':['k4','ok'],'x':['k2','x'],'%':['','tar']};
@@ -179,17 +211,18 @@ function hoy(){
   const go=run?['seguir','Seguir donde quedaste',`${S.run.t}, vas en la ${S.run.i+1} de ${S.run.it.length}`]:act.length?['mix','Repaso de hoy',due?`12 ítems, ${n1(Math.min(12,due),'toca repasar','tocan repasar')}`:'12 ítems de tus cursos en estudio']:['azar','Probar 10 preguntas','Al azar, de todos los cursos'];
   let sig='';if(S.last&&cur(S.last[0])){const x=cur(S.last[0]);sig=`<a class="sub b" href="#c-${x.id}"><span>${esc(x.c)}<small>Lo último que abriste, ${c[x.id].p} % listo</small></span>${ic(I.de)}</a>`}
   V.innerHTML=`<div class="sky">${CIELO}<div class="w"><div class="top"><span class="mk">${LOGO(42)}<span>Biblioteca<br>de Enfermería</span></span><span class="tp2"><button class="fsb mub${SON.on()&&SON.hayMus()?'':' no'}" data-mus aria-label="${SON.on()&&SON.hayMus()?'Quitar la música':'Poner música'}">${ic('<path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>',2.4,22)}</button>${FSB()}<a class="ch nu b" href="#avance" aria-label="${n1(ra,'día seguido','días seguidos')}, nivel ${nv.l}"><span class="${h?'':'ap'}">${ic(I.fue,2.2,20)}${ra}</span><span>Nivel ${nv.l}</span></a></span></div>
-  <div class="hero"><div><h1>${on?(on===IDX.length?'Todo el hospital con luz':`${on} de ${IDX.length} ventanas con luz`):'Tu hospital está a oscuras'}</h1>${on?`<div class="gm nu"><span>${h>=META?'Meta lista':'Meta de hoy'}</span>${bar(Math.min(100,100*h/META))}<span>${h>=META?`${h} hoy`:`${h} de ${META}`}</span></div>`:'<p>Cada ventana es un curso. Se enciende cuando lees sus lecciones y respondes bien sus preguntas.</p>'}</div><button class="fb0" data-flo aria-label="Flo, la llama de la biblioteca">${FLO(h>=META?'feliz':h?'normal':'dormida',96)}</button></div>
+  <div class="hero"><div><h1>${on?(on===IDX.length?'Todo el hospital con luz':`${on} de ${IDX.length} ventanas con luz`):'Tu hospital está a oscuras'}</h1>${on?`<div class="gm nu"><span>${h>=META?'Meta lista':'Meta de hoy'}</span>${bar(Math.min(100,100*h/META))}<span>${h>=META?`${h} hoy`:`${h} de ${META}`}</span></div>`:'<p>Cada ventana es un curso. Se enciende a medida que ves sus lecciones, y el jefe final la completa.</p>'}</div><button class="fb0" data-flo aria-label="Flo, la llama de la biblioteca">${FLO(h>=META?'feliz':h?'normal':'dormida',96)}</button></div>
   <div class="hy2"><button class="go" data-run="${go[0]}"><span>${go[1]}<small>${esc(go[2])}</small></span>${ic(I.de,3,26)}</button>${sig}</div>
   ${NUBES}<a class="gho1 b" href="#guardia"><span class="gam">${AMB}</span><span><b>Guardia simulada</b><small>Llega un paciente. Tú decides qué hacer</small></span>${ic(I.de,3,24)}</a>${TECHO}<div class="bld">${ZON.map(([z,t])=>{const xs=IDX.filter(x=>x.z===z),ut=z==='sapu'?UTIL:'';return xs.length?`<section class="fl"><h2>${t}</h2><div class="rms${ut?(xs.length%2?' tres':''):xs.length<=2?' dos':xs.length%2?' tres':''}">${ut}${xs.map(x=>`<a class="rm b${c[x.id].p>=100?' on':''}" href="#c-${x.id}">${sc(x.id,c[x.id].p)}${S.rec['j_'+x.id]?CORO:''}<span class="nm"><b>${esc(x.c)}</b><span class="ln nu">${bar(c[x.id].p)}${c[x.id].p} %</span></span></a>`).join('')}</div></section>`:''}).join('')}</div><div class="cal">${SUELO}<button class="amb" data-amb aria-label="Tocar la sirena">${AMB}</button></div></div></div>`}
 async function curso(id){const x=cur(id);if(!x)return ir('hoy');const d=await trae([id]);if(!d||ruta()!=='c-'+id)return;
   S.last=[id];S.lt=nowm();save();
   const c=cuenta()[id],Dd=D[id],leidas=l=>S.r[id+':'+l.id]?.[0],sigL=Dd.L.filter(l=>l.kind==='l').find(l=>!leidas(l)),tar=Object.keys(S.c).filter(k=>k.startsWith(id+':')).length;
   const abre=sigL?Dd.s.indexOf(sigL.s):-1,a=!!S.act[id]?.[0];
-  const les=(s)=>s.l.map(l=>`<a class="lr" href="#l-${id}-${l.id}"><span class="tk${leidas(l)?' si':''}">${ic(I.ok,3,17)}</span><span>${esc(l.t)}${l.kind==='t'?'<small>Tarea o caso resuelto</small>':''}</span></a>`).join('');
-  V.innerHTML=`<div class="cb"><div class="w"><a class="bk" href="#hoy">${ic(I.iz,2.6)}Cursos</a><div class="cg">${sc(id,c.p)}<div><h1>${esc(x.t)}</h1><p>${x.nl} lecciones, ${x.nq} preguntas y ${x.nc} tarjetas${x.h?`. Curso de ${x.h} horas`:''}</p><div class="pr nu">${bar(c.p)}${c.p} %</div></div></div></div></div>
-  <div class="w">${sigL?`<a class="go b" href="#l-${id}-${sigL.id}"><span>${c.r?'Seguir con la clase':'Empezar la primera clase'}<small>${esc(sigL.t)}</small></span>${ic(I.de,3,26)}</a>`:`<button class="go" data-run="sim" data-c="${id}"><span>Dar un simulacro<small>Ya viste todas las clases</small></span>${ic(I.de,3,26)}</button>`}
-  <div class="ac"><button data-run="q" data-c="${id}">${ic(I.pre)}<span>Preguntas<small style="display:block">${x.nq} en total</small></span></button><button data-run="c" data-c="${id}">${ic(I.tar)}<span>Tarjetas<small style="display:block">${tar?`${tar} vistas`:`${x.nc} para memorizar`}</small></span></button><button data-run="sim" data-c="${id}">${ic(I.rel)}<span>Simulacro<small style="display:block">Nota al final</small></span></button></div>
+  const med=l=>{const p=S.p[id+':'+l.id];return!leidas(l)&&p?.[0]>0?`<small class="nu">Vas en la pantalla ${p[0]+1} de ${p[1]}</small>`:''};
+  const les=(s)=>s.l.map(l=>`<a class="lr" href="#l-${id}-${l.id}"><span class="tk${leidas(l)?' si':''}">${ic(I.ok,3,17)}</span><span>${esc(l.t)}${l.kind==='t'?'<small>Tarea o caso resuelto</small>':med(l)}</span></a>`).join('');
+  V.innerHTML=`<div class="cb"><div class="w"><a class="bk" href="#hoy">${ic(I.iz,2.6)}Cursos</a><div class="cg">${sc(id,c.p)}<div><h1>${esc(x.t)}</h1><div class="pr nu">${bar(c.p)}${c.p} %</div>${DES(c,x)}</div></div></div></div>
+  <div class="w">${sigL?`<a class="go b" href="#l-${id}-${sigL.id}"><span>${c.r?'Seguir con la clase':'Empezar la primera clase'}<small>${esc(sigL.t)}</small></span>${ic(I.de,3,26)}</a>`:!c.j?`<button class="go" data-run="jefe" data-c="${id}"><span>Vence al jefe final<small>Ya viste todas las clases. Es lo que falta para el 100 %</small></span>${ic(I.de,3,26)}</button>`:`<button class="go" data-run="sim" data-c="${id}"><span>Dar un simulacro<small>Curso completo</small></span>${ic(I.de,3,26)}</button>`}
+  <div class="ac"><button data-run="q" data-c="${id}">${ic(I.pre)}<span>Preguntas<small style="display:block" class="nu">${c.a?`${c.a} de ${x.nq} acertadas`:`${x.nq} en total`}</small></span></button><button data-run="c" data-c="${id}">${ic(I.tar)}<span>Tarjetas<small style="display:block">${tar?`${tar} vistas`:`${x.nc} para memorizar`}</small></span></button><button data-run="sim" data-c="${id}">${ic(I.rel)}<span>Simulacro<small style="display:block">Nota al final</small></span></button></div>
   <button class="sub ju" data-jug="${id}">${ic(I.jug,2.4,24)}<span>Jugar con este curso<small>Contrarreloj, Tres vidas o Parejas</small></span>${ic(I.de)}</button>
   <button class="jfc" data-run="jefe" data-c="${id}"><span class="jfi">${JEFE(x.z)}</span><span><small>${S.rec['j_'+id]?'Jefe vencido':'Jefe final'}</small><b>${JEFES[x.z]?.[0]||''}</b><small>${JEFES[x.z]?.[1]||''}</small></span>${S.rec['j_'+id]?CORO:ic(I.de,3)}</button>
   ${c.mal?`<button class="sub" style="background:var(--badBg)" data-run="err" data-c="${id}"><span>${n1(c.mal,'pregunta por corregir','preguntas por corregir')}<small>Salen de aquí al acertarlas dos veces</small></span>${ic(I.de)}</button>`:''}
@@ -259,10 +292,9 @@ function busca(){const R=$('#br'),ws=nor(bq).split(/\s+/).filter(w=>w.length>1);
 /* pasar el avance de un equipo a otro, sin cuentas: un código de texto que se copia y se pega */
 const PASA=()=>`<div class="d2"><button style="background:var(--soft2)" data-pasa="copia">Copiar mi avance</button><button style="background:var(--soft2)" data-pasa="trae">Traer avance</button></div><p class="mu" style="font-size:14px;margin:8px 0 14px">Para pasarlo a otro equipo: cópialo en uno y tráelo en el otro. Se suma a lo que ya tengas.</p>`;
 const flujo=async(d,T)=>new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new T('gzip'))).arrayBuffer());
-async function empaca(){const o={v:1,meta:{days:S.days,act:S.act,xb:S.xb,rec:S.rec,med:S.med,last:S.last,lt:S.lt,z:S.z||0},r:S.r,q:S.q,c:S.c},u=await flujo(JSON.stringify(o),CompressionStream);let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode(...u.subarray(i,i+8192));return'BIB1.'+btoa(t)+'.FIN'}
+async function empaca(){const o={v:1,meta:{days:S.days,act:S.act,xb:S.xb,rec:S.rec,med:S.med,last:S.last,lt:S.lt,z:S.z||0},r:S.r,q:S.q,c:S.c,p:S.p},u=await flujo(JSON.stringify(o),CompressionStream);let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode(...u.subarray(i,i+8192));return'BIB1.'+btoa(t)+'.FIN'}
 async function desempaca(t){const m=/BIB1\.([A-Za-z0-9+/=]+)\.FIN/.exec(t.replace(/\s+/g,''));if(!m)throw 0;const o=JSON.parse(new TextDecoder().decode(await flujo(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0)),DecompressionStream)));if(o.v!==1)throw 0;
-  let ch=unir('meta',o.meta||{});for(const x of IDX)ch=unir(x.id,{r:parte(o.r||{},x.id),q:parte(o.q||{},x.id),c:parte(o.c||{},x.id)})||ch;
-  if(ch){silen();for(const x of IDX)if(['r','q','c'].some(f=>Object.keys(S[f]).some(k=>k.startsWith(x.id+':'))))sucio.add(x.id);save()}return ch}
+  const ch=junta({...o.meta,r:o.r,q:o.q,c:o.c,p:o.p});if(ch){silen();for(const x of cursos(S))sucio.add(x);save()}return ch}
 async function pasa(a){const P=$('#pas');
   if(a==='copia'){let t;try{t=await empaca()}catch(e){return toast('Este navegador no puede armar el código. Actualízalo y prueba de nuevo.')}
     try{await navigator.clipboard.writeText(t);return toast('Avance copiado. Ábrelo en el otro equipo y toca «Traer avance».')}catch(e){}
@@ -271,14 +303,17 @@ async function pasa(a){const P=$('#pas');
   if(a==='trae'){P.innerHTML=`<label for="pat"><b>Pega aquí el código del otro equipo</b></label><textarea id="pat" class="pat" rows="4" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="BIB1…"></textarea><p id="pae" class="pae" role="alert"></p><div class="d2"><button style="background:var(--soft2)" data-pasa="no">Cancelar</button><button class="s" data-pasa="une">Sumar avance</button></div>`;$('#pat').focus();return}
   if(a==='une'){try{const ch=await desempaca($('#pat').value);pinta(true);toast(ch?'Listo, tu avance quedó sumado.':'Ya tenías todo ese avance en este equipo.')}catch(e){$('#pae').textContent='Ese código no está completo. Cópialo de nuevo en el otro equipo y pégalo entero.'}return}
   P.innerHTML=PASA()}
-const estado=()=>{const e=$('#est');if(e)e.textContent={nube:'Guardado en tu cuenta: tu avance es el mismo en el teléfono, la tablet y el computador.',local:window.SOLO?'Tu avance se guarda en este equipo.':'Por ahora se guarda solo en este navegador.',error:'No se pudo guardar en tu cuenta. Queda en este navegador y se reintenta con tu próxima respuesta.'}[NUBE]};
-function avance(){const nv=nivel(),ra=racha(),c=cuenta(),d=new Date(),L=[...'DLMMJVS'],w=[...Array(7)].map((_,i)=>{const x=new Date(d);x.setDate(d.getDate()-6+i);return x}),qs=Object.values(S.q),ok=qs.reduce((a,v)=>a+v[2],0),no=qs.reduce((a,v)=>a+v[3],0),le=Object.values(S.r).filter(v=>v[0]).length;
-  V.innerHTML=`<div class="w pg"><h1>Tu avance</h1><div class="nv">${FLO(sumd(fecha())?'feliz':'dormida',92)}<div><b>${nv.t}</b><span class="nu">Nivel ${nv.l}, ${nv.x.toLocaleString('es-CL')} puntos</span>${bar(nv.p)}<small class="nu">Faltan ${nv.f} para el nivel ${nv.l+1}</small></div></div>
+const ENICO=()=>window.SOLO&&navigator.standalone===false; // iPhone o iPad, abierta en el navegador y no desde el ícono
+const estado=()=>{const e=$('#est');if(!e)return;const h=HOY?new Date(HOY).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hour12:false}):'',pen=sucio.size||volando.size,ok=!MALA&&!(NUBE==='error');
+  const t=MALA&&NUBE!=='nube'?['No se está guardando','Este navegador no deja guardar. Revisa que no estés en modo privado y que quede espacio en el equipo.']:NUBE==='nube'?pen?['Guardando…','Tu avance va a tu cuenta.']:[`Guardado en tu cuenta${h?` a las ${h}`:''}`,'Es el mismo avance en el teléfono, la tablet y el computador, siempre que entres desde Claude.']:NUBE==='error'?['Guardado en este equipo','No se pudo llegar a tu cuenta. Se reintenta solo y no pierdes nada.']:window.SOLO?[`Guardado en este equipo${h?` a las ${h}`:''}`,ENICO()?'Estás en el navegador. En iPhone y iPad, el ícono guarda por separado: entra siempre desde el ícono.':'Se guarda solo en cada respuesta y en cada pantalla. Cada equipo lleva su propio avance.']:[`Guardado en este navegador${h?` a las ${h}`:''}`,'Todavía no llega a tu cuenta.'];
+  const s=`<i class="${ok?'si':'no'}">${ic(ok?I.ok:I.avi,2.8,18)}</i><span><b>${t[0]}</b><small>${t[1]}</small></span>`;if(e.innerHTML!==s)e.innerHTML=s};
+function avance(){const nv=nivel(),ra=racha(),c=cuenta(),d=new Date(),L=[...'DLMMJVS'],w=[...Array(7)].map((_,i)=>{const x=new Date(d);x.setDate(d.getDate()-6+i);return x}),qs=Object.values(S.q),ok=qs.reduce((a,v)=>a+v[2],0),no=qs.reduce((a,v)=>a+v[3],0),T=total(c);
+  V.innerHTML=`<div class="w pg"><h1>Tu avance</h1><div id="est" class="est0" role="status"></div><div class="nv">${FLO(sumd(fecha())?'feliz':'dormida',92)}<div><b>${nv.t}</b><span class="nu">Nivel ${nv.l}, ${nv.x.toLocaleString('es-CL')} puntos</span>${bar(nv.p)}<small class="nu">Faltan ${nv.f} para el nivel ${nv.l+1}</small></div></div>
   <div class="t3 nu ra"><div><b>${ra}</b><span>${ra===1?'día seguido':'días seguidos'}</span></div><div><b>${S.rec.cb||0}</b><span>mejor racha de aciertos</span></div><div><b>${MED.filter(m=>S.med[m[0]]).length}</b><span>de ${MED.length} medallas</span></div></div><div class="wk nu">${w.map((x,i)=>{const n=sumd(fecha(x));return`<div class="${n?'on':''} ${i===6?'h':''}"><i>${n||'·'}</i>${i===6?'Hoy':L[x.getDay()]}</div>`}).join('')}</div>
-  <div class="t3 nu"><div><b>${le}</b><span>${le===1?'lección leída':'lecciones leídas'}</span></div><div><b>${qs.length}</b><span>${qs.length===1?'pregunta vista':'preguntas vistas'} de ${IDX.reduce((a,x)=>a+x.nq,0)}</span></div><div><b>${ok+no?Math.round(100*ok/(ok+no))+' %':'–'}</b><span>respuestas correctas</span></div></div>
+  <h2 class="h2">Toda la biblioteca</h2><div class="tot nu"><b>${T.p} %</b>${bar(T.p)}</div><div class="t3 nu"><div><b>${T.r}</b><span>de ${T.nl} lecciones</span></div><div><b>${T.j}</b><span>de ${IDX.length} jefes vencidos</span></div><div><b>${T.a}</b><span>de ${T.nq} preguntas acertadas</span></div></div>
   <a class="sub ju" href="#album">${ic(I.tar,2.4,24)}<span>Tu colección<small>${VIVA.ks.filter(k=>S.rec['l_'+k]).length} de ${VIVA.ks.length} láminas, y la ropa de Flo</small></span>${ic(I.de)}</a><h2 class="h2">Medallas</h2><div class="md">${MED.map(([k,t,x,i])=>`<div class="${S.med[k]?'si':''}"><i>${ic(I[i],2,28)}</i><b>${t}</b><small>${x}</small></div>`).join('')}</div>
-  <h2 class="h2">Cursos</h2>${[...IDX].sort((a,b)=>c[b.id].p-c[a.id].p).map(x=>`<a class="cr" href="#c-${x.id}">${sc(x.id,c[x.id].p)}<span><b>${esc(x.c)}</b><small>${c[x.id].r} de ${x.nl} lecciones</small>${bar(c[x.id].p)}</span><span class="nu">${c[x.id].p} %</span></a>`).join('')}
-  <h2 class="h2">Ajustes</h2><button class="sw" role="switch" aria-checked="${SON.on()}" data-son><span>Sonidos<small>También se silencian desde el parlante de cada sesión</small></span><i></i></button><button class="sw" role="switch" aria-checked="${SON.on()&&SON.hayMus()}" data-mus><span>Música<small>Suave en las clases y más movida en los juegos</small></span><i></i></button>${FSP()?`<button class="sw" role="switch" aria-checked="${!!FSO()}" data-fsc><span>Pantalla completa<small>Tapa la barra del navegador y la de Claude</small></span><i></i></button>`:''}<p class="mu" id="est" style="margin:14px 0 4px"></p><div id="pas">${PASA()}</div><div id="bor"><button class="lk" data-borra="1">Borrar todo mi avance</button></div></div>`;estado()}
+  <h2 class="h2">Cursos</h2><p class="mu" style="margin-bottom:12px">Un curso llega al 100 % cuando ves todas sus lecciones y vences a su jefe final. Las lecciones suman 90 % y el jefe, 10 %.</p>${[...IDX].sort((a,b)=>c[b.id].p-c[a.id].p).map(x=>`<a class="cr" href="#c-${x.id}">${sc(x.id,c[x.id].p)}<span><b>${esc(x.c)}</b><small class="nu">${c[x.id].p>=100?'Completado':`${c[x.id].r} de ${x.nl} lecciones${c[x.id].j?', jefe vencido':''}`}</small>${bar(c[x.id].p)}</span><span class="nu">${c[x.id].p} %</span></a>`).join('')}
+  <h2 class="h2">Ajustes</h2><button class="sw" role="switch" aria-checked="${SON.on()}" data-son><span>Sonidos<small>También se silencian desde el parlante de cada sesión</small></span><i></i></button><button class="sw" role="switch" aria-checked="${SON.on()&&SON.hayMus()}" data-mus><span>Música<small>Suave en las clases y más movida en los juegos</small></span><i></i></button>${FSP()?`<button class="sw" role="switch" aria-checked="${!!FSO()}" data-fsc><span>Pantalla completa<small>Tapa la barra del navegador y la de Claude</small></span><i></i></button>`:''}<div id="pas">${PASA()}</div><div id="bor"><button class="lk" data-borra="1">Borrar todo mi avance</button></div></div>`;estado()}
 async function trae(ids){const f=ids.filter(i=>!D[i]);if(!f.length)return true;
   const t=setTimeout(()=>{if(!V.querySelector('.car'))V.insertAdjacentHTML('afterbegin','<p class="car ts" role="status">Abriendo el curso</p>')},250);
   try{await Promise.all(f.map(carga));return true}catch(e){toast('No se pudo abrir el curso. Revisa tu conexión y toca de nuevo.');return false}finally{clearTimeout(t);$('.car')?.remove()}}
@@ -369,7 +404,7 @@ function fin(){
    :R.nota?`${FLO(nota>=5.5?'wow':nota>=4?'feliz':'triste',104)}<div class="nt nu" style="color:${nota>=4?'var(--ok)':'var(--bad)'}">${nota.toFixed(1).replace('.',',')}</div><h2>${nota>=4?'Aprobado':'Todavía no aprueba'}</h2><p>${ok} correctas de ${n}, con 60 % de exigencia.</p>`
    :`<div class="ef">${sc(pr,R.ini[pr])}${FLO(p>=.8?'wow':p>=.5?'feliz':'normal',84)}</div><h2>${tarj?`Sabías ${ok} de ${n}`:p===1?'Todas correctas':`${ok} de ${n} correctas`}</h2>`}
   <div class="gx nu"><span>${ic(I.est,2.2,20)}+${gan} puntos</span><span>${ic(I.fue,2.2,20)}${n1(ra,'día seguido','días seguidos')}</span></div>
-  ${pr?`<p>${esc(cur(pr).c)}: ${cc[pr].p>R.ini[pr]?`subió de ${R.ini[pr]} % a ${cc[pr].p} %`:`va en ${cc[pr].p} %`}.${mal.length?` ${mal.length===1?'La que fallaste vuelve':'Las que fallaste vuelven'} en Repaso.`:''}</p>`:''}
+  ${pr?`<p>${esc(cur(pr).c)}: llevas ${cc[pr].a} de ${cur(pr).nq} preguntas acertadas.${mal.length?` ${mal.length===1?'La que fallaste vuelve':'Las que fallaste vuelven'} en Repaso.`:''}</p>`:''}
   ${mal.length?`<div class="lst"><h2 class="h2" style="font-size:21px">Para revisar</h2>${mal.map(([[c,,id],a])=>{const q=D[c].qm[id],b=q.o.find(o=>o[1]);return`<a class="hit" href="${q.l?`#l-${c}-${q.l}`:`#c-${c}`}"><b>${esc(q.q)}</b><span><b style="display:inline;color:var(--ok);font-size:inherit">${esc(b[0])}</b>. ${fm(q.w)}</span></a>`}).join('')}</div>`:''}</div></div>
   <div class="rf hay"><div>${R.g?`<div class="d2"><button style="background:var(--soft2)" data-sale>Listo</button><button class="big" data-run="${R.g}">Otra vez</button></div>`:mal.length?`<div class="d2"><button style="background:var(--soft2)" data-otra>Repetir falladas</button><button class="big" data-sale>Listo</button></div>`:'<button class="big" data-sale>Listo</button>'}</div></div>`;
   ante=mal.map(m=>m[0]);S.run=null;SON.fin(bien?1:R.g||p>=.5?.5:.2);if(bien)confeti();premio();save();if(!R.g&&!R.nota)setTimeout(()=>{const s=$('.en .sc');if(s)s.style.setProperty('--os',osc(cc[pr].p))},350);setTimeout(suelta,900)}
@@ -379,8 +414,8 @@ const zc=c=>cur(c)?.z||'salud';
 const bos=()=>`<div class="bos" id="bos">${JEFE(zc(R.c),R.hp/R.hm)}<div class="bhp"><b>${esc(JEFES[zc(R.c)][0])}</b><span class="gbar ${R.hp/R.hm<.35?'gb1':R.hp/R.hm<.7?'gb2':'gb3'}"><i style="width:${100*R.hp/R.hm}%"></i></span></div></div>`;
 function golpe(ok,it){const b=$('#bos');if(!b)return;if(ok){const cr=R.cb%3===0,d=cr?2:1;R.hp=Math.max(0,R.hp-d);const j=document.createElement('span');j.className='bpr';j.innerHTML=ic('<path d="M4 12h10M14 6l6 6-6 6" stroke-width="4"/>',3,40);b.append(j);setTimeout(()=>{if(!b.isConnected)return;SON.fx(R?.hp<1?'cae':'rayo',.9);b.classList.add(R?.hp<1?'muere':'herido');const n=document.createElement('span');n.className='bda nu';n.textContent=cr?`Crítico, −${d}`:`−${d}`;b.append(n);const i=b.querySelector('.bhp i');i.style.width=100*R.hp/R.hm+'%'},calmo()?0:330)}
   else{b.classList.add('ataca');SON.fx('rugido',.9);RN.classList.add('tmb');setTimeout(()=>RN.classList.remove('tmb'),420);R.it.push(it);R.o.push(orden(it))}} // la que fallas vuelve antes de terminar
-function finJefe(){const c=R.c,g=R.hp<1,z=JEFES[zc(c)],an=S.rec['j_'+c],ok=R.a.filter(a=>a&&a[1]).length;if(g){rec('j_'+c,1);mas(an?15:60);mis('jefe',1)}const gan=xp()-R.x0,sm=IDX[(IDX.findIndex(x=>x.id===c)+1)%IDX.length];
-  RN.innerHTML=`<div class="rh"><button data-sale aria-label="Cerrar">${ic(I.x,2.6,24)}</button><span></span>${bson()}</div><div class="rb"><div class="rc en"><div class="bos${g?' caido':''}">${JEFE(zc(c),g?.1:R.hp/R.hm)}</div><h2>${g?`Venciste a ${esc(z[0])}`:`${esc(z[0])} ganó esta vez`}</h2><p>${g?(an?'Otra vez al suelo.':`${esc(cur(c).c)} ya tiene su corona en el hospital.`):`Le quedaba ${Math.round(100*R.hp/R.hm)} % de vida. Las que fallaste están en Repaso.`}</p><div class="gx nu"><span>${ic(I.est,2.2,20)}+${gan} puntos</span><span>${ic(I.ok,2.2,20)}${n1(ok,'acierto','aciertos')}</span></div></div></div><div class="rf hay"><div><div class="d2"><button style="background:var(--soft2)" data-sale>Listo</button><button class="big" data-run="jefe" data-c="${g?sm.id:c}">${g?'Otro jefe':'Revancha'}</button></div></div></div>`;
+function finJefe(){const c=R.c,g=R.hp<1,z=JEFES[zc(c)],an=S.rec['j_'+c],ok=R.a.filter(a=>a&&a[1]).length;if(g){rec('j_'+c,1);mas(an?15:60);mis('jefe',1)}const cc=cuenta()[c],gan=xp()-R.x0,sm=IDX[(IDX.findIndex(x=>x.id===c)+1)%IDX.length];
+  RN.innerHTML=`<div class="rh"><button data-sale aria-label="Cerrar">${ic(I.x,2.6,24)}</button><span></span>${bson()}</div><div class="rb"><div class="rc en"><div class="bos${g?' caido':''}">${JEFE(zc(c),g?.1:R.hp/R.hm)}</div><h2>${g?`Venciste a ${esc(z[0])}`:`${esc(z[0])} ganó esta vez`}</h2><p>${g?(an?'Otra vez al suelo.':`${esc(cur(c).c)} ya tiene su corona en el hospital.`)+(cc.p>=100?' Curso completado al 100 %.':` Vas en ${cc.p} %: te ${cur(c).nl-cc.r===1?'falta 1 lección':`faltan ${cur(c).nl-cc.r} lecciones`} para completarlo.`):`Le quedaba ${Math.round(100*R.hp/R.hm)} % de vida. Las que fallaste están en Repaso.`}</p><div class="gx nu"><span>${ic(I.est,2.2,20)}+${gan} puntos</span><span>${ic(I.ok,2.2,20)}${n1(ok,'acierto','aciertos')}</span></div></div></div><div class="rf hay"><div><div class="d2"><button style="background:var(--soft2)" data-sale>Listo</button><button class="big" data-run="jefe" data-c="${g?sm.id:c}">${g?'Otro jefe':'Revancha'}</button></div></div></div>`;
   SON.fin(g?1:.3);if(g)confeti(150);S.run=null;premio();save();setTimeout(suelta,900)}
 async function juego(m,ds){
   const act=IDX.filter(x=>S.act[x.id]?.[0]).map(x=>x.id),F=JF==='act'&&act.length?act:JF&&cur(JF)?[JF]:IDX.map(x=>x.id),usa=ds.c&&cur(ds.c)?[ds.c]:mez(F).slice(0,m==='jefe'?1:m==='par'?6:8);
@@ -446,8 +481,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(d.pasa)return void pasa(d.pasa);
   if(d.borra==='1'){$('#bor').innerHTML=`<p style="margin-bottom:10px">Se borran lecturas, respuestas y tarjetas ${window.SOLO?'en este equipo':'en todos tus equipos'}. No se puede deshacer.</p><div class="d2"><button style="background:var(--soft2)" data-borra="0">Cancelar</button><button class="n" data-borra="2">Borrar</button></div>`;return}
   if(d.borra==='0')return avance();
-  if(d.borra==='2'){S.r={};S.q={};S.c={};S.days={};S.act={};S.xb={};S.rec={};S.med={};S.mi=null;S.lv=0;cop={};S.last=null;S.run=null;S.lt=S.z=nowm();sucio.clear();clearTimeout(tim);keep();
-    (async()=>{if(!DB)return;try{await DB.doc(`data/users/${UID}/meta`).set({_id:'meta',days:{},act:{},xb:{},rec:{},med:{},last:null,lt:S.lt,z:S.z});for(const x of IDX)await DB.doc(`data/users/${UID}/${x.id}`).delete()}catch(e){sucio.add('meta')}})();toast('Avance borrado');return avance()}
+  if(d.borra==='2'){Object.assign(S,CERO(),{mi:null,lv:0,run:null});cop={};S.lt=S.z=nowm();sucio.clear();DOCS=null;clearTimeout(tim);clearTimeout(tcm);keep();respalda();for(const k of['bib-sim','bib-prac','bib-gu'])try{localStorage.removeItem(k)}catch(e){}dispatchEvent(new Event('bib-borra'));
+    (async()=>{if(!DB)return;try{await DB.doc(`data/users/${UID}/meta`).set(metaDe(S));for(const x of IDX)await DB.doc(`data/users/${UID}/${x.id}`).delete()}catch(e){sucio.add('meta')}})();toast('Avance borrado');return avance()}
 });
 document.addEventListener('change',e=>{if(e.target.id==='jf'){JF=e.target.value;SON.toca()}});
 addEventListener('keydown',e=>{if(RN.hidden||!R)return;if(e.key==='Escape'){cierra();pinta(true);return}
@@ -456,5 +491,5 @@ const HE=HERR({V,$,$$,esc,ic,I,n1,fecha,sc,toast,nor,ruta,rec,save,S:()=>S});
 const SIM_=SIMU({V,$,$$,esc,ic,I,n1,sc,toast,ruta,rec,save,premio:()=>{premio();setTimeout(suelta,900)},S:()=>S});
 const CLA_=CLASE({V,$,$$,esc,fm,ic,I,n1,sc,mez,orden,D,cur,anota,mas,mis,rec,dia,premio,save,nowm,xp,confeti,toast,ir,S:()=>S,libre:()=>RN.hidden,texto:()=>pinta(),album:lams,sim:(id,t)=>id==='frm'||id==='enf'?ASIM[t]:''});
 const GU_=GUARDIA({V,$,$$,esc,fm,ic,I,n1,mez,D,trae,rec,mas,mis,dia,premio,save,racha,xp,S:()=>S,confeti,toast,ir,cur,AMB,libre:()=>RN.hidden,chispa:CLA_.chispa,voz:CLA_.voz,vista:v=>{vista=v}});
-fetch('data/index.json').then(r=>r.json()).then(x=>{IDX=x;pinta();silen();keep();nube()}).catch(()=>{$('#arr').textContent='No se pudieron abrir los cursos. Revisa tu conexión y vuelve a entrar.'});
+fetch('data/index.json').then(r=>r.json()).then(async x=>{IDX=x;pinta();silen();keep();if(junta(await B0)){keep();refresca()}nube()}).catch(()=>{$('#arr').textContent='No se pudieron abrir los cursos. Revisa tu conexión y vuelve a entrar.'});
 }

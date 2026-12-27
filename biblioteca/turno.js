@@ -116,7 +116,8 @@ function gRed(){return GD.mio.map(m=>`<section class="gm1"><h2>${m.t}</h2><p>${m
   <p class="nota">Fuentes: libro de redes GES 2022 del MINSAL, Mapa de Derivación 3.0 del SSMSO (2023) y sitio del SSMO. Las comunas y los centros de referencia se completaron con conocimiento general. La red cambia: ante la duda, manda el referente GES o el SAMU.</p>`}
 
 /* ---------- lista del turno y práctica ---------- */
-let PD=null;const PS={};
+let PD=null;const PS={};try{Object.assign(PS,JSON.parse(localStorage.getItem('bib-prac')||'{}'))}catch(e){}
+const ponP=()=>{try{localStorage.setItem('bib-prac',JSON.stringify(PS))}catch(e){}};addEventListener('bib-borra',()=>{for(const k in PS)delete PS[k]});
 const pTrae=async r=>{if(PD)return 1;V.innerHTML='<div class="w pg"><p class="car" role="status">Abriendo</p></div>';try{PD=await fetch('data/practica.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){V.innerHTML='<div class="w pg"><p class="vac">No se pudo abrir. Revisa tu conexión y vuelve a entrar.</p></div>';return 0}return ruta()===r};
 let LI=null;const liLee=()=>{if(LI)return LI;try{LI=JSON.parse(localStorage.getItem('bib-lista')||'null')}catch(e){}if(!LI||Date.now()-LI.t>16*36e5)LI={t:Date.now(),v:{}};return LI},liPon=()=>{try{localStorage.setItem('bib-lista',JSON.stringify(LI))}catch(e){}};
 async function lista(re){if(!await pTrae('lista'))return;const s=liLee(),y=scrollY,tot=PD.l.reduce((a,x)=>a+x[2].length,0),n=Object.keys(s.v).length;
@@ -140,9 +141,9 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-li
   if(d.li){const s=liLee();if(s.v[d.li])delete s.v[d.li];else{if(!Object.keys(s.v).length)s.t=Date.now();s.v[d.li]=new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hour12:false})}liPon();SON.pop?.();await lista(1);$(`[data-li="${d.li}"]`)?.focus({preventScroll:true})}
   else if(d.ln){LI={t:Date.now(),v:{}};liPon();await lista();scrollTo(0,0);toast('Turno nuevo')}
   else{const id=enCaso();if(!id)return;const s=PS[id],y=scrollY;
-    if(d.pf){const i=+d.pf,j=+d.pv,v=s.v[i]||[];s.v[i]=d.pm?v.includes(j)?v.filter(x=>x!==j):[...v,j]:[j];SON.toca?.();await caso(id);scrollTo(0,y);$(`[data-pf="${i}"][data-pv="${j}"]`)?.focus({preventScroll:true})}
+    if(d.pf){const i=+d.pf,j=+d.pv,v=s.v[i]||[];s.v[i]=d.pm?v.includes(j)?v.filter(x=>x!==j):[...v,j]:[j];ponP();SON.toca?.();await caso(id);scrollTo(0,y);$(`[data-pf="${i}"][data-pv="${j}"]`)?.focus({preventScroll:true})}
     else if(d.pr){const c=PD.c.find(x=>x.id===id),f=c.f.findIndex((f,i)=>!s.v[i]?.length);if(f>=0){toast('Falta un dato');$$('.pf')[f].scrollIntoView({behavior:'smooth',block:'center'});return}
-      s.r=1;const ok=c.f.filter((f,i)=>pok(f,s.v[i])).length,p=Math.round(100*ok/c.f.length);rec('p_'+id,p);save();if(p===100){SON.fin?.(1);confeti()}else SON.hoja?.();await caso(id);scrollTo({top:0,behavior:'smooth'})}
-    else if(d.pn){PS[id]={v:{},r:0};await caso(id);scrollTo({top:0,behavior:'smooth'})}}});
+      s.r=1;ponP();const ok=c.f.filter((f,i)=>pok(f,s.v[i])).length,p=Math.round(100*ok/c.f.length);rec('p_'+id,p);save();if(p===100){SON.fin?.(1);confeti()}else SON.hoja?.();await caso(id);scrollTo({top:0,behavior:'smooth'})}
+    else if(d.pn){PS[id]={v:{},r:0};ponP();await caso(id);scrollTo({top:0,behavior:'smooth'})}}});
 
 return{turno,ges,TUR,lista,practica,caso}};

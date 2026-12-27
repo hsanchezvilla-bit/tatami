@@ -76,7 +76,7 @@ const frase=(s,g,vel,yo)=>new Promise(res=>{const u=ref=new SpeechSynthesisUtter
 return{habla,calla:()=>{tk++;try{sy?.cancel()}catch(e){}},hay:()=>!!(sy&&v),dicho,busca:elige}})();
 
 const CLASE=X=>{const{V,$,$$,esc,fm,ic,I,n1,sc,mez,orden,D,cur,anota,mas,mis,rec,dia,premio,save,nowm,xp,confeti}=X,{pl,nor}=GUION;
-let PF={voz:1,auto:0,vel:1,modo:'clase',pos:null};try{Object.assign(PF,JSON.parse(localStorage.getItem('bib-clase')||'{}'))}catch(e){}
+let PF={voz:1,auto:0,vel:1,modo:'clase'};try{Object.assign(PF,JSON.parse(localStorage.getItem('bib-clase')||'{}'))}catch(e){}
 const pg=()=>{try{localStorage.setItem('bib-clase',JSON.stringify(PF))}catch(e){}};
 let A=null,una=0,TK=0; // TK no se reinicia: así una pantalla vieja nunca escribe en una clase nueva
 const IC={voz:'<path d="M4 9.500v5h3.500L12 19V5L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8.500 8.500 0 0 1 0 11"/>',vno:'<path d="M4 9.500v5h3.500L12 19V5L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>',mus:'<path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>',play:'<path d="M8 5l11 7-11 7z" fill="currentColor"/>',pau:'<path d="M8 5v14M16 5v14" stroke-width="4"/>',txt:'<path d="M5 6h14M5 10.500h14M5 15h9M5 19.500h11"/>',mano:'<path d="M9 11V5.500a1.700 1.700 0 0 1 3.400 0V11l5.100 1.200a2.500 2.500 0 0 1 1.900 2.900L18.600 19a3 3 0 0 1-3 2.500h-3.200a4 4 0 0 1-3.100-1.500L5 14.800a1.700 1.700 0 0 1 2.600-2.200L9 14z"/>'};
@@ -119,7 +119,7 @@ const botones=()=>{const q=$('.cl');if(!q)return;q.querySelector('[data-z=voz]')
 function abre(id,l,sig){para();const d=D[id],vis=q=>S().q[id+':'+q.id];const qs=d.q.filter(q=>q.l===l.id),nq=[...qs.filter(q=>!vis(q)),...qs.filter(q=>vis(q)).sort((a,b)=>vis(a)[0]-vis(b)[0])].slice(0,3),cs=mez(d.c.filter(c=>c.l===l.id));
   A={id,l,sig,G:GUION.guion(l,nq,cs),i:-1,tk:++TK,ok:0,no:0,cb:0,x0:xp(),resto:qs.length-nq.length};
   const p=VIVA.puntos(l.t+' '+l.t+' '+l.s.t+' '+A.G.map(TX).join(' '));A.bases=Object.entries(p).sort((a,b)=>b[1]-a[1]).slice(0,4).map(e=>e[0]);A.frio=(p.refri||0)>3;elige();
-  const act=A.G.filter(g=>g.act).length,car=A.G.reduce((a,g)=>a+TX(g).length,0),min=Math.max(1,Math.round((car/14+act*18)/60)),vu=PF.pos&&PF.pos.k===id+':'+l.id&&PF.pos.i>1&&PF.pos.i<A.G.length?PF.pos.i:0;
+  const act=A.G.filter(g=>g.act).length,car=A.G.reduce((a,g)=>a+TX(g).length,0),min=Math.max(1,Math.round((car/14+act*18)/60)),po=S().p[id+':'+l.id],vu=po&&po[0]>1&&po[0]<A.G.length?po[0]:0;
   const secs=[];A.G.forEach((g,i)=>{if(!secs.length||secs[secs.length-1].s!==g.sec)secs.push({s:g.sec,a:i,n:0});secs[secs.length-1].n++});A.secs=secs;
   V.innerHTML=`<div class="cl" role="region" aria-label="Clase: ${esc(l.t)}"><div class="ch0"><a href="#c-${id}" aria-label="Salir de la clase">${ic(I.x,2.6,24)}</a><div class="sg0" aria-hidden="true">${secs.map(s=>`<i style="flex:${s.n}"><b></b></i>`).join('')}</div><button data-z="voz" aria-label="Voz que lee"></button><button data-z="mus" aria-label="Música">${ic(IC.mus,2.2,23)}</button><button data-z="txt" aria-label="Ver como texto">${ic(IC.txt,2.4,23)}</button></div>
   <div class="esn"><div class="fon" aria-hidden="true"><i></i><i></i><i></i></div><div class="cvi"><button class="lam" id="clam" data-z="viv" aria-label="Dibujo animado"></button><span class="da" id="cda" aria-hidden="true"></span><span class="cfl"><span id="cflo"></span><span class="glb" id="cglo" role="status"></span></span></div><div class="cco" id="cco"></div></div>
@@ -130,10 +130,12 @@ function abre(id,l,sig){para();const d=D[id],vis=q=>S().q[id+':'+q.id];const qs=
   $('#cco').innerHTML=`<div class="prt"><p class="tu">${esc(l.s.t)}</p><h1>${esc(l.t)}</h1><p class="mu nu">${n1(A.G.length,'pantalla','pantallas')}${act?`, ${n1(act,'actividad','actividades')}`:''}, unos ${n1(min,'minuto','minutos')}</p><div class="ops">${est('voz','Voz',HAY()?'Te lee cada pantalla':'Sin voz en español aquí')}${est('mus','Música','Suave, de fondo')}${est('auto','Sola','Avanza como un video')}</div>${vu?`<button class="lk" data-z="ini0">Empezar desde el principio</button>`:''}</div>`;
   $('#csig').textContent=vu?'Seguir donde quedaste':'Empezar';A.vu=vu;
   if(una){una=0;A.vu=0;const y=A;setTimeout(()=>{if(A===y&&A.i<0)va(0)},calmo()?200:1500)}}
-function para(){if(A){A.tk=++TK;A=null}VOZ.calla();SON.baja(false);if(X.libre())document.body.classList.remove('foco')}
+function para(){if(A){if(A.i===A.G.length-1&&!A.fin&&A.listo){const k=A.id+':'+A.l.id;if(!S().r[k]?.[0]){S().r[k]=[1,nowm()];dia();mis('lec',1);X.album([...new Set(A.G.map(g=>g.lam).filter(Boolean))]);save(A.id);premio()}} // salió en la última pantalla: ya la vio entera
+    A.tk=++TK;A=null}VOZ.calla();SON.baja(false);if(X.libre())document.body.classList.remove('foco')}
 const barra=()=>{$$('.sg0 i').forEach((e,n)=>{const s=A.secs[n];e.firstChild.style.width=100*Math.max(0,Math.min(1,(A.i-s.a+1)/s.n))+'%'})};
+const queda=i=>{const k=A.id+':'+A.l.id;if(i||S().p[k]){S().p[k]=[i,A.G.length,nowm()];save(A.id,1)}}; // dónde vas en esta clase
 async function va(i,dir=1){if(!A)return;const tk=A.tk=++TK;VOZ.calla();if(i<0)return;if(i>=A.G.length)return fin();
-  const g=A.G[i],an=A.i,c0=A.G[an];A.i=i;A.g=g;A.n=-1;A.listo=false;PF.pos={k:A.id+':'+A.l.id,i};pg();
+  const g=A.G[i],an=A.i,c0=A.G[an];A.i=i;A.g=g;A.n=-1;A.listo=false;queda(i);
   const q=$('.cl');q.classList.remove('por','fini');q.className='cl b-'+({'!':'av','x':'er','+':'nu','@':'ca','>':'da','%':'re'}[g.box]||'no')+(g.act?' act':'')+' k-'+g.k;
   barra();botones();SON.baja(!!PF.voz&&HAY());$('#csig').className='big';$('#csig').textContent=g.act?'Saltar':'Seguir';if(g.act)$('#csig').classList.add('s');
   const nuevo=dir>0&&!calmo()&&g.h&&(!c0||c0.sec!==g.sec)&&A.secs.length>1&&g.h!==A.l.t&&(!A.cor||i-A.cor>=3||i<A.cor);
@@ -173,7 +175,7 @@ function ordenar(b){const g=A.g,k=g.p||0,j=+b.dataset.j;if(j===k){g.p=k+1;const 
 function recuerda(b){const g=A.g;if(b.classList.contains('v'))return;SON.gira();b.classList.add('v');b.innerHTML=`<span class="tz">${g.c.b.map(([a,x])=>(a?`<b>${esc(a)}</b> `:'')+fm(x)).join('<br>')}</span>`;b.insertAdjacentHTML('afterend',`<div class="d2"><button class="n" data-z="sab" data-j="0">No me acordaba</button><button class="s" data-z="sab" data-j="1">Me acordaba</button></div>`);if(PF.voz&&HAY())VOZ.habla(palabras(b),PF.vel);else palabras(b).forEach(w=>w.classList.add('di'))}
 function sabe(ok,b){if(A.listo)return;VOZ.calla();ok?A.ok++:A.no++;ok?bien(b,4):(A.cb=0,SON.pop());anota('c',A.id,A.g.c.id,ok);$$('#cco .d2 button').forEach(x=>x.disabled=true);cierra(ok,ok?BI[A.ok%BI.length]:'Va a volver en tu repaso');premio()}
 /* ---------- final ---------- */
-function fin(){const k=A.id+':'+A.l.id,nue=!S().r[k]?.[0];A.i=A.G.length;A.fin=1;PF.pos=null;pg();SON.baja(false);
+function fin(){const k=A.id+':'+A.l.id,nue=!S().r[k]?.[0];A.i=A.G.length;A.fin=1;if(S().p[k])S().p[k]=[0,A.G.length,nowm()];SON.baja(false);
   let lam=[];if(nue){S().r[k]=[1,nowm()];dia();mis('lec',1);lam=X.album([...new Set(A.G.map(g=>g.lam).filter(Boolean))]);save(A.id)}
   const t=A.G.filter(g=>g.act).length,es=!t||A.ok>=t?3:A.ok/t>=.5?2:1,gan=Math.max(0,xp()-A.x0),si=A.sig,sm=X.sim(A.id,A.l.t);
   $$('.sg0 b').forEach(b=>b.style.width='100%');const q=$('.cl');q.className='cl fini';$('#clam').innerHTML=sc(A.id,100);pega('');hab(false);flo('wow');globo(es===3?'¡Lo lograste!':'Clase terminada');SON.fin(es/3);if(!calmo())confeti(es===3?150:80);
@@ -192,7 +194,7 @@ const poner=k=>{if(k==='voz'&&!HAY())return X.toast('Este equipo no tiene una vo
 document.addEventListener('click',e=>{const t=e.target.closest('[data-z]');if(!t||!A||!t.closest('.cl'))return;const z=t.dataset.z,j=t.dataset.j;
   if(z==='sig')return sig();if(z==='ant'){if(A.i<=0||A.fin)return A.fin?(A.fin=0,va(A.G.length-1,-1)):X.ir('c-'+A.id);const g=A.G[A.i-1];g.p=0;g.h1=0;return va(A.i-1,-1)}
   if(z==='voz'||z==='mus'||z==='auto')return poner(z);if(z==='voz2'||z==='mus2'||z==='auto2')return poner(z.slice(0,-1));
-  if(z==='ini0'){A.vu=0;return va(0)}if(z==='otra'){PF.pos=null;return abre(A.id,A.l,A.sig)}
+  if(z==='ini0'){A.vu=0;return va(0)}if(z==='otra'){return abre(A.id,A.l,A.sig)}
   if(z==='txt'){PF.modo='texto';pg();return X.texto()}
   if(z==='viv'){const k=A.g&&!A.fin&&A.i>=0?A.g.lam:null;t.classList.remove('toq');void t.offsetWidth;t.classList.add('toq');return SON.fx(k?VIVA.son(k):'pop',1)}
   if(z==='vol')return gira(+j);if(z==='res')return responde(+j,t);if(z==='une')return unir(t);if(z==='ord')return ordenar(t);if(z==='mem')return recuerda(t);if(z==='sab')return sabe(j==='1',t)});
