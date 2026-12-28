@@ -182,6 +182,17 @@ t('apendicitis',[
 [['Poner calor en el abdomen','Aumenta la inflamación y el riesgo de perforación'],
 ['Dar un laxante o un enema','Puede perforar el apéndice'],
 ['Negarle analgesia hasta que lo vea el cirujano','Aliviar no impide el diagnóstico']]);
+t('apendicitis-f',[
+['Dolor en el punto de McBurney','abdomen','El peritoneo de esa zona ya está inflamado','pelvis'],
+['Blumberg débil','abdomen','Duele al soltar: empieza a irritarse el peritoneo','pelvis'],
+['Ruidos hipoactivos y sin gases','abdomen','El intestino se frena por la inflamación: íleo reflejo','pelvis'],
+['Facies dolorosa','cabeza','EVA 7/10'],
+['Sin hambre y con un vómito','piel','Suman 2 puntos en Alvarado',0]],
+[['Leucocitos','14.500',1,'Inflamación aguda: normal hasta 11.000'],['Neutrófilos','82 %',1,'Sobre 75 % suma 1 punto en Alvarado'],['PCR','68 mg/L',1,'Inflamación: lo normal es menos de 5'],['T°','37,6 °C',1,'Febrícula: suma 1 punto desde 37,3'],['PA','115/75 mmHg',0,'Normal: está estable'],['Creatinina','1,0 mg/dL',0,'Riñón normal']],
+[['Pasar la ceftriaxona con Ringer lactato','Precipita con el calcio: va en suero fisiológico'],
+['Creer que mejoró porque el dolor se fue de golpe','Puede haberse perforado: controlar abdomen y FC, y avisar'],
+['Hacer firmar el consentimiento solo a Ignacio','Tiene 17 años: consienten sus padres, y a él se le informa y se le escucha'],
+['Esperar 8 horas para volver a preguntar por el dolor','Se reevalúa a los 30-60 minutos de la analgesia']]);
 t('biliar',[
 ['Murphy','abdomen','Corta la inspiración: la vesícula inflamada choca con la mano'],
 ['Escleras amarillas','cabeza','Bilirrubina retenida: posible cálculo en el colédoco'],
@@ -422,7 +433,7 @@ t('p-dm1',[
 ['Decir que fue por comer dulces','La DM1 es autoinmune']]);
 
 /* Signos que delatan una patología. ok: temas donde también podría verse, así nunca se usa de intruso ahí */
-window.INTRUSO=[['Murphy positivo',['biliar','pancreatitis']],['Respiración de Kussmaul',['cad','p-dm1','dm','pie','renal','p-shu','p-shock','p-diarrea']],['Tos perruna',['p-laringitis','p-sbo','p-neumonia','p-convfebril']],['Globo vesical',['hbp','dm','pie','colon','cadera','politrauma','acv','acvh','acvh-pe']],['Asterixis',['cirrosis','renal','epoc','p-shu']],['Úlcera en la planta del pie',['pie','dm','renal','cad']],['Pierna acortada y girada hacia afuera',['cadera','politrauma','p-tec']],['Esputo rosado y espumoso',['epa','ic','sca','renal','arritmias','hta','quemados','p-nefrotico','p-shu']],['Dolor en faja hacia la espalda',['pancreatitis','biliar','gastrico','cad','dlp']],['Orina con espuma',['p-nefrotico','renal','dm','pie','hta','p-shu','acvh-pe','obesidad','ic','epa','cad','p-dm1']],['Tórax en tonel',['epoc','p-asma']],['Signo de Rovsing',['apendicitis','p-apendicitis']],['Acantosis nigricans',['obesidad','dm','pie','dlp','hta','gastrico']],['Mordedura lateral de la lengua',['epilepsia','p-convfebril','p-meningitis','p-tec','acvh-pe','acvh','acv','politrauma','p-shu','arritmias','p-dm1','cad','dm']],['Placa de colostomía',['colon']],['Vibrisas chamuscadas',['quemados','p-quemaduras','politrauma','p-tec']]];
+window.INTRUSO=[['Murphy positivo',['biliar','pancreatitis']],['Respiración de Kussmaul',['cad','p-dm1','dm','pie','renal','p-shu','p-shock','p-diarrea']],['Tos perruna',['p-laringitis','p-sbo','p-neumonia','p-convfebril']],['Globo vesical',['hbp','dm','pie','colon','cadera','politrauma','acv','acvh','acvh-pe']],['Asterixis',['cirrosis','renal','epoc','p-shu']],['Úlcera en la planta del pie',['pie','dm','renal','cad']],['Pierna acortada y girada hacia afuera',['cadera','politrauma','p-tec']],['Esputo rosado y espumoso',['epa','ic','sca','renal','arritmias','hta','quemados','p-nefrotico','p-shu']],['Dolor en faja hacia la espalda',['pancreatitis','biliar','gastrico','cad','dlp']],['Orina con espuma',['p-nefrotico','renal','dm','pie','hta','p-shu','acvh-pe','obesidad','ic','epa','cad','p-dm1']],['Tórax en tonel',['epoc','p-asma']],['Signo de Rovsing',['apendicitis','apendicitis-f','p-apendicitis']],['Acantosis nigricans',['obesidad','dm','pie','dlp','hta','gastrico']],['Mordedura lateral de la lengua',['epilepsia','p-convfebril','p-meningitis','p-tec','acvh-pe','acvh','acv','politrauma','p-shu','arritmias','p-dm1','cad','dm']],['Placa de colostomía',['colon']],['Vibrisas chamuscadas',['quemados','p-quemaduras','politrauma','p-tec']]];
 
 /* Ritmos: k = dibujo, n = nombre, p = pista visual, h = qué se hace */
 window.RITMOS=[
@@ -450,6 +461,7 @@ window.JERINGA=[
 ['Ketorolaco 15 mg EV, 70 años','Ampolla 30 mg / mL',1,.1,.5,'15 ÷ 30 = 0,5 mL',['cadera','biliar']],
 ['Dexametasona 0,6 mg/kg, 12 kg','Ampolla 4 mg / mL',3,.1,1.8,'0,6 × 12 = 7,2 mg. 7,2 ÷ 4 = 1,8 mL',['p-laringitis']],
 ['Ondansetrón 2 mg EV','Ampolla 4 mg / 2 mL',3,.5,1,'2 ÷ 4 × 2 = 1 mL',[]],
+['Ondansetrón 4 mg EV','Ampolla 4 mg / 2 mL',3,.5,2,'4 ÷ 4 × 2 = 2 mL (1 ampolla), en 2 a 5 min',['apendicitis','apendicitis-f']],
 ['Fenitoína 1.000 mg','Ampolla 250 mg / 5 mL',20,1,20,'1.000 ÷ 250 × 5 = 20 mL (4 ampollas)',['epilepsia']],
 ['Levetiracetam 1.500 mg','Ampolla 500 mg / 5 mL',20,1,15,'1.500 ÷ 500 × 5 = 15 mL (3 ampollas)',['epilepsia','acvh-pe']],
 ['Gluconato de calcio 1 g','Ampolla al 10 %, 10 mL',10,.5,10,'10 % = 10 g en 100 mL = 1 g en 10 mL',['renal','acvh-pe']],
@@ -459,5 +471,5 @@ window.JERINGA=[
 /* Goteo: [mL, minutos, micro] · macrogotero 20 gotas/mL, microgotero 60 */
 window.GOTEO=[[500,240],[1000,480],[1000,720],[500,360],[100,30],[100,60],[250,60],[250,180],[500,480],[1000,360],[100,120,1],[60,60,1],[50,60,1],[100,90,1]];
 /* GES de cada caso: número, 0 = sin GES propio, sin entrada = no se pregunta (depende de si es ambulatorio o grave) */
-window.GESN={hta:21,dlp:0,obesidad:0,dm:7,pie:7,cad:6,ic:0,sca:5,arritmias:0,tvp:0,acv:37,acvh:0,'acvh-pe':0,epilepsia:60,epoc:38,epa:0,apendicitis:0,biliar:26,cirrosis:88,pancreatitis:0,gastrico:27,colon:70,hbp:35,renal:1,politrauma:48,cadera:0,quemados:55,'p-laringitis':19,'p-asma':39,'p-neumonia':19,'p-shock':0,'p-diarrea':0,'p-apendicitis':0,'p-nefrotico':0,'p-shu':0,'p-convfebril':0,'p-meningitis':0,'p-tec':49,'p-quemaduras':55,'p-dm1':6};
+window.GESN={hta:21,dlp:0,obesidad:0,dm:7,pie:7,cad:6,ic:0,sca:5,arritmias:0,tvp:0,acv:37,acvh:0,'acvh-pe':0,epilepsia:60,epoc:38,epa:0,apendicitis:0,'apendicitis-f':0,biliar:26,cirrosis:88,pancreatitis:0,gastrico:27,colon:70,hbp:35,renal:1,politrauma:48,cadera:0,quemados:55,'p-laringitis':19,'p-asma':39,'p-neumonia':19,'p-shock':0,'p-diarrea':0,'p-apendicitis':0,'p-nefrotico':0,'p-shu':0,'p-convfebril':0,'p-meningitis':0,'p-tec':49,'p-quemaduras':55,'p-dm1':6};
 })();

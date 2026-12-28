@@ -180,6 +180,15 @@ p:['Personal: 19 años, sin enfermedades descritas','?Familiar: a quién autoriz
 s:['Vivienda: pensión','Educación: puede perder clases y pruebas','?Previsión: carga de FONASA o ISAPRE'],
 ev:['EVA a la hora de la analgesia y antes de pabellón','Si no baja o el abdomen se pone rígido, avisar: posible perforación'],n:[1,1]},
 
+'apendicitis-f':{d:'Inflamación aguda del apéndice sin gangrena, absceso ni perforación, en un adolescente de 17 años',
+e:['206 egresos por 100.000 habitantes en 2016; la tasa más alta es entre los 10 y 14 años','Mella et al. (2020), datos DEIS'],
+g:'Sin GES propio: Ley de Urgencia N°19.650. En su familia, DM2 (GES N°7) e HTA (GES N°21)',
+c:['Futbolista: entrena 3 veces por semana','Estudia varias horas para la PAES','?Creencias: qué piensa él de operarse'],
+r:['Personal: 18 horas de evolución','Familiar: padre con DM2 y madre con HTA','Social: puede atrasarse en el liceo'],
+p:['Personal: sano, con controles y vacunas al día','Familiar: sus padres participan y lo acompañan','Social: amigos y pareja cercanos'],
+s:['Educación: cuarto medio','Vivienda: con sus padres y hermana menor','?Previsión: carga de FONASA o ISAPRE'],
+ev:['EVA a la hora de la analgesia y antes de pabellón','Si sigue sobre 3, pedir rescate; si el abdomen se pone rígido, avisar al cirujano'],n:[1,1]},
+
 biliar:{d:'Inflamación aguda de la vesícula por un cálculo que obstruye el conducto cístico',
 e:['Chile tiene una de las tasas más altas de cáncer de vesícula del mundo','MINSAL, guía GES N°26'],
 g:'Hoy: Ley de Urgencia. Desde su diagnóstico tenía derecho al GES N°26 (35 a 49 años): cirugía en 90 días desde la confirmación',

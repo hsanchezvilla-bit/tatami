@@ -23,6 +23,7 @@ neumonia:{s:'m',e:'v',p:0,h:'mono',k:'#e4e0dc',r:'#5f7fa8',f:'#ffe7c7',x:['chal'
 epoc:{s:'h',e:'v',p:2,h:'gorro',k:'#5b5550',r:'#4b4f57',f:'#dfe7ea',x:['barba'],z:['cian','naricera','fruncidos']},
 epa:{s:'m',e:'v',p:1,h:'pixie',k:'#cfc9c4',r:'#a84c4c',f:'#d3e4ff',z:['mascara','espumarosa','yugular','sudor']},
 apendicitis:{s:'h',e:'j',p:0,h:'jopo',k:'#8a5a34',r:'#2f8f7c',f:'#ffe8a3',z:['nausea','manoabd'],g:['dolor']},
+'apendicitis-f':{s:'h',e:'j',p:1,h:'corto',k:'#1f1a18',r:'#d8453b',f:'#cfe8ff',z:['nausea','manoabd'],g:['dolor']},
 biliar:{s:'m',e:'a',p:1,h:'cola',k:'#4a2d20',r:'#f0b429',f:'#ffdccb',z:['fiebre','manoabd'],g:['dolor']},
 cirrosis:{s:'h',e:'a',p:1,h:'calvo',k:'#5a4a40',r:'#6a6f86',f:'#e6efc9',x:['barba'],z:['ict','aranas','ojeras']},
 pancreatitis:{s:'m',e:'a',p:0,h:'pixie',k:'#9c5a32',r:'#4b7bd0',f:'#ffe0ec',x:['ancha'],z:['sudor','manoabd','faja'],g:['dolor']},
@@ -192,7 +193,7 @@ function cuerpo(id,o){
   if(L==='cadera')b(`<rect x="76" y="268" width="36" height="${pies-250}" fill="#fff" fill-opacity="0"/>`);
   if(L==='p-shu')b([[86,300],[97,312],[88,328],[95,345],[124,304],[133,318],[126,336],[132,352],[84,360],[127,366],[56,186],[60,200],[163,190],[168,206]].map(z=>`<circle cx="${z[0]}" cy="${z[1]}" r="2.600" fill="#c01f2e"/>`).join(''));
   if(L==='p-shock')b(man([[88,300,9,13],[98,334,7,11],[86,360,8,9],[126,304,8,12],[133,338,9,13],[126,364,7,9],[54,196,7,11],[166,198,7,11]],'#7a5aa0',.42));
-  if(L==='apendicitis'||L==='p-apendicitis')b(`<circle cx="94" cy="216" r="13" fill="#e5353f" fill-opacity=".5"/><circle cx="94" cy="216" r="6.500" fill="#e5353f"/>`);
+  if(L==='apendicitis'||L==='apendicitis-f'||L==='p-apendicitis')b(`<circle cx="94" cy="216" r="13" fill="#e5353f" fill-opacity=".5"/><circle cx="94" cy="216" r="6.500" fill="#e5353f"/>`);
   if(L==='biliar')b(`<circle cx="92" cy="180" r="13" fill="#e5353f" fill-opacity=".5"/><circle cx="92" cy="180" r="6.500" fill="#e5353f"/>`);
   if(L==='sca')b(`<circle cx="118" cy="146" r="16" fill="#e5353f" fill-opacity=".4"/><circle cx="118" cy="146" r="8" fill="#e5353f"/>`);
   if(L==='pancreatitis')b(`<path d="M72 190Q110 178 148 190" stroke="#e5353f" stroke-opacity=".6" stroke-width="13" fill="none" stroke-linecap="round"/>`);

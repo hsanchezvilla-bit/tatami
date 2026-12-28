@@ -55,6 +55,8 @@ const L=[
 ['Duelo anticipado','x','Riesgo de duelo desadaptativo','00302'],
 ['Ansiedad','>','Ansiedad excesiva','00400'],
 ['Temor','>','Temor excesivo','00390'],
+['Motilidad gastrointestinal disfuncional','>','Deterioro de la motilidad gastrointestinal','00423'],
+['Disposición para mejorar la gestión de la salud','>','Disposición para mejorar la autogestión de la salud','00293'],
 ['Interrupción de la lactancia materna','>','Amamantamiento exclusivo alterado','00347']];
 window.NANDA26=function(dx){
   const s=String(dx).replace(/<[^>]+>/g,'').trim(),z=L.find(r=>s.startsWith(r[0]));if(!z)return null;

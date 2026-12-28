@@ -93,6 +93,11 @@ fis:'Normal: el apéndice drena su contenido al ciego. Patológico: la <b>obstru
 pri:'Deterioro: dolor generalizado, <b>abdomen en tabla</b>, fiebre alta, taquicardia, hipotensión (peritonitis). Primero: <b>régimen cero</b>, vía venosa, hidratación, analgesia y avisar al cirujano.',
 conf:'Clínico con dolor que migra a la <b>fosa ilíaca derecha</b> (Mc Burney, Blumberg) y escala de <b>Alvarado</b>; hemograma con leucocitosis y PCR. Se confirma con <b>ecografía</b> o TC.',
 comp:'La más urgente es la <b>perforación con peritonitis</b>. Se reconoce por dolor difuso, <b>signos peritoneales</b>, fiebre y deterioro hemodinámico.'},
+'apendicitis-f':{
+fis:'Normal: el apéndice vacía su moco al ciego. Patológico: la <b>obstrucción de la luz</b>, en un adolescente casi siempre por <b>hiperplasia linfoide</b>, sube la presión, causa <b>isquemia</b> e invasión bacteriana. El dolor empieza <b>visceral</b> en el epigastrio y pasa a <b>somático</b> en la fosa ilíaca derecha.',
+pri:'Deterioro: dolor difuso o <b>alivio brusco</b>, <b>abdomen rígido</b>, fiebre alta, taquicardia e hipotensión. Primero: <b>régimen cero</b>, vía venosa, hidratación, <b>analgesia</b> y avisar al cirujano.',
+conf:'<b>Alvarado de 10 puntos</b>, con leucocitos de 14.500 y neutrofilia. Se confirma con <b>ecografía</b>: apéndice <b>no compresible</b> de 9 mm con escaso líquido alrededor.',
+comp:'La más urgente es la <b>perforación con peritonitis</b>. El dolor puede ceder de golpe y después hacerse difuso, con <b>abdomen rígido</b>, fiebre y <b>taquicardia</b>.'},
 biliar:{
 fis:'Normal: la vesícula almacena bilis y la vacía al duodeno por el colédoco. Patológico: los <b>cálculos</b> obstruyen el cístico (cólico, colecistitis) o el <b>colédoco</b> (ictericia, colangitis).',
 pri:'Deterioro: <b>fiebre, ictericia y dolor</b> (tríada de Charcot), hipotensión o confusión (pentada de Reynolds). Primero: régimen cero, vía venosa, hemocultivos, <b>antibiótico</b> y analgesia; avisar para drenaje biliar.',
