@@ -1,0 +1,8 @@
+const fs=require('fs'),vm=require('vm');const A='/home/claude/app/';
+const run=(goal)=>{const st={};const w={localStorage:{getItem:k=>k in st?st[k]:null,setItem:(k,v)=>{st[k]=String(v)}},dispatchEvent(){},Event:class{},console,document:{createElement(){return{getContext(){return{}}}}},setTimeout};w.window=w;vm.createContext(w);
+for(const f of[A+'recetas.js',A+'datos.js',A+'platos.js',A+'packs.js','/home/claude/uni/nexo.js'])vm.runInContext(fs.readFileSync(f,'utf8'),w,{filename:f});return[w.NX,st]};
+const T=(kg,ph)=>{const o={},b=10*kg+6.25*172-5*29+5;for(const[t,e]of[['descanso',0],['fuerza',250],['bjj',600]]){const g=b*1.45+e,df=ph=='r'?Math.min(.28*g,750):ph=='m'?Math.min(.2*g,500):0,k=Math.max(1700,Math.round((g-df)/10)*10),p=Math.round(78*(ph=='r'?2:ph=='m'?2.1:2.2)),f=Math.round(kg*(ph=='r'?.72:.8));o[t]={kcal:k,p,c:Math.round((k-p*4-f*9)/4),f}}return o};
+const[N,st]=run();const t0=Date.now();
+for(const kg of[78,75,72,70])for(const ph of['r','m','d']){st.bjj_meta=JSON.stringify({d:'x',tipo:'fuerza',metas:T(kg,ph)});let mx=0,over=0,l=[];for(let k=0;k<4;k++)for(let i=0;i<6;i++)for(const t of['descanso','fuerza','bjj']){const d=N.mas(N.lun(k),i),P=N.partes(d,t),s=N.suma4(P.filter(p=>p.m)),m=N.meta(t,d);const g=m[0]-s[0];if(g>mx)mx=g;if(s[0]>m[0]||s[1]>m[1]+4||s[2]>m[2]+4)over++;if(k==0&&i<2)l.push(t+' '+s+' / '+m+' → '+P.filter(p=>p.mas).map(p=>p.id+': '+p.mas).join(' · '))}
+console.log('\n',kg,ph,'falta máx',mx,'pasa',over);if(kg==78||kg==72)console.log(l.join('\n'))}
+console.log(Date.now()-t0,'ms');st.bjj_meta=JSON.stringify({d:'x',tipo:'fuerza',metas:T(78,'r')});console.log(N.compras([0]).map(x=>x.b+' '+x.a).join(' / '));console.log(N.partes(N.mas(N.lun(0),6),'descanso').map(p=>p.n+' '+(p.h||'')),N.tazas(0));
