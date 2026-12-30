@@ -1,5 +1,5 @@
 /* Bajo Cero: funciona sin internet y siempre abre la última versión. Lo genera pack.py */
-const V='cdfb0876',C='bajocero-'+V,F=["datos.js", "fonts/ancha.woff2", "fonts/grotesk.woff2", "fonts/inter.woff2", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/logo.svg", "index.html", "manifest.json", "nexo.js", "packs.js", "platos.js", "recetas.js"];
+const V='d2a34da3',C='bajocero-'+V,F=["datos.js", "fonts/ancha.woff2", "fonts/grotesk.woff2", "fonts/inter.woff2", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/logo.svg", "index.html", "manifest.json", "nexo.js", "packs.js", "platos.js", "recetas.js"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f+(f.endsWith('.js')?'?v='+V:''),{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('bajocero-')&&k!==C)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
